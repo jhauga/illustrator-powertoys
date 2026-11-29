@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The macOS installer's description; build-pkg.sh fills in {{version}}. -->
+<installer-gui-script minSpecVersion="2">
+  <title>Illustrator PowerToys {{version}}</title>
+  <license file="LICENSE.txt"/>
+  <options customize="never" require-scripts="true" hostArchitectures="arm64,x86_64"/>
+  <domains enable_localSystem="true"/>
+  <volume-check>
+    <allowed-os-versions>
+      <os-version min="12.0"/>
+    </allowed-os-versions>
+  </volume-check>
+  <installation-check script="hasIllustrator()"/>
+  <script><![CDATA[
+function hasIllustrator() {
+  if (system.files.fileExistsAtPath('/Applications/Adobe Illustrator 2026/Plug-ins')) return true;
+  my.result.type = 'Fatal';
+  my.result.title = 'Adobe Illustrator 2026 was not found';
+  my.result.message = 'Install Illustrator 2026 first, then run this installer again.';
+  return false;
+}
+  ]]></script>
+  <choices-outline>
+    <line choice="com.illustratorpowertoys.pkg"/>
+  </choices-outline>
+  <choice id="com.illustratorpowertoys.pkg" visible="false" title="Illustrator PowerToys">
+    <pkg-ref id="com.illustratorpowertoys.pkg"/>
+  </choice>
+  <pkg-ref id="com.illustratorpowertoys.pkg" onConclusion="none">component.pkg</pkg-ref>
+</installer-gui-script>

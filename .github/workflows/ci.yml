@@ -1,0 +1,69 @@
+# What can be checked without the Illustrator SDK, which is never in the
+# repository: the SDK-free logic and its tests on both systems, the UI and
+# tool tests, the docs, and the version rules. The plug-in itself is built
+# locally (README.md, Building From Source).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  logic:
+    name: Logic and native tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure
+        run: cmake --preset logic-only
+      - name: Build
+        run: cmake --build --preset logic-only
+      - name: Test
+        run: ctest --preset logic-only
+
+  ui:
+    name: UI and tool tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test
+        run: node --test tests/ui tests/tools
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Lint the Markdown
+        run: npx --yes markdownlint-cli2 "**/*.md"
+      - name: Docs pages and tables current
+        run: node tools/gen-docs.mjs --check
+      - name: Docs links point at something
+        run: node tools/check-site.mjs --local
+
+  version:
+    name: Version and drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: VERSION
+        run: node tools/version.mjs check
+      - name: Drift
+        run: node tools/check-drift.mjs

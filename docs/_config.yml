@@ -1,0 +1,40 @@
+# The documentation site, built by GitHub Pages' Jekyll from this folder
+# (.github/workflows/pages.yml). Pages are plain Markdown with no front
+# matter: the first heading is the title, and links between .md files
+# become links between pages.
+title: Illustrator PowerToys
+description: One plug-in for Adobe Illustrator, made of modules that each fix one inconvenience.
+url: https://jhauga.github.io
+baseurl: /illustrator-powertoys
+repository: jhauga/illustrator-powertoys
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter_opts:
+    disable: true
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+
+relative_links:
+  enabled: true
+  collections: false
+titles_from_headings:
+  enabled: true
+  strip_title: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# The page templates for new modules are for copying, not reading.
+exclude:
+  - _templates

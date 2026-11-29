@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script>
+    // The theme chosen on this site, before the page is drawn, so it does not flash.
+    try { var t = localStorage.getItem("ipt-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the page</a>
+  <header class="topbar">
+    <button class="menu-button" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="32" height="32"><span>Illustrator PowerToys</span></a>
+  </header>
+  <nav class="sidebar" id="menu" aria-label="Documentation">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="40" height="40"><span>Illustrator PowerToys</span></a>
+    {% for group in site.data.menu %}
+    <h2 class="menu-group">{{ group.title }}</h2>
+    <ul class="menu">
+      {% for item in group.items %}
+      {% assign open = false %}
+      {% if item.url == page.url %}{% assign open = true %}{% endif %}
+      {% for child in item.children %}{% if child.url == page.url %}{% assign open = true %}{% endif %}{% endfor %}
+      <li>
+        {% if item.external %}
+        <a href="{{ item.url }}">{{ item.title }} <span class="external" aria-label="on GitHub">↗</span></a>
+        {% else %}
+        <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endif %}
+        {% if item.children and open %}
+        <ul class="menu sub">
+          {% for child in item.children %}
+          <li><a href="{{ child.url | relative_url }}"{% if child.url == page.url %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+    <button class="theme-button" type="button">Theme: <span>Follow the system</span></button>
+  </nav>
+  <main id="content" class="page">
+    {{ content }}
+    <footer class="footer">
+      <p>{% if site.data.version %}Illustrator PowerToys {{ site.data.version.full }}. {% endif %}<a href="https://github.com/{{ site.repository }}">Source on GitHub</a>.
+        Not affiliated with Adobe or Microsoft; Illustrator is a trademark of Adobe.</p>
+    </footer>
+  </main>
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</body>
+</html>

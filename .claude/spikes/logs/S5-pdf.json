@@ -1,0 +1,17 @@
+{
+  "fixtures/big.ai": { "pdfContent": true, "bytes": 101114990 },
+  "fixtures/linked.ai": { "pdfContent": true, "bytes": 1130329 },
+  "fixtures/small-nopdf.ai": { "pdfContent": false, "bytes": 238669 },
+  "fixtures/small.ai": { "pdfContent": true, "bytes": 236078 },
+  "copies/big-saveCopy.ai": { "pdfContent": true, "bytes": 101115378 },
+  "copies/big-write.ai": { "pdfContent": true, "bytes": 101115423 },
+  "copies/linked-saveCopy.ai": { "pdfContent": true, "bytes": 1131185 },
+  "copies/linked-write.ai": { "pdfContent": true, "bytes": 1132912 },
+  "copies/recent-probe-saveCopy.ai": { "pdfContent": true, "bytes": 235934 },
+  "copies/recent-probe-write.ai": { "pdfContent": true, "bytes": 235927 },
+  "copies/small-nopdf-saveCopy.ai": { "pdfContent": false, "bytes": 238499 },
+  "copies/small-nopdf-write.ai": { "pdfContent": false, "bytes": 238786 },
+  "copies/small-saveCopy.ai": { "pdfContent": true, "bytes": 235913 },
+  "copies/small-write.ai": { "pdfContent": true, "bytes": 236209 },
+  "copies/two-open.ai": { "pdfContent": true, "bytes": 235917 }
+}

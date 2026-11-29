@@ -1,0 +1,77 @@
+# Paths a global excludes file may ignore. This repository tracks its own
+# .gitignore, its workflows, and its roadmap, constants and spike reports;
+# the rest of .claude/ and .github/ stays local.
+!/.gitignore
+!/.github/
+/.github/*
+!/.github/workflows/
+!/.claude/
+/.claude/*
+!/.claude/current.roadmap.md
+!/.claude/constants.md
+!/.claude/spikes/
+/task.bat
+/*.code-workspace
+
+# Build output
+/ui/CSXS/manifest.xml
+/build/
+/dist/
+/out/
+CMakeUserPresets.json
+*.aip
+*.zxp
+# The site's copies, made when it is published
+/docs/_site/
+/docs/_data/version.json
+/docs/assets/logo.svg
+/docs/assets/favicon.svg
+
+# Adobe SDKs are licensed for local use only and are never committed
+/sdk/
+/sdks/
+*Illustrator*SDK*/
+**/illustratorapi/
+**/samplecode/
+
+# Certificates, keys and secrets
+*.p12
+*.pfx
+*.pem
+*.key
+*.p8
+*.cer
+*.crt
+*.csr
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+.env
+.env.*
+*.secret
+secrets/
+
+# Logs and scratch space
+*.log
+logs/
+# The spike logs are kept: the spike reports are read from them.
+!/.claude/spikes/logs/
+.tmp/
+/tools/integration/results/
+
+# Editors and systems
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+xcuserdata/
+*.xcuserstate
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/

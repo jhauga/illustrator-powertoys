@@ -1,0 +1,32 @@
+{
+  "id": "snapshot-saver",
+  "name": "Snapshot Saver",
+  "summary": "Saves timestamped backup copies of changed documents to a folder, without touching the documents themselves.",
+  "stability": "stable",
+  "unofficial": false,
+  "defaultEnabled": false,
+  "settingsVersion": 1,
+  "testedHosts": ["30.x"],
+  "docs": "snapshot-saver",
+  "settings": [
+    { "key": "intervalMinutes", "type": "integer", "label": "Every", "unit": "minutes",
+      "min": 1, "max": 240, "step": 1, "default": 10,
+      "help": "How long after the last snapshot, or the first change, the next one is due." },
+    { "key": "maxPerDocument", "type": "integer", "label": "Keep per document",
+      "min": 1, "max": 500, "step": 1, "default": 20,
+      "help": "The oldest snapshots of a document go beyond this many." },
+    { "key": "folder", "type": "path", "kind": "folder", "label": "Snapshot folder",
+      "default": "{documents}/Illustrator PowerToys/Snapshots" },
+    { "key": "includeUnsaved", "type": "boolean", "label": "Snapshot documents never saved", "default": true,
+      "help": "Untitled documents, filed under their name and this session." },
+    { "key": "idleSeconds", "type": "integer", "label": "Wait for a pause of", "unit": "seconds",
+      "min": 0, "max": 60, "step": 1, "default": 5,
+      "help": "A snapshot waits until you have stopped editing for this long." },
+    { "key": "skipLargerThanMB", "type": "integer", "label": "Skip documents larger than", "unit": "MB",
+      "min": 0, "max": 100000, "step": 1, "default": 500, "advanced": true,
+      "help": "Judged from the last snapshot's size. 0 means no limit." },
+    { "key": "minFreeDiskMB", "type": "integer", "label": "Keep free on the disk", "unit": "MB",
+      "min": 0, "max": 1000000, "step": 1, "default": 1024, "advanced": true }
+  ],
+  "ui": { "extensions": [] }
+}

@@ -1,0 +1,81 @@
+/* Design tokens for every window. Cool neutrals carry the surfaces, one blue
+   carries actions and selection, and warm colors appear only in warnings and
+   errors. Text pairs are at least 4.5:1, indicators at least 3:1. */
+
+:root {
+  --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 19px;
+  --leading: 1.45;
+
+  /* 4 px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+  --sidebar-width: 232px;
+  --duration: 120ms;
+}
+
+:root,
+:root[data-theme="light"] {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --surface-sunken: #e9edf1;
+  --border: #d5dbe1;
+  --border-strong: #8a949e;
+  --text: #1f2328;
+  --text-muted: #4f5a65;
+  --accent: #1d5fc4;
+  --accent-hover: #174fa5;
+  --accent-text: #ffffff;
+  --accent-soft: #dce8fa;
+  --focus: #1d5fc4;
+  --ok: #1a7f37;
+  --off: #7d8590;
+  --warning-text: #6e4500;
+  --warning-bg: #fff1cc;
+  --error-text: #a8231c;
+  --error-bg: #fde8e7;
+  --shadow: 0 1px 2px rgba(31, 35, 40, 0.08);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #262729;
+  --surface: #2f3033;
+  --surface-sunken: #232426;
+  --border: #45484d;
+  --border-strong: #7d8590;
+  --text: #e8eaed;
+  --text-muted: #aab1ba;
+  --accent: #2f6bd0;
+  --accent-hover: #3a78de;
+  --accent-text: #ffffff;
+  --accent-soft: #2b3a52;
+  --focus: #8ab4f8;
+  --ok: #3fb950;
+  --off: #8b949e;
+  --warning-text: #f2c96d;
+  --warning-bg: #3a2f14;
+  --error-text: #ffaaa3;
+  --error-bg: #3d1f1d;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}

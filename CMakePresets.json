@@ -1,0 +1,158 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "win-x64",
+      "inherits": "base",
+      "displayName": "Windows x64, Visual Studio 2026",
+      "generator": "Visual Studio 18 2026",
+      "architecture": {
+        "value": "x64",
+        "strategy": "set"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "win-x64-test",
+      "inherits": "win-x64",
+      "displayName": "Windows x64 with test hooks and the template module",
+      "cacheVariables": {
+        "IPT_TEST_HOOKS": "ON"
+      }
+    },
+    {
+      "name": "win-x64-spikes",
+      "inherits": "win-x64-test",
+      "displayName": "Windows x64 with the spike probes and test hooks",
+      "cacheVariables": {
+        "IPT_SPIKES": "ON"
+      }
+    },
+    {
+      "name": "mac-universal",
+      "inherits": "base",
+      "displayName": "macOS universal (arm64 and x86_64), Xcode",
+      "generator": "Xcode",
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "mac-universal-test",
+      "inherits": "mac-universal",
+      "displayName": "macOS universal with test hooks and the template module",
+      "cacheVariables": {
+        "IPT_TEST_HOOKS": "ON"
+      }
+    },
+    {
+      "name": "mac-universal-spikes",
+      "inherits": "mac-universal-test",
+      "displayName": "macOS universal with the spike probes and test hooks",
+      "cacheVariables": {
+        "IPT_SPIKES": "ON"
+      }
+    },
+    {
+      "name": "logic-only",
+      "inherits": "base",
+      "displayName": "Logic and tests only, no SDK",
+      "cacheVariables": {
+        "IPT_WITH_SDK": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "win-x64-debug",
+      "configurePreset": "win-x64",
+      "configuration": "Debug"
+    },
+    {
+      "name": "win-x64-release",
+      "configurePreset": "win-x64",
+      "configuration": "Release"
+    },
+    {
+      "name": "win-x64-test-release",
+      "configurePreset": "win-x64-test",
+      "configuration": "Release"
+    },
+    {
+      "name": "win-x64-spikes-release",
+      "configurePreset": "win-x64-spikes",
+      "configuration": "Release"
+    },
+    {
+      "name": "mac-universal-debug",
+      "configurePreset": "mac-universal",
+      "configuration": "Debug"
+    },
+    {
+      "name": "mac-universal-release",
+      "configurePreset": "mac-universal",
+      "configuration": "Release"
+    },
+    {
+      "name": "mac-universal-test-release",
+      "configurePreset": "mac-universal-test",
+      "configuration": "Release"
+    },
+    {
+      "name": "mac-universal-spikes-release",
+      "configurePreset": "mac-universal-spikes",
+      "configuration": "Release"
+    },
+    {
+      "name": "logic-only",
+      "configurePreset": "logic-only",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "win-x64-release",
+      "configurePreset": "win-x64",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "mac-universal-release",
+      "configurePreset": "mac-universal",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "logic-only",
+      "configurePreset": "logic-only",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "layers-bottom-cue",
+  "name": "Layers Bottom Cue",
+  "summary": "Makes the bottom of the Layers panel obvious: an end marker layer under the last layer, or a highlight color on it.",
+  "stability": "stable",
+  "unofficial": false,
+  "defaultEnabled": false,
+  "settingsVersion": 1,
+  "testedHosts": ["30.x"],
+  "docs": "layers-bottom-cue",
+  "settings": [
+    { "key": "mode", "type": "enum", "control": "radio", "label": "Show the bottom with",
+      "options": [
+        { "value": "endMarker", "label": "An end marker layer" },
+        { "value": "bottomHighlight", "label": "A color on the bottom layer" } ],
+      "default": "endMarker" },
+    { "key": "markerName", "type": "string", "label": "Marker name", "maxLength": 64,
+      "default": "▁▁▁▁▁ end ▁▁▁▁▁",
+      "visibleWhen": { "mode": "endMarker" } },
+    { "key": "stripMarkerOnSave", "type": "boolean", "label": "Leave the marker out of saved files",
+      "default": true, "visibleWhen": { "mode": "endMarker" },
+      "help": "Best effort: a Save in the background can still keep it, and it is removed when such a file opens while this module is off." },
+    { "key": "highlightColor", "type": "color", "label": "Highlight color", "default": "#FF00FF",
+      "visibleWhen": { "mode": "bottomHighlight" } },
+    { "key": "restoreColorOnSave", "type": "boolean", "label": "Save files with the layer's own color",
+      "default": true, "visibleWhen": { "mode": "bottomHighlight" },
+      "help": "Best effort, as for the marker." }
+  ],
+  "ui": { "extensions": [] }
+}

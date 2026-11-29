@@ -1,0 +1,36 @@
+{
+  "id": "swatch-guard",
+  "name": "Swatch Guard",
+  "summary": "Keeps CC Library gradients, patterns and colors from piling up in the Swatches panel, and never touches swatches you made on purpose.",
+  "stability": "stable",
+  "unofficial": true,
+  "defaultEnabled": false,
+  "settingsVersion": 1,
+  "testedHosts": ["30.x"],
+  "docs": "swatch-guard",
+  "settings": [
+    { "key": "action", "type": "enum", "control": "radio", "label": "With a swatch a library item added",
+      "options": [
+        { "value": "quarantine", "label": "Move it into a swatch group" },
+        { "value": "remove", "label": "Remove it" } ],
+      "default": "quarantine",
+      "help": "Either way, art painted with it keeps its paint, and Undo Last Cleanup brings it back." },
+    { "key": "quarantineGroup", "type": "string", "label": "Group name", "maxLength": 64,
+      "default": "Swatch Guard", "visibleWhen": { "action": "quarantine" } },
+    { "key": "guardGradients", "type": "boolean", "label": "Gradients", "default": true },
+    { "key": "guardPatterns", "type": "boolean", "label": "Patterns", "default": true,
+      "help": "Only the swatch: the pattern stays defined while art uses it." },
+    { "key": "guardColors", "type": "boolean", "label": "Process and global colors", "default": true },
+    { "key": "guardSpotColors", "type": "boolean", "label": "Spot colors", "default": false,
+      "help": "Removing a spot color in use turns its art into process color, which changes separations." },
+    { "key": "allowlist", "type": "stringList", "label": "Never touch swatches named",
+      "maxItems": 50, "default": [],
+      "help": "Names, with * for any run of characters, for example Brand *." },
+    { "key": "protectedGroups", "type": "stringList", "label": "Never touch swatches in these groups",
+      "maxItems": 50, "default": [] },
+    { "key": "originWindowMs", "type": "integer", "label": "Time after a panel click", "unit": "ms",
+      "min": 300, "max": 5000, "step": 100, "default": 1500, "advanced": true,
+      "help": "How long after a click in an HTML panel such as Libraries a new swatch counts as its side effect." }
+  ],
+  "ui": { "extensions": [], "settingsPage": "swatch-guard/settings-page.js" }
+}

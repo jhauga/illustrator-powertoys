@@ -1,0 +1,19 @@
+{
+  "config": {
+    "default": true,
+    "MD013": { "line_length": 80, "code_blocks": false, "tables": false, "headings": false },
+    "MD024": { "siblings_only": true },
+    "MD033": { "allowed_elements": ["details", "summary", "br", "kbd"] }
+  },
+  "ignores": [
+    "node_modules/**",
+    "build/**",
+    "dist/**",
+    "third_party/**",
+    ".tmp/**",
+    ".claude/prompts/**",
+    ".claude/skills/**",
+    ".github/skills/**",
+    ".github/instructions/**"
+  ]
+}

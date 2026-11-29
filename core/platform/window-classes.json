@@ -1,0 +1,42 @@
+{
+  "fileVersion": 1,
+  "about": "Rules for what kind of window is under the pointer, as data so an Illustrator update can be answered without a code change. The classifier walks from the window under the pointer up through its ancestors and takes the first rule, in order, that any of them matches. Measured with the S1 probe; re-run it after every Illustrator update.",
+  "kinds": {
+    "canvas": "A document view",
+    "dialog": "A modal dialog",
+    "menu": "An open popup menu",
+    "toolbar": "The Tools panel",
+    "cepPanel": "An HTML (CEP) panel hosted in Illustrator's panel frames: the Libraries panel, or any other extension's panel",
+    "cepWindow": "An HTML (CEP) window of its own, such as PowerToys Settings",
+    "panel": "A native panel: Layers, Swatches, Color, Properties and the rest look alike",
+    "appBar": "The menu bar and the application bar",
+    "other": "Anything no rule matched"
+  },
+  "windows": {
+    "hosts": ["30.8.2"],
+    "verified": "2026-11-29",
+    "rules": [
+      { "kind": "menu", "class": "#32768" },
+      { "kind": "dialog", "ancestorClass": "#32770" },
+      { "kind": "canvas", "ancestorClass": "OWL.Document" },
+      { "kind": "cepPanel", "ancestorClass": "CefBrowserWindow", "andAncestorClass": "OWL.Palette" },
+      { "kind": "cepWindow", "ancestorClass": "PLUGPLUG_UI_NATIVE_WINDOW_CLASS_NAME" },
+      { "kind": "toolbar", "ancestorClass": "OWL.Toolbar" },
+      { "kind": "panel", "ancestorClass": "OWL.Palette" },
+      { "kind": "appBar", "ancestorClass": "OWL.ApplicationBar" }
+    ],
+    "notes": [
+      "A panel's frame says where it lives: an OWL.Dock under the illustrator window when docked, a top-level OWL.Dock when floating, an OWL.FrameDrawer when opened from a dock collapsed to icons.",
+      "No class or window text tells one native panel from another: every one is an untitled OWL.Palette holding a DroverLord - Window Class view. So the Layers panel cannot be singled out.",
+      "The Libraries panel is a cepPanel. The window between CefBrowserWindow and the panel has a class named by a GUID that changes with every start, so it is not a rule.",
+      "Wheel messages over CEP windows never reach Illustrator's main thread, so the input hook sees only their clicks.",
+      "Inside a modal dialog the hook still sees wheel and button messages; the window under the pointer is a DroverLord - Window Class view under the #32770."
+    ]
+  },
+  "mac": {
+    "hosts": [],
+    "verified": null,
+    "rules": [],
+    "notes": ["Not measured yet: the S1 probe's macOS half runs once a Mac is available."]
+  }
+}

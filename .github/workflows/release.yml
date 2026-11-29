@@ -1,0 +1,49 @@
+# A draft GitHub Release for a tag, with that version's CHANGELOG.md
+# section as its notes, marked pre-release while the version has a stage.
+# The installers and zips are built locally (tools/package.mjs) and attached
+# to the draft by hand before it is published, since building the plug-in
+# needs the Illustrator SDK.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to release, v followed by the version in VERSION
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    name: Draft the release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: The tag matches VERSION
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          version="$(node tools/version.mjs get)"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The tag $TAG does not match VERSION, $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Notes from CHANGELOG.md
+        run: node tools/version.mjs notes "$VERSION" > notes.md
+      - name: Draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          stage=()
+          case "$VERSION" in *-*) stage=(--prerelease) ;; esac
+          gh release create "$TAG" --draft --verify-tag --title "Illustrator PowerToys $VERSION" \
+            --notes-file notes.md "${stage[@]}"

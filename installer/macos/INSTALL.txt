@@ -1,0 +1,59 @@
+Illustrator PowerToys {{version}} for macOS
+
+Installing by hand, from this zip. The installer package does the same for
+you; use one or the other.
+
+Needs Adobe Illustrator 2026 (version 30.x) on macOS 12 or later, on Apple
+silicon or Intel.
+
+
+Install
+-------
+
+1. Quit Illustrator.
+
+2. Unzip the zip. This build is not notarized, and Illustrator does not load
+   a plug-in macOS has quarantined, so clear the quarantine flag from the
+   unzipped folder in Terminal (with the folder's own place if it is not in
+   Downloads):
+
+       xattr -dr com.apple.quarantine ~/Downloads/illustrator-powertoys
+
+3. Copy the folder
+
+       illustrator-powertoys/Plug-ins/illustrator-powertoys
+
+   into Illustrator's Plug-ins folder,
+
+       /Applications/Adobe Illustrator 2026/Plug-ins
+
+   Finder asks for an administrator's password.
+
+4. Copy the folder
+
+       illustrator-powertoys/CEP/com.illustratorpowertoys
+
+   into
+
+       ~/Library/Application Support/Adobe/CEP/extensions
+
+   (in Finder, choose Go > Go to Folder and paste that line; make the CEP and
+   extensions folders if they are not there). If a folder of that name is
+   there already, replace it.
+
+5. Start Illustrator. PowerToys Settings is in Illustrator > Settings.
+
+
+Uninstall
+---------
+
+Quit Illustrator, then in Terminal:
+
+    bash ~/Downloads/illustrator-powertoys/uninstall.sh
+
+It removes the plug-in and the extension, wherever the zip or the installer
+put them, and asks before removing your settings and logs.
+
+
+The license is in LICENSE.txt. Illustrator PowerToys is not affiliated with
+Adobe or Microsoft.

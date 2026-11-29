@@ -1,0 +1,801 @@
+{
+    "startedAt":  "2026-11-29T02:07:51.6652284-05:00",
+    "startSeconds":  18,
+    "saves":  [
+                  {
+                      "kind":  "menuSave",
+                      "mode":  "insertInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  false,
+                                    "layers":  [
+                                                   "Layer 1"
+                                               ],
+                                    "name":  "menuSave-insertInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  true,
+                                   "layers":  [
+                                                  "Layer 1",
+                                                  "IPT S6 marker"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "save",
+                      "mode":  "insertInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  false,
+                                    "layers":  [
+                                                   "Layer 1"
+                                               ],
+                                    "name":  "save-insertInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  true,
+                                   "layers":  [
+                                                  "Layer 1",
+                                                  "IPT S6 marker"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "menuSave",
+                      "mode":  "stripInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  true,
+                                    "layers":  [
+                                                   "Layer 1",
+                                                   "IPT S6 marker"
+                                               ],
+                                    "name":  "menuSave-stripInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  false,
+                                   "layers":  [
+                                                  "Layer 1"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "save",
+                      "mode":  "stripInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  true,
+                                    "layers":  [
+                                                   "Layer 1",
+                                                   "IPT S6 marker"
+                                               ],
+                                    "name":  "save-stripInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  false,
+                                   "layers":  [
+                                                  "Layer 1"
+                                              ]
+                               },
+                      "exported":  null
+                  }
+              ],
+    "stress":  [
+                   {
+                       "mode":  "none",
+                       "how":  "move",
+                       "ops":  200,
+                       "seconds":  25.088507099999998,
+                       "failures":  0,
+                       "alive":  true,
+                       "lastOp":  200,
+                       "stage":  "undo depth",
+                       "aliveAtEnd":  true,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  40,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  60,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  80,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  100,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  120,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  140,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  160,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  180,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  200,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "how":  "reinsert",
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moveErrors":  0,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+                                      {
+                                          "edits":  0,
+                                          "how":  "reinsert",
+                                          "layers":  6,
+                                          "markerIsLast":  false,
+                                          "markerPresent":  false,
+                                          "moveErrors":  0,
+                                          "moves":  0,
+                                          "triggers":  0
+                                      },
+                                      {
+                                          "edits":  0,
+                                          "how":  "reinsert",
+                                          "layers":  6,
+                                          "markerIsLast":  false,
+                                          "markerPresent":  false,
+                                          "moveErrors":  0,
+                                          "moves":  0,
+                                          "triggers":  0
+                                      }
+                                  ],
+                       "undoDepth":  {
+                                         "undos":  800,
+                                         "layers":  [
+                                                        "Layer 1"
+                                                    ]
+                                     }
+                   },
+                   {
+                       "mode":  "standard",
+                       "how":  "move",
+                       "ops":  200,
+                       "seconds":  24.4608149,
+                       "failures":  0,
+                       "alive":  true,
+                       "lastOp":  200,
+                       "stage":  "undo depth",
+                       "aliveAtEnd":  true,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  6,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  3,
+                                                         "triggers":  7
+                                                     }
+                                       },
+                                       {
+                                           "op":  40,
+                                           "stats":  {
+                                                         "edits":  13,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  7,
+                                                         "triggers":  16
+                                                     }
+                                       },
+                                       {
+                                           "op":  60,
+                                           "stats":  {
+                                                         "edits":  21,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  12,
+                                                         "triggers":  24
+                                                     }
+                                       },
+                                       {
+                                           "op":  80,
+                                           "stats":  {
+                                                         "edits":  29,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  17,
+                                                         "triggers":  35
+                                                     }
+                                       },
+                                       {
+                                           "op":  100,
+                                           "stats":  {
+                                                         "edits":  36,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  22,
+                                                         "triggers":  46
+                                                     }
+                                       },
+                                       {
+                                           "op":  120,
+                                           "stats":  {
+                                                         "edits":  44,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  27,
+                                                         "triggers":  57
+                                                     }
+                                       },
+                                       {
+                                           "op":  140,
+                                           "stats":  {
+                                                         "edits":  52,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  30,
+                                                         "triggers":  66
+                                                     }
+                                       },
+                                       {
+                                           "op":  160,
+                                           "stats":  {
+                                                         "edits":  58,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  34,
+                                                         "triggers":  74
+                                                     }
+                                       },
+                                       {
+                                           "op":  180,
+                                           "stats":  {
+                                                         "edits":  63,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  36,
+                                                         "triggers":  80
+                                                     }
+                                       },
+                                       {
+                                           "op":  200,
+                                           "stats":  {
+                                                         "edits":  70,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  40,
+                                                         "triggers":  90
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+                                      {
+                                          "edits":  70,
+                                          "how":  "move",
+                                          "layers":  7,
+                                          "markerIsLast":  true,
+                                          "markerPresent":  true,
+                                          "moveErrors":  0,
+                                          "moves":  40,
+                                          "triggers":  90
+                                      },
+                                      {
+                                          "edits":  70,
+                                          "how":  "move",
+                                          "layers":  7,
+                                          "markerIsLast":  true,
+                                          "markerPresent":  true,
+                                          "moveErrors":  0,
+                                          "moves":  40,
+                                          "triggers":  90
+                                      }
+                                  ],
+                       "undoDepth":  {
+                                         "undos":  800,
+                                         "layers":  [
+                                                        "Layer 1"
+                                                    ]
+                                     }
+                   },
+                   {
+                       "mode":  "silent",
+                       "how":  "move",
+                       "ops":  200,
+                       "seconds":  24.4309813,
+                       "failures":  0,
+                       "alive":  true,
+                       "lastOp":  200,
+                       "stage":  "undo depth",
+                       "aliveAtEnd":  true,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  6,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  3,
+                                                         "triggers":  8
+                                                     }
+                                       },
+                                       {
+                                           "op":  40,
+                                           "stats":  {
+                                                         "edits":  13,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  7,
+                                                         "triggers":  17
+                                                     }
+                                       },
+                                       {
+                                           "op":  60,
+                                           "stats":  {
+                                                         "edits":  20,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  11,
+                                                         "triggers":  25
+                                                     }
+                                       },
+                                       {
+                                           "op":  80,
+                                           "stats":  {
+                                                         "edits":  26,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  14,
+                                                         "triggers":  34
+                                                     }
+                                       },
+                                       {
+                                           "op":  100,
+                                           "stats":  {
+                                                         "edits":  34,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  20,
+                                                         "triggers":  47
+                                                     }
+                                       },
+                                       {
+                                           "op":  120,
+                                           "stats":  {
+                                                         "edits":  41,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  25,
+                                                         "triggers":  58
+                                                     }
+                                       },
+                                       {
+                                           "op":  140,
+                                           "stats":  {
+                                                         "edits":  49,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  28,
+                                                         "triggers":  67
+                                                     }
+                                       },
+                                       {
+                                           "op":  160,
+                                           "stats":  {
+                                                         "edits":  57,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  33,
+                                                         "triggers":  78
+                                                     }
+                                       },
+                                       {
+                                           "op":  180,
+                                           "stats":  {
+                                                         "edits":  64,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  37,
+                                                         "triggers":  86
+                                                     }
+                                       },
+                                       {
+                                           "op":  200,
+                                           "stats":  {
+                                                         "edits":  72,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  41,
+                                                         "triggers":  94
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+                                      {
+                                          "edits":  72,
+                                          "how":  "move",
+                                          "layers":  7,
+                                          "markerIsLast":  true,
+                                          "markerPresent":  true,
+                                          "moveErrors":  0,
+                                          "moves":  41,
+                                          "triggers":  94
+                                      },
+                                      {
+                                          "edits":  72,
+                                          "how":  "move",
+                                          "layers":  7,
+                                          "markerIsLast":  true,
+                                          "markerPresent":  true,
+                                          "moveErrors":  0,
+                                          "moves":  41,
+                                          "triggers":  94
+                                      }
+                                  ],
+                       "undoDepth":  {
+                                         "undos":  800,
+                                         "layers":  [
+                                                        "Layer 1"
+                                                    ]
+                                     }
+                   },
+                   {
+                       "mode":  "append",
+                       "how":  "move",
+                       "ops":  200,
+                       "seconds":  24.6439836,
+                       "failures":  0,
+                       "alive":  true,
+                       "lastOp":  200,
+                       "stage":  "undo depth",
+                       "aliveAtEnd":  true,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  7,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  5,
+                                                         "triggers":  10
+                                                     }
+                                       },
+                                       {
+                                           "op":  40,
+                                           "stats":  {
+                                                         "edits":  15,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  10,
+                                                         "triggers":  18
+                                                     }
+                                       },
+                                       {
+                                           "op":  60,
+                                           "stats":  {
+                                                         "edits":  21,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  14,
+                                                         "triggers":  24
+                                                     }
+                                       },
+                                       {
+                                           "op":  80,
+                                           "stats":  {
+                                                         "edits":  29,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  19,
+                                                         "triggers":  34
+                                                     }
+                                       },
+                                       {
+                                           "op":  100,
+                                           "stats":  {
+                                                         "edits":  36,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  21,
+                                                         "triggers":  42
+                                                     }
+                                       },
+                                       {
+                                           "op":  120,
+                                           "stats":  {
+                                                         "edits":  43,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  25,
+                                                         "triggers":  51
+                                                     }
+                                       },
+                                       {
+                                           "op":  140,
+                                           "stats":  {
+                                                         "edits":  50,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  29,
+                                                         "triggers":  60
+                                                     }
+                                       },
+                                       {
+                                           "op":  160,
+                                           "stats":  {
+                                                         "edits":  58,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  34,
+                                                         "triggers":  71
+                                                     }
+                                       },
+                                       {
+                                           "op":  180,
+                                           "stats":  {
+                                                         "edits":  65,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  38,
+                                                         "triggers":  79
+                                                     }
+                                       },
+                                       {
+                                           "op":  200,
+                                           "stats":  {
+                                                         "edits":  72,
+                                                         "how":  "move",
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moveErrors":  0,
+                                                         "moves":  42,
+                                                         "triggers":  87
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+                                      {
+                                          "edits":  72,
+                                          "how":  "move",
+                                          "layers":  7,
+                                          "markerIsLast":  true,
+                                          "markerPresent":  true,
+                                          "moveErrors":  0,
+                                          "moves":  42,
+                                          "triggers":  87
+                                      },
+                                      {
+                                          "edits":  72,
+                                          "how":  "move",
+                                          "layers":  7,
+                                          "markerIsLast":  true,
+                                          "markerPresent":  true,
+                                          "moveErrors":  0,
+                                          "moves":  42,
+                                          "triggers":  87
+                                      }
+                                  ],
+                       "undoDepth":  {
+                                         "undos":  800,
+                                         "layers":  [
+                                                        "Layer 1"
+                                                    ]
+                                     }
+                   }
+               ],
+    "finishedAt":  "2026-11-29T02:10:44.1808487-05:00"
+}

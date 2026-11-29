@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- tools/gen-manifest.mjs writes CSXS/manifest.xml from this file, VERSION
+     and each module's ui.extensions. Version @VERSION_FULL@. -->
+<ExtensionManifest Version="12.0" ExtensionBundleId="com.illustratorpowertoys" ExtensionBundleVersion="@VERSION_NUMERIC@"
+                   ExtensionBundleName="Illustrator PowerToys" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ExtensionList>
+    <Extension Id="com.illustratorpowertoys.settings" Version="@VERSION_NUMERIC@"/>
+@MODULE_EXTENSION_LIST@
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="ILST" Version="[30.0,99.9]"/>
+    </HostList>
+    <LocaleList>
+      <Locale Code="All"/>
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="12.0"/>
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="com.illustratorpowertoys.settings">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./settings/index.html</MainPath>
+          <CEFCommandLine>
+            <Parameter>--allow-file-access-from-files</Parameter>
+            <Parameter>--allow-file-access</Parameter>
+          </CEFCommandLine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Modeless</Type>
+          <Menu>PowerToys Settings</Menu>
+          <Geometry>
+            <Size>
+              <Height>600</Height>
+              <Width>860</Width>
+            </Size>
+            <MinSize>
+              <Height>420</Height>
+              <Width>640</Width>
+            </MinSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+@MODULE_DISPATCH_INFO_LIST@
+  </DispatchInfoList>
+</ExtensionManifest>

@@ -1,0 +1,54 @@
+# Builds docs/ with GitHub Pages' own Jekyll and publishes it as the
+# project's site, on every push to main. The repository's Pages setting must
+# have its source set to GitHub Actions.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: The docs are current
+        run: node tools/gen-docs.mjs --check
+      - name: The version and the mark, from their one source each
+        run: |
+          mkdir -p docs/_data
+          node tools/version.mjs derive > docs/_data/version.json
+          cp logo.svg favicon.svg docs/assets/
+      - uses: actions/configure-pages@v6
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site
+
+  deploy:
+    name: Publish it
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

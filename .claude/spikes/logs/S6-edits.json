@@ -1,0 +1,214 @@
+{
+    "startedAt":  "2026-11-28T16:25:59.1931773-05:00",
+    "startSeconds":  15,
+    "stress":  [
+                   {
+                       "mode":  "none",
+                       "ops":  200,
+                       "seconds":  25.6346495,
+                       "failures":  0,
+                       "alive":  true,
+                       "lastOp":  200,
+                       "stage":  "undo depth",
+                       "aliveAtEnd":  true,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  40,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  60,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  80,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  100,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  120,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  140,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  160,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  180,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       },
+                                       {
+                                           "op":  200,
+                                           "stats":  {
+                                                         "edits":  0,
+                                                         "layers":  6,
+                                                         "markerIsLast":  false,
+                                                         "markerPresent":  false,
+                                                         "moves":  0,
+                                                         "triggers":  0
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+                                      {
+                                          "edits":  0,
+                                          "layers":  6,
+                                          "markerIsLast":  false,
+                                          "markerPresent":  false,
+                                          "moves":  0,
+                                          "triggers":  0
+                                      },
+                                      {
+                                          "edits":  0,
+                                          "layers":  6,
+                                          "markerIsLast":  false,
+                                          "markerPresent":  false,
+                                          "moves":  0,
+                                          "triggers":  0
+                                      }
+                                  ],
+                       "undoDepth":  {
+                                         "undos":  800,
+                                         "layers":  [
+                                                        "Layer 1"
+                                                    ]
+                                     }
+                   },
+                   {
+                       "mode":  "standard",
+                       "ops":  200,
+                       "seconds":  14.504024999999999,
+                       "failures":  1,
+                       "alive":  false,
+                       "lastOp":  38,
+                       "stage":  "operations",
+                       "aliveAtEnd":  false,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  6,
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moves":  3,
+                                                         "triggers":  9
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+
+                                  ],
+                       "undoDepth":  null
+                   },
+                   {
+                       "mode":  "silent",
+                       "ops":  200,
+                       "seconds":  10.882438299999999,
+                       "failures":  2,
+                       "alive":  false,
+                       "lastOp":  22,
+                       "stage":  "operations",
+                       "aliveAtEnd":  false,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  2,
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moves":  1,
+                                                         "triggers":  3
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+
+                                  ],
+                       "undoDepth":  null
+                   },
+                   {
+                       "mode":  "append",
+                       "ops":  200,
+                       "failed":  "The server threw an exception. (Exception from HRESULT: 0x80010105 (RPC_E_SERVERFAULT))",
+                       "crashed":  false,
+                       "seconds":  62.260769399999994
+                   }
+               ],
+    "finishedAt":  "2026-11-28T16:29:39.2112854-05:00"
+}

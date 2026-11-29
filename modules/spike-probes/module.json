@@ -1,0 +1,17 @@
+{
+  "id": "spike-probes",
+  "name": "Spike Probes",
+  "summary": "Experiments that answer open design questions before modules rely on the answers. Spike builds only.",
+  "stability": "experimental",
+  "unofficial": true,
+  "defaultEnabled": true,
+  "settingsVersion": 1,
+  "testedHosts": ["30.x", "31.x"],
+  "settings": [],
+  "ui": {
+    "extensions": [
+      { "id": "spike-palette-modeless", "type": "Modeless", "main": "spikes/palette.html", "width": 560, "height": 320 },
+      { "id": "spike-palette-modal", "type": "ModalDialog", "main": "spikes/palette.html", "width": 560, "height": 320 }
+    ]
+  }
+}

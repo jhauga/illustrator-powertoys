@@ -1,0 +1,83 @@
+{
+    "startedAt":  "2026-11-28T16:04:39.5480806-05:00",
+    "quick":  false,
+    "startSeconds":  15,
+    "before":  {
+                   "byClient":  {
+
+                                },
+                   "byMethod":  {
+
+                                },
+                   "events":  0,
+                   "lastClient":  "",
+                   "lastMethod":  "",
+                   "listening":  true,
+                   "offThread":  0,
+                   "requests":  0,
+                   "responses":  0
+               },
+    "mainExit":  0,
+    "afterClose":  {
+                       "helloMs":  4.126,
+                       "hello":  {
+                                     "coreVersion":  "1.0.0-alpha.0.0.0",
+                                     "hostVersion":  "30.8.2",
+                                     "platform":  "windows",
+                                     "protocol":  1,
+                                     "safeMode":  false,
+                                     "safeModeReason":  "none",
+                                     "sdkApiVersion":  "31.0"
+                                 },
+                       "bridge":  {
+                                      "byClient":  {
+                                                       "bench-csxs":  4982,
+                                                       "settings":  8,
+                                                       "spike-palette":  1
+                                                   },
+                                      "byMethod":  {
+                                                       "core.bench.echo":  4981,
+                                                       "core.getInfo":  2,
+                                                       "core.getSettings":  2,
+                                                       "core.hello":  2,
+                                                       "core.listModules":  2,
+                                                       "core.openWindow":  1,
+                                                       "spike-probes.s2.windowReady":  1
+                                                   },
+                                      "events":  0,
+                                      "lastClient":  "bench-csxs",
+                                      "lastMethod":  "core.bench.echo",
+                                      "listening":  true,
+                                      "offThread":  0,
+                                      "requests":  4991,
+                                      "responses":  4991
+                                  }
+                   },
+    "after":  {
+                  "byClient":  {
+                                   "bench-csxs":  5182,
+                                   "settings":  12,
+                                   "spike-palette":  1
+                               },
+                  "byMethod":  {
+                                   "core.bench.echo":  5181,
+                                   "core.getInfo":  3,
+                                   "core.getSettings":  3,
+                                   "core.hello":  3,
+                                   "core.listModules":  3,
+                                   "core.openWindow":  1,
+                                   "spike-probes.s2.windowReady":  1
+                               },
+                  "events":  0,
+                  "lastClient":  "bench-csxs",
+                  "lastMethod":  "core.bench.echo",
+                  "listening":  true,
+                  "offThread":  0,
+                  "requests":  5195,
+                  "responses":  5195
+              },
+    "log":  [
+                "2026-11-28T16:04:43.940 error core CSXS: could not listen for bridge requests"
+            ],
+    "finishedAt":  "2026-11-28T16:12:15.4144220-05:00"
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Remote debugging ports for development: with PlayerDebugMode on, open
+     http://localhost:8701 in Chrome while the settings window is open. The
+     release bundle leaves this file out. -->
+<ExtensionList>
+  <Extension Id="com.illustratorpowertoys.settings">
+    <HostList>
+      <Host Name="ILST" Port="8701"/>
+    </HostList>
+  </Extension>
+  <Extension Id="com.illustratorpowertoys.palette">
+    <HostList>
+      <Host Name="ILST" Port="8704"/>
+    </HostList>
+  </Extension>
+  <Extension Id="com.illustratorpowertoys.layers">
+    <HostList>
+      <Host Name="ILST" Port="8705"/>
+    </HostList>
+  </Extension>
+  <!-- Spike builds only (IPT_SPIKES): the S2 palette windows. -->
+  <Extension Id="com.illustratorpowertoys.spike-palette-modeless">
+    <HostList>
+      <Host Name="ILST" Port="8702"/>
+    </HostList>
+  </Extension>
+  <Extension Id="com.illustratorpowertoys.spike-palette-modal">
+    <HostList>
+      <Host Name="ILST" Port="8703"/>
+    </HostList>
+  </Extension>
+</ExtensionList>

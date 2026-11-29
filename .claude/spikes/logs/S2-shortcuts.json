@@ -1,0 +1,243 @@
+{
+  "kys": "C:/Program Files/Adobe/Adobe Illustrator 2026/Presets/en_US/Keyboard Shortcuts/Illustrator Defaults.kys",
+  "takenCombos": 238,
+  "candidates": [
+    {
+      "keys": [
+        "Ctrl",
+        "Shift",
+        "K"
+      ],
+      "combo": "Ctrl + Shift + K",
+      "free": false,
+      "usedBy": [
+        "color"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "P"
+      ],
+      "combo": "Ctrl + Alt + P",
+      "free": false,
+      "usedBy": [
+        "document"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Shift",
+        "Alt",
+        "P"
+      ],
+      "combo": "Ctrl + Shift + Alt + P",
+      "free": false,
+      "usedBy": [
+        "Package Menu Item"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Shift",
+        "K"
+      ],
+      "combo": "Ctrl + Alt + Shift + K",
+      "free": false,
+      "usedBy": [
+        "KBSC Menu Item"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Shift",
+        "Alt",
+        "Space"
+      ],
+      "combo": "Ctrl + Shift + Alt + Space",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Shift",
+        "1"
+      ],
+      "combo": "Ctrl + Shift + 1",
+      "free": false,
+      "usedBy": [
+        "resetRotationView"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Shift",
+        "2"
+      ],
+      "combo": "Ctrl + Shift + 2",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "1"
+      ],
+      "combo": "Ctrl + Alt + 1",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "2"
+      ],
+      "combo": "Ctrl + Alt + 2",
+      "free": false,
+      "usedBy": [
+        "unlockAll"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "9"
+      ],
+      "combo": "Ctrl + Alt + 9",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Shift",
+        "9"
+      ],
+      "combo": "Ctrl + Shift + 9",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Shift",
+        "9"
+      ],
+      "combo": "Ctrl + Alt + Shift + 9",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Shift",
+        "0"
+      ],
+      "combo": "Ctrl + Alt + Shift + 0",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Shift",
+        "C"
+      ],
+      "combo": "Ctrl + Alt + Shift + C",
+      "free": false,
+      "usedBy": [
+        "toggleLineComposer"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Shift",
+        "X"
+      ],
+      "combo": "Ctrl + Alt + Shift + X",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Q"
+      ],
+      "combo": "Ctrl + Alt + Q",
+      "free": false,
+      "usedBy": [
+        "clearTrack"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Shift",
+        "Q"
+      ],
+      "combo": "Ctrl + Alt + Shift + Q",
+      "free": true,
+      "usedBy": [],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Shift",
+        "Y"
+      ],
+      "combo": "Ctrl + Shift + Y",
+      "free": false,
+      "usedBy": [
+        "textthreads"
+      ],
+      "reserved": false
+    },
+    {
+      "keys": [
+        "Ctrl",
+        "Alt",
+        "Y"
+      ],
+      "combo": "Ctrl + Alt + Y",
+      "free": false,
+      "usedBy": [
+        "raster"
+      ],
+      "reserved": false
+    }
+  ]
+}

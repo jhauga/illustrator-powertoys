@@ -1,0 +1,32 @@
+{
+  "id": "custom-layers-panel",
+  "name": "Custom Layers Panel",
+  "summary": "A Layers panel you can tune: row height, room after the last layer, an end rule, and smooth scrolling through large documents.",
+  "stability": "beta",
+  "unofficial": false,
+  "defaultEnabled": true,
+  "settingsVersion": 1,
+  "testedHosts": ["30.x"],
+  "docs": "custom-layers-panel",
+  "settings": [
+    { "key": "rowHeight", "type": "integer", "label": "Row height", "unit": "px", "min": 16, "max": 48, "step": 1, "default": 24 },
+    { "key": "bottomPadding", "type": "integer", "label": "Room after the last row", "unit": "px", "min": 0, "max": 1000, "step": 10,
+      "default": 120, "help": "Empty space to scroll into, so the last layer need not sit at the panel's edge." },
+    { "key": "showEndRule", "type": "boolean", "label": "Mark the end of the list", "default": true },
+    { "key": "indentWidth", "type": "integer", "label": "Indent per level", "unit": "px", "min": 8, "max": 32, "step": 1, "default": 16 },
+    { "key": "showObjects", "type": "boolean", "label": "Show objects, not only layers", "default": true,
+      "help": "Paths, groups, text and the rest, under their layers." },
+    { "key": "showDecorativeLayers", "type": "boolean", "label": "Show layers PowerToys adds", "default": false,
+      "help": "Such as Layers Bottom Cue's end marker." },
+    { "key": "syncSelection", "type": "boolean", "label": "Follow and change the selection", "default": true,
+      "help": "Clicking a row selects its objects, and what you select on the canvas shows here." },
+    { "key": "wheelMultiplier", "type": "number", "label": "Scroll speed", "unit": "x", "min": 0.5, "max": 5, "step": 0.25, "default": 1,
+      "help": "The panel's own: Scroll Boost does not reach HTML panels." },
+    { "key": "pageSize", "type": "integer", "label": "Rows sent at a time", "min": 50, "max": 2000, "step": 50, "default": 500,
+      "advanced": true, "help": "How many children of an opened row come at once; a Show more row asks for the next." }
+  ],
+  "ui": { "extensions": [
+    { "id": "layers", "type": "Panel", "main": "custom-layers-panel/index.html", "menu": "Layers (PowerToys)",
+      "width": 320, "height": 600, "minWidth": 240, "minHeight": 200 }
+  ] }
+}

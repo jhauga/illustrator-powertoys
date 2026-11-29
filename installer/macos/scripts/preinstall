@@ -1,0 +1,8 @@
+#!/bin/bash
+# Refuses to install while Illustrator runs: a loaded plug-in must not be
+# replaced under it.
+if pgrep -xq "Adobe Illustrator"; then
+  echo "Illustrator is running. Quit it, then run the installer again." >&2
+  exit 1
+fi
+exit 0

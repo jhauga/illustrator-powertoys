@@ -1,0 +1,327 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--surface);
+}
+
+.message {
+  padding: var(--space-4);
+}
+
+.message[hidden] {
+  display: none;
+}
+
+.message p {
+  margin: 0 0 var(--space-3);
+}
+
+.scroller {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  outline: none;
+}
+
+.scroller[hidden] {
+  display: none;
+}
+
+.spacer {
+  position: relative;
+}
+
+.rows {
+  position: absolute;
+  inset: 0;
+}
+
+.row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--surface-sunken);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.row.layer {
+  background: var(--bg);
+}
+
+.row .col {
+  flex: 0 0 22px;
+  display: flex;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.row .toggle {
+  align-self: stretch;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.row .toggle:hover {
+  color: var(--text);
+  background: var(--surface-sunken);
+}
+
+.row .toggle:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: -1px;
+}
+
+.row .toggle:disabled {
+  cursor: default;
+  background: none;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* The lock shows only when locked, and faintly on hover. */
+.row .toggle.lock .icon {
+  opacity: 0;
+}
+
+.row .toggle.lock.is-on .icon {
+  opacity: 1;
+}
+
+.row .toggle.lock:hover .icon {
+  opacity: 0.45;
+}
+
+.row .toggle.lock.is-on:hover .icon {
+  opacity: 1;
+}
+
+/* Hidden or locked by a row above it. */
+.row .toggle.eye.inherited .icon,
+.row .toggle.lock.inherited:not(.is-on) .icon {
+  opacity: 0.35;
+}
+
+.row .tree {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.row .caret,
+.row .caret-space {
+  flex: 0 0 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+}
+
+.row .caret:hover {
+  color: var(--text);
+}
+
+.row .swatch {
+  flex: 0 0 4px;
+  height: 14px;
+  border-radius: 1px;
+}
+
+.row .icon {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.row .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row .rename {
+  flex: 1;
+  min-width: 0;
+  height: calc(100% - 4px);
+  box-sizing: border-box;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--focus);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.row .rename:focus {
+  outline: none;
+}
+
+.row.layer .name {
+  font-weight: 600;
+}
+
+.row.is-hidden .name {
+  color: var(--text-muted);
+}
+
+.row.is-template .name {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.row.is-noprint .name {
+  font-style: italic;
+}
+
+.row.is-clip .name {
+  text-decoration: underline;
+}
+
+/* Selected, holding something selected, and the current layer: a square
+   in the layer's color at the right, as in the native panel, and a mark at
+   the edge for the current layer. */
+.row {
+  padding-right: 8px;
+}
+
+.row.is-selected {
+  background: var(--accent-soft);
+}
+
+.row .sel {
+  flex: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.row .sel::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+}
+
+.row.is-selected .sel::after {
+  background: var(--row-color, var(--accent));
+}
+
+.row.is-partial .sel::after {
+  width: 4px;
+  height: 4px;
+  background: var(--row-color, var(--accent));
+}
+
+.row.is-current::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 50%;
+  margin-top: -4px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-right: 4px solid var(--text-muted);
+}
+
+/* Dragging: the rows on their way faint, and where they would go. */
+.row.is-dragged {
+  opacity: 0.45;
+}
+
+body.is-dragging,
+body.is-dragging * {
+  cursor: grabbing !important;
+}
+
+.drop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.drop[hidden] {
+  display: none;
+}
+
+.drop.line {
+  height: 2px;
+  background: var(--accent);
+}
+
+.drop.into {
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.drop.is-refused.line {
+  background: var(--error-text);
+}
+
+.drop.is-refused.into {
+  border-color: var(--error-text);
+}
+
+.row.more {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.end-rule {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.end-rule[hidden] {
+  display: none;
+}
+
+.end-rule::before,
+.end-rule::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+
+.note {
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: var(--text-xs);
+}
+
+.note[hidden] {
+  display: none;
+}

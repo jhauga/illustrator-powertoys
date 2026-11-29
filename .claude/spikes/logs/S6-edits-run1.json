@@ -1,0 +1,414 @@
+{
+    "startedAt":  "2026-11-28T16:21:45.8392416-05:00",
+    "startSeconds":  15,
+    "saves":  [
+                  {
+                      "kind":  "save",
+                      "mode":  "insertInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  false,
+                                    "layers":  [
+                                                   "Layer 1"
+                                               ],
+                                    "name":  "save-insertInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  true,
+                                   "layers":  [
+                                                  "Layer 1",
+                                                  "IPT S6 marker"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "saveAs",
+                      "mode":  "insertInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  false,
+                                    "layers":  [
+                                                   "Layer 1"
+                                               ],
+                                    "name":  "saveAs-insertInPre-as.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  true,
+                                   "layers":  [
+                                                  "Layer 1",
+                                                  "IPT S6 marker"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "exportPng",
+                      "mode":  "insertInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  false,
+                                    "marker":  false,
+                                    "layers":  [
+                                                   "Layer 1"
+                                               ],
+                                    "name":  "exportPng-insertInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  null,
+                      "exported":  true
+                  },
+                  {
+                      "kind":  "exportForScreens",
+                      "mode":  "insertInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  false,
+                                    "marker":  false,
+                                    "layers":  [
+                                                   "Layer 1"
+                                               ],
+                                    "name":  "exportForScreens-insertInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  null,
+                      "exported":  1
+                  },
+                  {
+                      "kind":  "writeCopy",
+                      "mode":  "insertInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  false,
+                                    "marker":  false,
+                                    "layers":  [
+                                                   "Layer 1"
+                                               ],
+                                    "name":  "writeCopy-insertInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  true,
+                                   "layers":  [
+                                                  "Layer 1",
+                                                  "IPT S6 marker"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "save",
+                      "mode":  "stripInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  true,
+                                    "layers":  [
+                                                   "Layer 1",
+                                                   "IPT S6 marker"
+                                               ],
+                                    "name":  "save-stripInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  false,
+                                   "layers":  [
+                                                  "Layer 1"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "saveAs",
+                      "mode":  "stripInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  true,
+                                    "marker":  true,
+                                    "layers":  [
+                                                   "Layer 1",
+                                                   "IPT S6 marker"
+                                               ],
+                                    "name":  "saveAs-stripInPre-as.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  false,
+                                   "layers":  [
+                                                  "Layer 1"
+                                              ]
+                               },
+                      "exported":  null
+                  },
+                  {
+                      "kind":  "writeCopy",
+                      "mode":  "stripInPre",
+                      "before":  {
+                                     "saved":  false,
+                                     "layers":  [
+                                                    "Layer 1"
+                                                ]
+                                 },
+                      "after":  {
+                                    "saved":  false,
+                                    "marker":  true,
+                                    "layers":  [
+                                                   "Layer 1",
+                                                   "IPT S6 marker"
+                                               ],
+                                    "name":  "writeCopy-stripInPre.ai"
+                                },
+                      "failure":  null,
+                      "file":  {
+                                   "marker":  false,
+                                   "layers":  [
+                                                  "Layer 1"
+                                              ]
+                               },
+                      "exported":  null
+                  }
+              ],
+    "undo":  [
+                 {
+                     "mode":  "standard",
+                     "deferred":  false,
+                     "seen":  {
+                                  "start":  [
+                                                "probe standard",
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "undo1":  [
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "undo2":  [
+                                                "base"
+                                            ],
+                                  "redo1":  [
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "redo2":  [
+                                                "probe standard",
+                                                "user step",
+                                                "base"
+                                            ]
+                              }
+                 },
+                 {
+                     "mode":  "standard",
+                     "deferred":  true,
+                     "seen":  {
+                                  "start":  [
+                                                "probe standard",
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "undo1":  [
+                                                "\u003cLayer\u003e",
+                                                "base"
+                                            ],
+                                  "undo2":  [
+                                                "\u003cLayer\u003e",
+                                                "Layer 1"
+                                            ],
+                                  "redo1":  [
+                                                "\u003cLayer\u003e",
+                                                "base"
+                                            ],
+                                  "redo2":  [
+                                                "\u003cLayer\u003e",
+                                                "user step",
+                                                "base"
+                                            ]
+                              }
+                 },
+                 {
+                     "mode":  "silent",
+                     "deferred":  false,
+                     "seen":  {
+                                  "start":  [
+                                                "probe silent",
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "undo1":  [
+                                                "base"
+                                            ],
+                                  "undo2":  [
+                                                "Layer 1"
+                                            ],
+                                  "redo1":  [
+                                                "base"
+                                            ],
+                                  "redo2":  [
+                                                "user step",
+                                                "base"
+                                            ]
+                              }
+                 },
+                 {
+                     "mode":  "silent",
+                     "deferred":  true,
+                     "seen":  {
+                                  "start":  [
+                                                "probe silent",
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "undo1":  [
+                                                "\u003cLayer\u003e",
+                                                "base"
+                                            ],
+                                  "undo2":  [
+                                                "\u003cLayer\u003e",
+                                                "Layer 1"
+                                            ],
+                                  "redo1":  [
+                                                "\u003cLayer\u003e",
+                                                "base"
+                                            ],
+                                  "redo2":  [
+                                                "\u003cLayer\u003e",
+                                                "user step",
+                                                "base"
+                                            ]
+                              }
+                 },
+                 {
+                     "mode":  "append",
+                     "deferred":  false,
+                     "seen":  {
+                                  "start":  [
+                                                "probe append",
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "undo1":  [
+                                                "base"
+                                            ],
+                                  "undo2":  [
+                                                "Layer 1"
+                                            ],
+                                  "redo1":  [
+                                                "base"
+                                            ],
+                                  "redo2":  [
+                                                "probe append",
+                                                "user step",
+                                                "base"
+                                            ]
+                              }
+                 },
+                 {
+                     "mode":  "append",
+                     "deferred":  true,
+                     "seen":  {
+                                  "start":  [
+                                                "probe append",
+                                                "user step",
+                                                "base"
+                                            ],
+                                  "undo1":  [
+                                                "\u003cLayer\u003e",
+                                                "base"
+                                            ],
+                                  "undo2":  [
+                                                "\u003cLayer\u003e",
+                                                "Layer 1"
+                                            ],
+                                  "redo1":  [
+                                                "\u003cLayer\u003e",
+                                                "base"
+                                            ],
+                                  "redo2":  [
+                                                "\u003cLayer\u003e",
+                                                "user step",
+                                                "base"
+                                            ]
+                              }
+                 }
+             ],
+    "sequence":  "logged in the S6 probe log, between the \"sequence:\" marks",
+    "stress":  [
+                   {
+                       "mode":  "standard",
+                       "ops":  200,
+                       "failed":  "The server threw an exception. (Exception from HRESULT: 0x80010105 (RPC_E_SERVERFAULT))",
+                       "crashed":  false,
+                       "seconds":  52.4218373
+                   },
+                   {
+                       "mode":  "silent",
+                       "ops":  200,
+                       "failed":  "The remote procedure call failed. (Exception from HRESULT: 0x800706BE)",
+                       "crashed":  false,
+                       "seconds":  5.5403075999999993
+                   },
+                   {
+                       "mode":  "append",
+                       "ops":  200,
+                       "seconds":  10.8223805,
+                       "failures":  2,
+                       "alive":  false,
+                       "samples":  [
+                                       {
+                                           "op":  20,
+                                           "stats":  {
+                                                         "edits":  2,
+                                                         "layers":  7,
+                                                         "markerIsLast":  true,
+                                                         "markerPresent":  true,
+                                                         "moves":  1,
+                                                         "triggers":  4
+                                                     }
+                                       }
+                                   ],
+                       "settle":  [
+
+                                  ],
+                       "undoDepth":  null
+                   }
+               ],
+    "finishedAt":  "2026-11-28T16:24:54.0375705-05:00"
+}

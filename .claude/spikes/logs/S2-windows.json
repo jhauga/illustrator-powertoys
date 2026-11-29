@@ -1,0 +1,614 @@
+{
+    "spike-palette-modeless":  {
+                                   "remaining":  0,
+                                   "times":  [
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  801.894999980927,
+                                                     "pageMs":  174.199999928474,
+                                                     "run":  1
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  546.213999986649,
+                                                     "pageMs":  107.899999976158,
+                                                     "run":  2
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  474.679000020027,
+                                                     "pageMs":  120.199999928474,
+                                                     "run":  3
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  625.955000042915,
+                                                     "pageMs":  90.5,
+                                                     "run":  4
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  907.293000102043,
+                                                     "pageMs":  39.1000000238419,
+                                                     "run":  5
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  681.519999980927,
+                                                     "pageMs":  29.3999999761581,
+                                                     "run":  6
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  685.71899998188,
+                                                     "pageMs":  49.9000000953674,
+                                                     "run":  7
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  620.185000061989,
+                                                     "pageMs":  27.6999999284744,
+                                                     "run":  8
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  671.046000003815,
+                                                     "pageMs":  28.7000000476837,
+                                                     "run":  9
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  732.555999994278,
+                                                     "pageMs":  32.5,
+                                                     "run":  10
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  768.083999991417,
+                                                     "pageMs":  28.8000000715256,
+                                                     "run":  11
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  807.972999930382,
+                                                     "pageMs":  29.8999999761581,
+                                                     "run":  12
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  854.296999931335,
+                                                     "pageMs":  28.8000000715256,
+                                                     "run":  13
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  904.297999978066,
+                                                     "pageMs":  30.2000000476837,
+                                                     "run":  14
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  951.68699991703,
+                                                     "pageMs":  29.1999999284744,
+                                                     "run":  15
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  999.996999979019,
+                                                     "pageMs":  28.6000000238419,
+                                                     "run":  16
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1061.60699999332,
+                                                     "pageMs":  30.1000000238419,
+                                                     "run":  17
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1095.7840000391,
+                                                     "pageMs":  28.5,
+                                                     "run":  18
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1172.51600003242,
+                                                     "pageMs":  27.1999999284744,
+                                                     "run":  19
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1202.47000002861,
+                                                     "pageMs":  28.1000000238419,
+                                                     "run":  20
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1249.74900007248,
+                                                     "pageMs":  19.8000000715256,
+                                                     "run":  21
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1349.15400004387,
+                                                     "pageMs":  27.6000000238419,
+                                                     "run":  22
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1358.27900004387,
+                                                     "pageMs":  28.6999999284744,
+                                                     "run":  23
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1405.60899996758,
+                                                     "pageMs":  27.8999999761581,
+                                                     "run":  24
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1447.60900008678,
+                                                     "pageMs":  27.2000000476837,
+                                                     "run":  25
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1495.88200008869,
+                                                     "pageMs":  26.2999999523163,
+                                                     "run":  26
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1622.44800007343,
+                                                     "pageMs":  26.6000000238419,
+                                                     "run":  27
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1653.125,
+                                                     "pageMs":  26.0999999046326,
+                                                     "run":  28
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1675.71399998665,
+                                                     "pageMs":  26.7999999523163,
+                                                     "run":  29
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1714.06599998474,
+                                                     "pageMs":  27.1000000238419,
+                                                     "run":  30
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1829.81500005722,
+                                                     "pageMs":  30,
+                                                     "run":  31
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1837.36600005627,
+                                                     "pageMs":  25.7999999523163,
+                                                     "run":  32
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2245.32899999619,
+                                                     "pageMs":  28.1000000238419,
+                                                     "run":  33
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1888.75,
+                                                     "pageMs":  31.7000000476837,
+                                                     "run":  34
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  1999.24900007248,
+                                                     "pageMs":  27.6000000238419,
+                                                     "run":  35
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2040.76000010967,
+                                                     "pageMs":  26.2999999523163,
+                                                     "run":  36
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2047.3370000124,
+                                                     "pageMs":  28.7999999523163,
+                                                     "run":  37
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2183.56099998951,
+                                                     "pageMs":  29.7999999523163,
+                                                     "run":  38
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2399.38700008392,
+                                                     "pageMs":  28.6999999284744,
+                                                     "run":  39
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2706.68000006676,
+                                                     "pageMs":  45.2999999523163,
+                                                     "run":  40
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2808.42299997807,
+                                                     "pageMs":  30.5,
+                                                     "run":  41
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2744.64900004864,
+                                                     "pageMs":  28.6000000238419,
+                                                     "run":  42
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2690.46299993992,
+                                                     "pageMs":  32.1000000238419,
+                                                     "run":  43
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  2118.6590000391,
+                                                     "pageMs":  77.1000000238419,
+                                                     "run":  44
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  394.542000055313,
+                                                     "pageMs":  162.200000047684,
+                                                     "run":  45
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  362.62600004673,
+                                                     "pageMs":  155.699999928474,
+                                                     "run":  46
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  371.875,
+                                                     "pageMs":  146.600000023842,
+                                                     "run":  47
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  397.261000037193,
+                                                     "pageMs":  169,
+                                                     "run":  48
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  392.601999998093,
+                                                     "pageMs":  163.299999952316,
+                                                     "run":  49
+                                                 },
+                                                 {
+                                                     "extension":  "com.illustratorpowertoys.spike-palette-modeless",
+                                                     "openToReadyMs":  394.206999897957,
+                                                     "pageMs":  166.700000047684,
+                                                     "run":  50
+                                                 }
+                                             ],
+                                   "window":  "spike-palette-modeless"
+                               },
+    "spike-palette-modal":  {
+                                "remaining":  0,
+                                "times":  [
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  451.43799996376,
+                                                  "pageMs":  155.399999976158,
+                                                  "run":  1
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  397.866000056267,
+                                                  "pageMs":  164.299999952316,
+                                                  "run":  2
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  385.042000055313,
+                                                  "pageMs":  168.599999904633,
+                                                  "run":  3
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  374.350999951363,
+                                                  "pageMs":  141.099999904633,
+                                                  "run":  4
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  381.318000078201,
+                                                  "pageMs":  159.200000047684,
+                                                  "run":  5
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  357.00200009346,
+                                                  "pageMs":  124.899999976158,
+                                                  "run":  6
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  380.338999986649,
+                                                  "pageMs":  155.199999928474,
+                                                  "run":  7
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  393.238999962807,
+                                                  "pageMs":  149.5,
+                                                  "run":  8
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  380.546999931335,
+                                                  "pageMs":  166,
+                                                  "run":  9
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  378.428000092506,
+                                                  "pageMs":  152.200000047684,
+                                                  "run":  10
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  370.888999938965,
+                                                  "pageMs":  140.100000023842,
+                                                  "run":  11
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  365.723000049591,
+                                                  "pageMs":  147.800000071526,
+                                                  "run":  12
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  368.46899998188,
+                                                  "pageMs":  147.600000023842,
+                                                  "run":  13
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  394.415000081062,
+                                                  "pageMs":  164.899999976158,
+                                                  "run":  14
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  378.078999996185,
+                                                  "pageMs":  164.899999976158,
+                                                  "run":  15
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  375.682000041008,
+                                                  "pageMs":  149.599999904633,
+                                                  "run":  16
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  377.748000025749,
+                                                  "pageMs":  145.300000071526,
+                                                  "run":  17
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  379.083999991417,
+                                                  "pageMs":  157.600000023842,
+                                                  "run":  18
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  368.84399998188,
+                                                  "pageMs":  155.200000047684,
+                                                  "run":  19
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  380.866999983788,
+                                                  "pageMs":  155.299999952316,
+                                                  "run":  20
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  395.31099998951,
+                                                  "pageMs":  167.600000023842,
+                                                  "run":  21
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  450.519999980927,
+                                                  "pageMs":  160.600000023842,
+                                                  "run":  22
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  407.360000014305,
+                                                  "pageMs":  166,
+                                                  "run":  23
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  394.569000005722,
+                                                  "pageMs":  167.199999928474,
+                                                  "run":  24
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  394.289999961853,
+                                                  "pageMs":  163.699999928474,
+                                                  "run":  25
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  396.863999962807,
+                                                  "pageMs":  173,
+                                                  "run":  26
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  423.475000023842,
+                                                  "pageMs":  161.700000047684,
+                                                  "run":  27
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  396.886999964714,
+                                                  "pageMs":  164,
+                                                  "run":  28
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  395.81099998951,
+                                                  "pageMs":  174.399999976158,
+                                                  "run":  29
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  397.391000032425,
+                                                  "pageMs":  162.699999928474,
+                                                  "run":  30
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  398.223999977112,
+                                                  "pageMs":  145.399999976158,
+                                                  "run":  31
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  401.239000082016,
+                                                  "pageMs":  175.100000023842,
+                                                  "run":  32
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  393.751999974251,
+                                                  "pageMs":  147.699999928474,
+                                                  "run":  33
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  428.523999929428,
+                                                  "pageMs":  186.100000023842,
+                                                  "run":  34
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  394.422999978065,
+                                                  "pageMs":  179.900000095367,
+                                                  "run":  35
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  385.097000002861,
+                                                  "pageMs":  159.299999952316,
+                                                  "run":  36
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  386.00100004673,
+                                                  "pageMs":  170.600000023842,
+                                                  "run":  37
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  393.595999956131,
+                                                  "pageMs":  169.399999976158,
+                                                  "run":  38
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  407.594000101089,
+                                                  "pageMs":  174.299999952316,
+                                                  "run":  39
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  406.819000005722,
+                                                  "pageMs":  178.399999976158,
+                                                  "run":  40
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  411.172000050545,
+                                                  "pageMs":  160.700000047684,
+                                                  "run":  41
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  409.764999985695,
+                                                  "pageMs":  180.200000047684,
+                                                  "run":  42
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  396.435000061989,
+                                                  "pageMs":  161.100000023842,
+                                                  "run":  43
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  392.405000090599,
+                                                  "pageMs":  150.099999904633,
+                                                  "run":  44
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  372.516000032425,
+                                                  "pageMs":  137.800000071526,
+                                                  "run":  45
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  380.233999967575,
+                                                  "pageMs":  151.399999976158,
+                                                  "run":  46
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  401.195999979973,
+                                                  "pageMs":  154.100000023842,
+                                                  "run":  47
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  409.213000059128,
+                                                  "pageMs":  189.800000071526,
+                                                  "run":  48
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  393.56099998951,
+                                                  "pageMs":  176.100000023842,
+                                                  "run":  49
+                                              },
+                                              {
+                                                  "extension":  "com.illustratorpowertoys.spike-palette-modal",
+                                                  "openToReadyMs":  385.527999997139,
+                                                  "pageMs":  147.100000023842,
+                                                  "run":  50
+                                              }
+                                          ],
+                                "window":  "spike-palette-modal"
+                            }
+}

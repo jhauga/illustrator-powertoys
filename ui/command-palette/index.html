@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Command Palette</title>
+    <link rel="stylesheet" href="../shared/kit/tokens.css">
+    <link rel="stylesheet" href="../shared/kit/components.css">
+    <link rel="stylesheet" href="palette.css">
+    <script type="module" src="palette.js"></script>
+  </head>
+  <body>
+    <div class="palette">
+      <input id="query" class="query" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Type a command" aria-label="Command" aria-controls="results"
+             aria-autocomplete="list" role="combobox" aria-expanded="true">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <ul id="results" class="results" role="listbox" aria-label="Commands"></ul>
+      <p class="hint muted">Enter runs it, Esc closes</p>
+    </div>
+  </body>
+</html>

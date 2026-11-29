@@ -1,0 +1,35 @@
+{
+    "startedAt":  "2026-11-29T02:13:00.4476735-05:00",
+    "startSeconds":  15,
+    "undo":  {
+                 "commandId":  1970168943,
+                 "error":  0,
+                 "lookupError":  0,
+                 "ms":  1121.74599993229,
+                 "name":  "undo",
+                 "way":  "invoke"
+             },
+    "undo-layers":  {
+                        "value":  [
+                                      "Layer 1"
+                                  ],
+                        "Count":  1
+                    },
+    "redo":  {
+                 "commandId":  1919247471,
+                 "error":  0,
+                 "lookupError":  0,
+                 "ms":  662.178000092506,
+                 "name":  "redo",
+                 "way":  "invoke"
+             },
+    "redo-layers":  {
+                        "value":  [
+                                      "user step",
+                                      "Layer 1"
+                                  ],
+                        "Count":  2
+                    },
+    "sequence":  "logged in the S6 probe log, between the \"menu sequence:\" marks",
+    "finishedAt":  "2026-11-29T02:13:30.8538322-05:00"
+}

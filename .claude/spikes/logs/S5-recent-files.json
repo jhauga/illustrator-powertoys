@@ -1,0 +1,44 @@
+{
+    "source":  "Adobe Illustrator Prefs after the S5 run, Recent Files names (hex-encoded in the file)",
+    "recentFileNames":  [
+                            "linked.ai",
+                            "two-open.ai",
+                            "small.ai",
+                            "recent-probe-saveCopy.ai",
+                            "recent-probe-write.ai",
+                            "big-saveCopy.ai",
+                            "big.ai",
+                            "big-write.ai",
+                            "linked-saveCopy.ai",
+                            "linked-write.ai",
+                            "small-nopdf-saveCopy.ai",
+                            "small-nopdf.ai",
+                            "small-nopdf-write.ai",
+                            "small-saveCopy.ai",
+                            "small-write.ai"
+                        ],
+    "fixturesListed":  [
+                           "big.ai",
+                           "linked.ai",
+                           "small-nopdf.ai",
+                           "small.ai"
+                       ],
+    "copiesListed":  [
+                         "big-saveCopy.ai",
+                         "big-write.ai",
+                         "linked-saveCopy.ai",
+                         "linked-write.ai",
+                         "recent-probe-saveCopy.ai",
+                         "recent-probe-write.ai",
+                         "small-nopdf-saveCopy.ai",
+                         "small-nopdf-write.ai",
+                         "small-saveCopy.ai",
+                         "small-write.ai",
+                         "two-open.ai"
+                     ],
+    "writtenOnlyListed":  [
+                              "recent-probe-saveCopy.ai",
+                              "recent-probe-write.ai"
+                          ],
+    "otherEntries":  89
+}

@@ -1,0 +1,33 @@
+# Text files are stored with LF and checked out with LF, except Windows scripts
+* text=auto eol=lf
+
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+*.iss     text eol=crlf
+*.rc      text eol=crlf
+*.rc.in   text eol=crlf
+*.def     text eol=crlf
+*.sln     text eol=crlf
+*.vcxproj text eol=crlf
+*.sh      text eol=lf
+
+# Read with Notepad on Windows
+installer/windows/*.txt text eol=crlf
+# macOS installer scripts carry no extension
+installer/macos/scripts/* text eol=lf
+
+# Binary
+*.ai      binary
+*.aip     binary
+*.zxp     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.icns    binary
+*.pdf     binary
+*.zip     binary
+*.dll     binary
+*.exe     binary

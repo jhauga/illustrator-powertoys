@@ -1,0 +1,499 @@
+{
+ "about": "Every swatch list change that added swatches in the S4 sitting (11-29-26), from .claude/spikes/logs/S4-2026-11-29.jsonl: what was added, the last pointer-down before it (age and the window chain under the pointer, from the window up), menu commands of the last 2 s, the selection's paint afterwards, and the decision S4 expects.",
+ "events": [
+  {
+   "step": 4,
+   "action": "Library gradient applied",
+   "notifier": "AI Swatch List Changed Internally Notifier",
+   "added": [
+    {
+     "name": "Gradients 1",
+     "kind": "gradient",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "gradient \"Gradients 1\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 435,
+    "chain": [
+     "Chrome_RenderWidgetHostHWND",
+     "Chrome_WidgetWin_0",
+     "CefBrowserWindow",
+     "da6f6c8a-9d5e-45d0-b846-0a20d0c05654",
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock",
+     "illustrator"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "gradient \"Gradients 1\"",
+    "stroke": "none"
+   },
+   "expect": "library"
+  },
+  {
+   "step": 5,
+   "action": "Library pattern applied",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "Patterns 1",
+     "kind": "pattern",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "pattern \"Patterns 1\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 409,
+    "chain": [
+     "Chrome_RenderWidgetHostHWND",
+     "Chrome_WidgetWin_0",
+     "CefBrowserWindow",
+     "da6f6c8a-9d5e-45d0-b846-0a20d0c05654",
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock",
+     "illustrator"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "pattern \"Patterns 1\"",
+    "stroke": "rgb 0.0000 0.0000 0.0000"
+   },
+   "expect": "library"
+  },
+  {
+   "step": 9,
+   "action": "New Swatch button",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "R=0 G=0 B=0 1",
+     "kind": "custom",
+     "global": true,
+     "spot": false,
+     "group": "",
+     "definition": "custom \"R=0 G=0 B=0 1\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 8966,
+    "chain": [
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock",
+     "illustrator"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "custom \"R=0 G=0 B=0 1\"",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 10,
+   "action": "New Swatch from the Swatches panel menu",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "R=0 G=0 B=0 1 copy 2",
+     "kind": "custom",
+     "global": true,
+     "spot": false,
+     "group": "",
+     "definition": "custom \"R=0 G=0 B=0 1 copy 2\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 3623,
+    "chain": [
+     "#32768"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "custom \"R=0 G=0 B=0 1 copy 2\"",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 11,
+   "action": "Color dragged from the Color panel into the Swatches panel",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "R=20 G=200 B=120 1",
+     "kind": "rgb",
+     "global": false,
+     "spot": false,
+     "group": "Grays",
+     "definition": "rgb 0.0784 0.7843 0.4706"
+    }
+   ],
+   "pointer": {
+    "agoMs": 1961,
+    "chain": [
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "rgb 0.0784 0.7843 0.4706",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 13,
+   "action": "Add Used Colors",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "Gradients 2",
+     "kind": "gradient",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "gradient \"Gradients 2\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 156,
+    "chain": [
+     "#32768"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "pattern \"Patterns 1\"",
+    "stroke": "rgb 0.0000 0.0000 0.0000"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 14,
+   "action": "Object > Pattern > Make",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "New Pattern",
+     "kind": "pattern",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "pattern \"New Pattern\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 181,
+    "chain": [
+     "#32768"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "rgb 0.9412 0.4706 0.0784",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 15,
+   "action": "Art dragged into the Swatches panel",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "New Pattern Swatch 1",
+     "kind": "pattern",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "pattern \"New Pattern Swatch 1\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 1947,
+    "chain": [
+     "DroverLord - Window Class",
+     "DroverLord - Window Class",
+     "OWL.Document",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock",
+     "illustrator"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "rgb 0.4706 0.1569 0.7843",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 16,
+   "action": "Swatch added from an open swatch library",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "C=20 M=85 Y=100 K=55",
+     "kind": "rgb",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "rgb 0.4314 0.1412 0.0196"
+    }
+   ],
+   "pointer": {
+    "agoMs": 1950,
+    "chain": [
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "rgb 0.4314 0.1412 0.0196",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 17,
+   "action": "Swatches imported from another file",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "Orchid 2",
+     "kind": "gradient",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "gradient \"Orchid 2\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 2006,
+    "chain": [
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "rgb 0.4314 0.1412 0.0196",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 18,
+   "action": "Art with global colors pasted from another document",
+   "notifier": "AI Swatch List Changed Internally Notifier",
+   "added": [
+    {
+     "name": "Paste Global",
+     "kind": "custom",
+     "global": true,
+     "spot": false,
+     "group": "",
+     "definition": "custom \"Paste Global\""
+    }
+   ],
+   "pointer": {
+    "agoMs": 23438,
+    "chain": [
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "rgb 1.0000 1.0000 1.0000",
+    "stroke": "rgb 0.0000 0.0000 0.0000"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 18,
+   "action": "Art with global colors pasted from another document",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "R=0 G=0 B=0 1",
+     "kind": "custom",
+     "global": true,
+     "spot": false,
+     "group": "",
+     "definition": "custom \"R=0 G=0 B=0 1\""
+    },
+    {
+     "name": "R=0 G=0 B=0 1 copy 2",
+     "kind": "custom",
+     "global": true,
+     "spot": false,
+     "group": "",
+     "definition": "custom \"R=0 G=0 B=0 1 copy 2\""
+    },
+    {
+     "name": "Gradients 1",
+     "kind": "gradient",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "gradient \"Gradients 1\""
+    },
+    {
+     "name": "Patterns 1",
+     "kind": "pattern",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "pattern \"Patterns 1\""
+    },
+    {
+     "name": "Gradients 2",
+     "kind": "gradient",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "gradient \"Gradients 2\""
+    },
+    {
+     "name": "New Pattern",
+     "kind": "pattern",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "pattern \"New Pattern\""
+    },
+    {
+     "name": "New Pattern Swatch 1",
+     "kind": "pattern",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "pattern \"New Pattern Swatch 1\""
+    },
+    {
+     "name": "C=20 M=85 Y=100 K=55",
+     "kind": "rgb",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "rgb 0.4314 0.1412 0.0196"
+    },
+    {
+     "name": "Orchid 2",
+     "kind": "gradient",
+     "global": false,
+     "spot": false,
+     "group": "",
+     "definition": "gradient \"Orchid 2\""
+    },
+    {
+     "name": "R=20 G=200 B=120 1",
+     "kind": "rgb",
+     "global": false,
+     "spot": false,
+     "group": "Grays",
+     "definition": "rgb 0.0784 0.7843 0.4706"
+    }
+   ],
+   "pointer": {
+    "agoMs": 28625,
+    "chain": [
+     "DroverLord - Window Class",
+     "OWL.Palette",
+     "OWL.TabGroup",
+     "OWL.TabPane",
+     "OWL.Dock"
+    ]
+   },
+   "commands": [
+    {
+     "command": "Paste",
+     "agoMs": 192
+    }
+   ],
+   "selection": {
+    "fill": "custom \"Paste Global\"",
+    "stroke": "none"
+   },
+   "expect": "keep"
+  },
+  {
+   "step": 19,
+   "action": "Recolor Artwork, new color group saved",
+   "notifier": "AI Swatch List Changed Notifier",
+   "added": [
+    {
+     "name": "R=255 G=255 B=255",
+     "kind": "rgb",
+     "global": false,
+     "spot": false,
+     "group": "Swatch Group 1",
+     "definition": "rgb 1.0000 1.0000 1.0000"
+    },
+    {
+     "name": "R=240 G=120 B=20",
+     "kind": "rgb",
+     "global": false,
+     "spot": false,
+     "group": "Swatch Group 1",
+     "definition": "rgb 0.9412 0.4706 0.0784"
+    },
+    {
+     "name": "R=120 G=40 B=200",
+     "kind": "rgb",
+     "global": false,
+     "spot": false,
+     "group": "Swatch Group 1",
+     "definition": "rgb 0.4706 0.1569 0.7843"
+    }
+   ],
+   "pointer": {
+    "agoMs": 298,
+    "chain": [
+     "DroverLord - Window Class",
+     "DroverLord - Window Class"
+    ]
+   },
+   "commands": [],
+   "selection": {
+    "fill": "gray 0.0000",
+    "stroke": "gray 0.0000"
+   },
+   "expect": "keep"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+# Written by tools/gen-docs.mjs from each module.json: run it again rather than editing this.
+- title: Start
+  items:
+    - { title: Home, url: / }
+    - { title: Install, url: /install.html }
+    - { title: Quickstart, url: /quickstart.html }
+    - { title: Cheatsheet, url: /cheatsheet.html }
+- title: Modules
+  items:
+    - title: "PowerToys Settings"
+      url: /powertoys-settings.html
+      children:
+        - { title: Quickstart, url: /powertoys-settings_quickstart.html }
+        - { title: Cheatsheet, url: /powertoys-settings_cheatsheet.html }
+    - title: "Color Copy"
+      url: /color-copy.html
+      children:
+        - { title: Quickstart, url: /color-copy_quickstart.html }
+        - { title: Cheatsheet, url: /color-copy_cheatsheet.html }
+    - title: "Command Palette"
+      url: /command-palette.html
+      children:
+        - { title: Quickstart, url: /command-palette_quickstart.html }
+        - { title: Cheatsheet, url: /command-palette_cheatsheet.html }
+    - title: "Custom Layers Panel"
+      url: /custom-layers-panel.html
+      children:
+        - { title: Quickstart, url: /custom-layers-panel_quickstart.html }
+        - { title: Cheatsheet, url: /custom-layers-panel_cheatsheet.html }
+    - title: "Layers Bottom Cue"
+      url: /layers-bottom-cue.html
+      children:
+        - { title: Quickstart, url: /layers-bottom-cue_quickstart.html }
+        - { title: Cheatsheet, url: /layers-bottom-cue_cheatsheet.html }
+    - title: "Scroll Boost"
+      url: /scroll-boost.html
+      children:
+        - { title: Quickstart, url: /scroll-boost_quickstart.html }
+        - { title: Cheatsheet, url: /scroll-boost_cheatsheet.html }
+    - title: "Snapshot Saver"
+      url: /snapshot-saver.html
+      children:
+        - { title: Quickstart, url: /snapshot-saver_quickstart.html }
+        - { title: Cheatsheet, url: /snapshot-saver_cheatsheet.html }
+    - title: "Swatch Guard"
+      url: /swatch-guard.html
+      children:
+        - { title: Quickstart, url: /swatch-guard_quickstart.html }
+        - { title: Cheatsheet, url: /swatch-guard_cheatsheet.html }
+- title: Project
+  items:
+    - { title: Adding a module, url: /module-authoring.html }
+    - { title: Versioning, url: /versioning.html }
+    - { title: Changelog, url: "https://github.com/jhauga/illustrator-powertoys/blob/main/CHANGELOG.md", external: true }
+    - { title: Repository, url: "https://github.com/jhauga/illustrator-powertoys", external: true }

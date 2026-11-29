@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="23" height="23">
+  <!-- The panel's icon: logo.svg's switch as a one-color glyph, like
+       Illustrator's own panel icons. tools/make-icons.mjs paints
+       currentColor for each brightness. -->
+  <rect x="2.75" y="6.75" width="17.5" height="9.5" rx="4.75" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="15.5" cy="11.5" r="2.5" fill="currentColor"/>
+</svg>

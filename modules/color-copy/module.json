@@ -1,0 +1,58 @@
+{
+  "id": "color-copy",
+  "name": "Color Copy",
+  "summary": "Copies the fill or stroke color of the selection as HEX, RGB, CMYK, HSL or a CSS custom property.",
+  "stability": "stable",
+  "unofficial": false,
+  "defaultEnabled": true,
+  "settingsVersion": 1,
+  "testedHosts": ["30.x"],
+  "docs": "color-copy",
+  "settings": [
+    { "key": "defaultFormat", "type": "enum", "control": "select", "label": "Format for Copy Fill and Copy Stroke",
+      "options": [
+        { "value": "hex", "label": "HEX, #1A2B3C" },
+        { "value": "rgb", "label": "RGB" },
+        { "value": "cmyk", "label": "CMYK" },
+        { "value": "hsl", "label": "HSL" },
+        { "value": "css", "label": "CSS custom property" } ],
+      "default": "hex" },
+    { "key": "hexUppercase", "type": "boolean", "label": "HEX in capitals", "default": true },
+    { "key": "hexHash", "type": "boolean", "label": "Start HEX with #", "default": true },
+    { "key": "rgbStyle", "type": "enum", "control": "radio", "label": "RGB style",
+      "options": [
+        { "value": "css", "label": "rgb(26, 43, 60)" },
+        { "value": "plain", "label": "26, 43, 60" } ],
+      "default": "css" },
+    { "key": "cmykStyle", "type": "enum", "control": "radio", "label": "CMYK style",
+      "options": [
+        { "value": "css", "label": "cmyk(10%, 20%, 30%, 0%)" },
+        { "value": "plain", "label": "C10 M20 Y30 K0" } ],
+      "default": "css" },
+    { "key": "cssValue", "type": "enum", "control": "radio", "label": "Value in CSS",
+      "options": [
+        { "value": "hex", "label": "HEX" },
+        { "value": "rgb", "label": "rgb()" },
+        { "value": "hsl", "label": "hsl()" } ],
+      "default": "hex",
+      "help": "Named swatches give their name: --brand-blue: #1A2B3C;" },
+    { "key": "includeSwatchName", "type": "boolean", "label": "Add swatch names",
+      "default": false, "help": "For global and spot colors: #1A2B3C Brand Blue" },
+    { "key": "listSeparator", "type": "enum", "control": "select", "label": "Several colors",
+      "options": [
+        { "value": "newline", "label": "One per line" },
+        { "value": "comma", "label": "Separated by commas" },
+        { "value": "json", "label": "A JSON list" } ],
+      "default": "newline" },
+    { "key": "dedupe", "type": "boolean", "label": "Leave out repeats", "default": true },
+    { "key": "includePatterns", "type": "boolean", "label": "List patterns by name",
+      "default": false, "advanced": true, "help": "Patterns have no single color; otherwise they are skipped." },
+    { "key": "fillShortcut", "type": "keyCombo", "label": "Copy Fill shortcut", "requireKey": true,
+      "default": [], "advanced": true,
+      "help": "Ctrl (Command on macOS) and a letter or digit. Used from the next start of Illustrator." },
+    { "key": "strokeShortcut", "type": "keyCombo", "label": "Copy Stroke shortcut", "requireKey": true,
+      "default": [], "advanced": true,
+      "help": "Ctrl (Command on macOS) and a letter or digit. Used from the next start of Illustrator." }
+  ],
+  "ui": { "extensions": [] }
+}

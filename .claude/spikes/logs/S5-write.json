@@ -1,0 +1,858 @@
+{
+    "startedAt":  "2026-11-29T02:04:26.2041371-05:00",
+    "runs":  [
+                 {
+                     "fixture":  "small",
+                     "how":  "write",
+                     "write":  {
+                                   "document":  "small.ai",
+                                   "documentAfter":  "small.ai",
+                                   "error":  0,
+                                   "how":  "write",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  644.634999990463,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-write.ai"
+                               },
+                     "fixtureBytes":  236191,
+                     "copyBytes":  236253,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small.ai",
+                                    "name":  "small.ai",
+                                    "saved":  false,
+                                    "items":  32,
+                                    "layers":  3,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "small.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small.ai",
+                                   "name":  "small.ai",
+                                   "saved":  false,
+                                   "items":  32,
+                                   "layers":  3,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "small.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-write.ai",
+                                  "name":  "small-write.ai",
+                                  "saved":  true,
+                                  "items":  32,
+                                  "layers":  3,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "small-write.ai"
+                              },
+                     "undone":  31,
+                     "redone":  32
+                 },
+                 {
+                     "fixture":  "small",
+                     "how":  "saveCopy",
+                     "write":  {
+                                   "document":  "small.ai",
+                                   "documentAfter":  "small.ai",
+                                   "error":  0,
+                                   "how":  "saveCopy",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  401.612999916077,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-saveCopy.ai"
+                               },
+                     "fixtureBytes":  236191,
+                     "copyBytes":  235938,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small.ai",
+                                    "name":  "small.ai",
+                                    "saved":  false,
+                                    "items":  32,
+                                    "layers":  3,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "small.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small.ai",
+                                   "name":  "small.ai",
+                                   "saved":  false,
+                                   "items":  32,
+                                   "layers":  3,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "small.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-saveCopy.ai",
+                                  "name":  "small-saveCopy.ai",
+                                  "saved":  true,
+                                  "items":  32,
+                                  "layers":  3,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "small-saveCopy.ai"
+                              },
+                     "undone":  31,
+                     "redone":  32
+                 },
+                 {
+                     "fixture":  "small",
+                     "how":  "batch",
+                     "write":  {
+                                   "document":  "small.ai",
+                                   "documentAfter":  "small.ai",
+                                   "error":  0,
+                                   "how":  "batch",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  367.879999995232,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-batch.ai"
+                               },
+                     "fixtureBytes":  236191,
+                     "copyBytes":  235932,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small.ai",
+                                    "name":  "small.ai",
+                                    "saved":  false,
+                                    "items":  32,
+                                    "layers":  3,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "small.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small.ai",
+                                   "name":  "small.ai",
+                                   "saved":  false,
+                                   "items":  32,
+                                   "layers":  3,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "small.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-batch.ai",
+                                  "name":  "small-batch.ai",
+                                  "saved":  true,
+                                  "items":  32,
+                                  "layers":  3,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "small-batch.ai"
+                              },
+                     "undone":  31,
+                     "redone":  32
+                 },
+                 {
+                     "fixture":  "small-nopdf",
+                     "how":  "write",
+                     "write":  {
+                                   "document":  "small-nopdf.ai",
+                                   "documentAfter":  "small-nopdf.ai",
+                                   "error":  0,
+                                   "how":  "write",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  424.661000013351,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-nopdf-write.ai"
+                               },
+                     "fixtureBytes":  238755,
+                     "copyBytes":  238753,
+                     "fixturePdfContent":  false,
+                     "copyPdfContent":  false,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small-nopdf.ai",
+                                    "name":  "small-nopdf.ai",
+                                    "saved":  false,
+                                    "items":  32,
+                                    "layers":  3,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "small-nopdf.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small-nopdf.ai",
+                                   "name":  "small-nopdf.ai",
+                                   "saved":  false,
+                                   "items":  32,
+                                   "layers":  3,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "small-nopdf.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-nopdf-write.ai",
+                                  "name":  "small-nopdf-write.ai",
+                                  "saved":  true,
+                                  "items":  32,
+                                  "layers":  3,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "small-nopdf-write.ai"
+                              },
+                     "undone":  31,
+                     "redone":  32
+                 },
+                 {
+                     "fixture":  "small-nopdf",
+                     "how":  "saveCopy",
+                     "write":  {
+                                   "document":  "small-nopdf.ai",
+                                   "documentAfter":  "small-nopdf.ai",
+                                   "error":  0,
+                                   "how":  "saveCopy",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  429.908999919891,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-nopdf-saveCopy.ai"
+                               },
+                     "fixtureBytes":  238755,
+                     "copyBytes":  238438,
+                     "fixturePdfContent":  false,
+                     "copyPdfContent":  false,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small-nopdf.ai",
+                                    "name":  "small-nopdf.ai",
+                                    "saved":  false,
+                                    "items":  32,
+                                    "layers":  3,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "small-nopdf.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small-nopdf.ai",
+                                   "name":  "small-nopdf.ai",
+                                   "saved":  false,
+                                   "items":  32,
+                                   "layers":  3,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "small-nopdf.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-nopdf-saveCopy.ai",
+                                  "name":  "small-nopdf-saveCopy.ai",
+                                  "saved":  true,
+                                  "items":  32,
+                                  "layers":  3,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "small-nopdf-saveCopy.ai"
+                              },
+                     "undone":  31,
+                     "redone":  32
+                 },
+                 {
+                     "fixture":  "small-nopdf",
+                     "how":  "batch",
+                     "write":  {
+                                   "document":  "small-nopdf.ai",
+                                   "documentAfter":  "small-nopdf.ai",
+                                   "error":  0,
+                                   "how":  "batch",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  361.77999997139,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-nopdf-batch.ai"
+                               },
+                     "fixtureBytes":  238755,
+                     "copyBytes":  238431,
+                     "fixturePdfContent":  false,
+                     "copyPdfContent":  false,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small-nopdf.ai",
+                                    "name":  "small-nopdf.ai",
+                                    "saved":  false,
+                                    "items":  32,
+                                    "layers":  3,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "small-nopdf.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\small-nopdf.ai",
+                                   "name":  "small-nopdf.ai",
+                                   "saved":  false,
+                                   "items":  32,
+                                   "layers":  3,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "small-nopdf.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\small-nopdf-batch.ai",
+                                  "name":  "small-nopdf-batch.ai",
+                                  "saved":  true,
+                                  "items":  32,
+                                  "layers":  3,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "small-nopdf-batch.ai"
+                              },
+                     "undone":  31,
+                     "redone":  32
+                 },
+                 {
+                     "fixture":  "linked",
+                     "how":  "write",
+                     "write":  {
+                                   "document":  "linked.ai",
+                                   "documentAfter":  "linked.ai",
+                                   "error":  0,
+                                   "how":  "write",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  408.747000098228,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\linked-write.ai"
+                               },
+                     "fixtureBytes":  1130239,
+                     "copyBytes":  1132915,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\linked.ai",
+                                    "name":  "linked.ai",
+                                    "saved":  false,
+                                    "items":  4,
+                                    "layers":  1,
+                                    "links":  [
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                              ],
+                                    "docs":  1,
+                                    "active":  "linked.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\linked.ai",
+                                   "name":  "linked.ai",
+                                   "saved":  false,
+                                   "items":  4,
+                                   "layers":  1,
+                                   "links":  [
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                             ],
+                                   "docs":  1,
+                                   "active":  "linked.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\linked-write.ai",
+                                  "name":  "linked-write.ai",
+                                  "saved":  true,
+                                  "items":  4,
+                                  "layers":  1,
+                                  "links":  [
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                            ],
+                                  "docs":  2,
+                                  "active":  "linked-write.ai"
+                              },
+                     "undone":  3,
+                     "redone":  4
+                 },
+                 {
+                     "fixture":  "linked",
+                     "how":  "saveCopy",
+                     "write":  {
+                                   "document":  "linked.ai",
+                                   "documentAfter":  "linked.ai",
+                                   "error":  0,
+                                   "how":  "saveCopy",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  429.330000042915,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\linked-saveCopy.ai"
+                               },
+                     "fixtureBytes":  1130239,
+                     "copyBytes":  1131219,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\linked.ai",
+                                    "name":  "linked.ai",
+                                    "saved":  false,
+                                    "items":  4,
+                                    "layers":  1,
+                                    "links":  [
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                              ],
+                                    "docs":  1,
+                                    "active":  "linked.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\linked.ai",
+                                   "name":  "linked.ai",
+                                   "saved":  false,
+                                   "items":  4,
+                                   "layers":  1,
+                                   "links":  [
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                             ],
+                                   "docs":  1,
+                                   "active":  "linked.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\linked-saveCopy.ai",
+                                  "name":  "linked-saveCopy.ai",
+                                  "saved":  true,
+                                  "items":  4,
+                                  "layers":  1,
+                                  "links":  [
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                            ],
+                                  "docs":  2,
+                                  "active":  "linked-saveCopy.ai"
+                              },
+                     "undone":  3,
+                     "redone":  4
+                 },
+                 {
+                     "fixture":  "linked",
+                     "how":  "batch",
+                     "write":  {
+                                   "document":  "linked.ai",
+                                   "documentAfter":  "linked.ai",
+                                   "error":  0,
+                                   "how":  "batch",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  383.321000099182,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\linked-batch.ai"
+                               },
+                     "fixtureBytes":  1130239,
+                     "copyBytes":  1131190,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\linked.ai",
+                                    "name":  "linked.ai",
+                                    "saved":  false,
+                                    "items":  4,
+                                    "layers":  1,
+                                    "links":  [
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                              ],
+                                    "docs":  1,
+                                    "active":  "linked.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\linked.ai",
+                                   "name":  "linked.ai",
+                                   "saved":  false,
+                                   "items":  4,
+                                   "layers":  1,
+                                   "links":  [
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                 "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                             ],
+                                   "docs":  1,
+                                   "active":  "linked.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\linked-batch.ai",
+                                  "name":  "linked-batch.ai",
+                                  "saved":  true,
+                                  "items":  4,
+                                  "layers":  1,
+                                  "links":  [
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-c.png",
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-b.png",
+                                                "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\link-a.png"
+                                            ],
+                                  "docs":  2,
+                                  "active":  "linked-batch.ai"
+                              },
+                     "undone":  3,
+                     "redone":  4
+                 },
+                 {
+                     "fixture":  "big",
+                     "how":  "write",
+                     "write":  {
+                                   "document":  "big.ai",
+                                   "documentAfter":  "big.ai",
+                                   "error":  0,
+                                   "how":  "write",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  1253.47399997711,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\big-write.ai"
+                               },
+                     "fixtureBytes":  101114990,
+                     "copyBytes":  101115358,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\big.ai",
+                                    "name":  "big.ai",
+                                    "saved":  false,
+                                    "items":  2,
+                                    "layers":  1,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "big.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\big.ai",
+                                   "name":  "big.ai",
+                                   "saved":  false,
+                                   "items":  2,
+                                   "layers":  1,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "big.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\big-write.ai",
+                                  "name":  "big-write.ai",
+                                  "saved":  true,
+                                  "items":  2,
+                                  "layers":  1,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "big-write.ai"
+                              },
+                     "undone":  1,
+                     "redone":  2
+                 },
+                 {
+                     "fixture":  "big",
+                     "how":  "saveCopy",
+                     "write":  {
+                                   "document":  "big.ai",
+                                   "documentAfter":  "big.ai",
+                                   "error":  0,
+                                   "how":  "saveCopy",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  1139.74800002575,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\big-saveCopy.ai"
+                               },
+                     "fixtureBytes":  101114990,
+                     "copyBytes":  101115310,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\big.ai",
+                                    "name":  "big.ai",
+                                    "saved":  false,
+                                    "items":  2,
+                                    "layers":  1,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "big.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\big.ai",
+                                   "name":  "big.ai",
+                                   "saved":  false,
+                                   "items":  2,
+                                   "layers":  1,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "big.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\big-saveCopy.ai",
+                                  "name":  "big-saveCopy.ai",
+                                  "saved":  true,
+                                  "items":  2,
+                                  "layers":  1,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "big-saveCopy.ai"
+                              },
+                     "undone":  1,
+                     "redone":  2
+                 },
+                 {
+                     "fixture":  "big",
+                     "how":  "batch",
+                     "write":  {
+                                   "document":  "big.ai",
+                                   "documentAfter":  "big.ai",
+                                   "error":  0,
+                                   "how":  "batch",
+                                   "modifiedAfter":  true,
+                                   "modifiedBefore":  true,
+                                   "ms":  953.90700006485,
+                                   "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\big-batch.ai"
+                               },
+                     "fixtureBytes":  101114990,
+                     "copyBytes":  101115304,
+                     "fixturePdfContent":  true,
+                     "copyPdfContent":  true,
+                     "checks":  {
+                                    "pathUnchanged":  true,
+                                    "nameUnchanged":  true,
+                                    "stillUnsaved":  true,
+                                    "linksUnchanged":  true,
+                                    "undoStillUndoesTheChange":  true,
+                                    "redoStillRedoes":  true,
+                                    "copyHasTheChange":  true,
+                                    "fastEnough":  true
+                                },
+                     "before":  {
+                                    "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\big.ai",
+                                    "name":  "big.ai",
+                                    "saved":  false,
+                                    "items":  2,
+                                    "layers":  1,
+                                    "links":  [
+
+                                              ],
+                                    "docs":  1,
+                                    "active":  "big.ai"
+                                },
+                     "after":  {
+                                   "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\fixtures\\big.ai",
+                                   "name":  "big.ai",
+                                   "saved":  false,
+                                   "items":  2,
+                                   "layers":  1,
+                                   "links":  [
+
+                                             ],
+                                   "docs":  1,
+                                   "active":  "big.ai"
+                               },
+                     "copy":  {
+                                  "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\big-batch.ai",
+                                  "name":  "big-batch.ai",
+                                  "saved":  true,
+                                  "items":  2,
+                                  "layers":  1,
+                                  "links":  [
+
+                                            ],
+                                  "docs":  2,
+                                  "active":  "big-batch.ai"
+                              },
+                     "undone":  1,
+                     "redone":  2
+                 }
+             ],
+    "startSeconds":  17,
+    "twoOpen":  {
+                    "before":  {
+                                   "active":  "small.ai",
+                                   "smallItems":  31,
+                                   "linkedItems":  3
+                               },
+                    "write":  {
+                                  "document":  "small.ai",
+                                  "documentAfter":  "small.ai",
+                                  "error":  0,
+                                  "how":  "write",
+                                  "modifiedAfter":  false,
+                                  "modifiedBefore":  false,
+                                  "ms":  343.526999950409,
+                                  "path":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\two-open.ai"
+                              },
+                    "copy":  {
+                                 "fullName":  "C:\\Users\\you\\Documents\\GitHub\\illustrator-powertoys\\build\\spikes\\copies\\two-open.ai",
+                                 "name":  "two-open.ai",
+                                 "saved":  true,
+                                 "items":  31,
+                                 "layers":  3,
+                                 "links":  [
+
+                                           ],
+                                 "docs":  3,
+                                 "active":  "two-open.ai"
+                             }
+                },
+    "recentFiles":  {
+                        "fixturesListed":  [
+                                               "big.ai",
+                                               "linked.ai",
+                                               "small-nopdf.ai",
+                                               "small.ai"
+                                           ],
+                        "writtenOnlyListed":  [
+                                                  "recent-probe-saveCopy.ai",
+                                                  "recent-probe-write.ai"
+                                              ]
+                    },
+    "finishedAt":  "2026-11-29T02:06:51.6571321-05:00"
+}

@@ -1,0 +1,17 @@
+{
+    "startedAt":  "2026-11-28T15:37:58.2924247-05:00",
+    "startSeconds":  15,
+    "menuDump":  {
+                     "count":  802,
+                     "file":  "C:\\Users\\you\\AppData\\Local\\illustrator-powertoys\\logs\\spikes\\S2-2026-11-28.jsonl",
+                     "written":  802
+                 },
+    "catalog":  {
+                    "commands":  521,
+                    "withId":  521,
+                    "withLabel":  435,
+                    "skipped":  131
+                },
+    "hangs":  17,
+    "finishedAt":  "2026-11-28T16:02:18.6983364-05:00"
+}

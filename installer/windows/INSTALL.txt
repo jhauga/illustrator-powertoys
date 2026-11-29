@@ -1,0 +1,57 @@
+Illustrator PowerToys {{version}} for Windows
+
+Installing by hand, from this zip. The setup program does the same for you;
+use one or the other.
+
+Needs Adobe Illustrator 2026 (version 30.x) on Windows 10 or 11, x64.
+
+
+Install
+-------
+
+1. Quit Illustrator.
+
+2. If you downloaded the zip, right-click it, choose Properties, tick
+   Unblock if it is there, and choose OK. Then extract the whole zip.
+
+3. Copy the folder
+
+       illustrator-powertoys\Plug-ins\illustrator-powertoys
+
+   into Illustrator's Plug-ins folder, usually
+
+       C:\Program Files\Adobe\Adobe Illustrator 2026\Plug-ins
+
+   Windows asks for administrator permission: choose Continue.
+
+4. Copy the folder
+
+       illustrator-powertoys\CEP\com.illustratorpowertoys
+
+   into
+
+       %APPDATA%\Adobe\CEP\extensions
+
+   (type that line into File Explorer's address bar; make the CEP and
+   extensions folders if they are not there). If a folder of that name is
+   there already, replace it.
+
+5. Start Illustrator. PowerToys Settings is in Edit > Preferences.
+
+
+Uninstall
+---------
+
+1. Quit Illustrator.
+
+2. Delete the folder illustrator-powertoys from Illustrator's Plug-ins
+   folder, and the folder com.illustratorpowertoys from
+   %APPDATA%\Adobe\CEP\extensions.
+
+3. To remove your settings and logs too, delete
+   %APPDATA%\illustrator-powertoys and %LOCALAPPDATA%\illustrator-powertoys.
+
+
+This build is not code signed, so Windows may warn about it. The license is
+in LICENSE.txt. Illustrator PowerToys is not affiliated with Adobe or
+Microsoft.

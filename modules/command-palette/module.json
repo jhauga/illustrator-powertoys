@@ -1,0 +1,26 @@
+{
+  "id": "command-palette",
+  "name": "Command Palette",
+  "summary": "A search box that finds and runs any Illustrator menu command by name, with the ones you used last first.",
+  "stability": "stable",
+  "unofficial": false,
+  "defaultEnabled": true,
+  "settingsVersion": 1,
+  "testedHosts": ["30.x"],
+  "docs": "command-palette",
+  "settings": [
+    { "key": "shortcut", "type": "keyCombo", "label": "Shortcut", "requireKey": true,
+      "default": ["Ctrl", "Alt", "Shift", "Q"],
+      "help": "The default key for Window > PowerToys > Command Palette, from the next start. Edit > Keyboard Shortcuts can change it too." },
+    { "key": "maxResults", "type": "integer", "label": "Results shown", "min": 5, "max": 30, "step": 1, "default": 12 },
+    { "key": "recentCount", "type": "integer", "label": "Recent commands kept", "min": 0, "max": 30, "step": 1, "default": 8,
+      "help": "Listed, newest first, while the box is empty. 0 keeps none." },
+    { "key": "includePluginCommands", "type": "boolean", "label": "Include commands from plug-ins", "default": true,
+      "help": "Menu items other plug-ins add, PowerToys' own among them." },
+    { "key": "showShortcuts", "type": "boolean", "label": "Show each command's shortcut", "default": true }
+  ],
+  "ui": { "extensions": [
+    { "id": "palette", "type": "Modeless", "main": "command-palette/index.html", "menu": "Command Palette",
+      "width": 560, "height": 420, "minWidth": 400, "minHeight": 200 }
+  ] }
+}

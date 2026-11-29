@@ -1,0 +1,110 @@
+[
+    {
+        "time":  "2026-11-28T15:56:33.2344565-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T15:55:07.0691944-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T15:53:28.0717356-05:00",
+        "module":  "IllustratorUI.aip",
+        "code":  "0xc0000005",
+        "offset":  "0x000000000010d58b"
+    },
+    {
+        "time":  "2026-11-28T15:45:49.8998802-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T15:44:49.2687886-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T15:41:48.8940924-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T15:15:30.3985475-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:54:06.4796081-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:44:49.3246474-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:40:45.0612226-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:38:54.0712127-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:36:40.8433908-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:34:42.7812654-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:30:29.5794281-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:20:28.5059325-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:18:35.3320922-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T14:14:35.3363904-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    },
+    {
+        "time":  "2026-11-28T13:48:30.9693436-05:00",
+        "module":  "Illustrator.exe",
+        "code":  "0xc0000005",
+        "offset":  "0x00000000018e2ab7"
+    }
+]
