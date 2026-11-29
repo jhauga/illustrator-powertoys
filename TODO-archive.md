@@ -1098,3 +1098,24 @@ still be found by name.
       pattern, a graphic style and a character style (needed by the P4
       sitting)
   - From: Current `->` User Use Only - `TODO` Items for User
+- [x] The spike sitting: follow `.claude/spikes/SITTING.md` when P4 stops,
+      about 50 minutes, then start the same command again
+  - *Done 11-29-26*: driven by the agent at the owner's choice, with the
+    owner's Illustrator settings put back afterwards.
+  - From: Current `->` User Use Only - `TODO` Items for User
+- [x] The test sitting: answer D16 in the decisions file (the agent can
+      drive it, as it did P4's), then work through `tests/manual/README.md`
+      and start the same command again (needed by P17, before P18)
+  - *Done 11-29-26*: run as D16's default (DRIVE): the agent drove it on
+    this computer, results in `tests/manual/README.md`.
+  - From: Current `->` User Use Only - `TODO` Items for User
+- [x] The test sitting: run every module's manual checklist when P17 stops
+      and fill the results table, then start the same command again
+  - *Done 11-29-26*: by the agent (D16), apart from the rows that need a
+    touchpad, a Mac, another language's keyboard or the owner's Creative
+    Cloud library.
+  - From: Current `->` User Use Only - `TODO` Items for User
+- [x] The go-ahead for P21: create the repository and push (D7)
+  - *Done 11-29-26*: the owner created `jhauga/illustrator-powertoys`; the
+    push comes once the plan is complete, then `githubtask /t release`.
+  - From: Current `->` User Use Only - `TODO` Items for User

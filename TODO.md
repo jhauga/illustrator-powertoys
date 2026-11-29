@@ -206,22 +206,6 @@ Next version: patch.
 
 ### P21: Publish
 
-- [ ] The plan file stamped `TASK COMPLETE` at the top and bottom
-  - From: version.control = null
-- [ ] Push to `jhauga/illustrator-powertoys` with the owner's commands
-      (`git branch -M main`, `git remote add origin ...`, `git push -u
-      origin main`)
-  - From: version.control = null
-- [ ] Switch Pages on with source GitHub Actions, run `pages.yml`, and
-      verify every page and internal link
-  - From: version.control = null
-- [ ] The release with `githubtask /t release`, read first; the Windows
-      artifacts attached and the changelog section as notes
-  - **Done when**: `main` is on GitHub with the one `initial commit`, CI is
-    green, the site answers on every page, and the release page holds the
-    artifacts.
-  - From: version.control = null
-
 ## Alpha Hardening
 
 Milestone M1, `1.0.0-alpha.0.x.y`: macOS verified, every manual checklist
@@ -466,32 +450,11 @@ Next version: minor.
 
 ## Complete
 
-> 198 earlier items in `TODO-archive.md`, newest last.
+> 202 earlier items in `TODO-archive.md`, newest last.
 
 <details>
 <summary>Show Details</summary>
 
-- [x] The spike sitting: follow `.claude/spikes/SITTING.md` when P4 stops,
-      about 50 minutes, then start the same command again
-  - *Done 11-29-26*: driven by the agent at the owner's choice, with the
-    owner's Illustrator settings put back afterwards.
-  - From: Current `->` User Use Only - `TODO` Items for User
-- [x] The test sitting: answer D16 in the decisions file (the agent can
-      drive it, as it did P4's), then work through `tests/manual/README.md`
-      and start the same command again (needed by P17, before P18)
-  - *Done 11-29-26*: run as D16's default (DRIVE): the agent drove it on
-    this computer, results in `tests/manual/README.md`.
-  - From: Current `->` User Use Only - `TODO` Items for User
-- [x] The test sitting: run every module's manual checklist when P17 stops
-      and fill the results table, then start the same command again
-  - *Done 11-29-26*: by the agent (D16), apart from the rows that need a
-    touchpad, a Mac, another language's keyboard or the owner's Creative
-    Cloud library.
-  - From: Current `->` User Use Only - `TODO` Items for User
-- [x] The go-ahead for P21: create the repository and push (D7)
-  - *Done 11-29-26*: the owner created `jhauga/illustrator-powertoys`; the
-    push comes once the plan is complete, then `githubtask /t release`.
-  - From: Current `->` User Use Only - `TODO` Items for User
 - [x] `README.md` completed
   - *Done 11-29-26*: Getting Started now matches the first release, the
     Windows zip (D18), with the setup program's and macOS's steps kept for
@@ -540,6 +503,38 @@ Next version: minor.
   - *Done 11-29-26*: `main` is an orphan branch with the one commit, the
     tree of `wip`'s last commit; `wip` stays local with its 26 phase
     commits. The release zip in `dist/` was packaged from that tree.
+  - From: version.control = null
+- [x] The plan file stamped `TASK COMPLETE` at the top and bottom
+  - *Done 11-29-26*, before the push, as the owner asked.
+  - From: version.control = null
+- [x] Push to `jhauga/illustrator-powertoys` with the owner's commands
+      (`git branch -M main`, `git remote add origin ...`, `git push -u
+      origin main`)
+  - *Done 11-29-26*: the repository was empty and the owner's; `main`
+    went up with the one `initial commit`. Two fixes followed it, each
+    its own commit: the site's home table and CI's test command.
+  - From: version.control = null
+- [x] Switch Pages on with source GitHub Actions, run `pages.yml`, and
+      verify every page and internal link
+  - *Done 11-29-26*: on through `gh api` with build type `workflow`; every
+    `pages.yml` run passed. `check-site.mjs` on the live site: 50
+    addresses answer 200, each module's page among them. The first build
+    showed the home page's modules table as text (kramdown reads a table
+    right under an HTML comment as part of it); `gen-docs.mjs` now puts an
+    empty line around each generated region.
+  - From: version.control = null
+- [x] The release with `githubtask /t release`, read first; the Windows
+      artifacts attached and the changelog section as notes
+  - **Done when**: `main` is on GitHub with the one `initial commit`, CI is
+    green, the site answers on every page, and the release page holds the
+    artifacts.
+  - *Done 11-29-26*: once CI was green on every job, the task tagged
+    `v1.0.0-alpha.0.0.0` (annotated) on the CI fix, pushed the tag and
+    posted the release with this version's `CHANGELOG.md` section as its
+    notes; not a pre-release, so `releases/latest` (README's link) finds
+    it. The Windows zip was attached with `gh release upload`, and a
+    download matched it byte for byte. The task's `make` is WinGet's, on
+    the user PATH; a shell that lacks it fails the post.
   - From: version.control = null
 
 </details>
