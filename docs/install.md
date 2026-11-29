@@ -5,6 +5,7 @@ from a zip. A Windows setup program and the macOS package and zip follow
 in a later alpha, and their steps are here already.
 
 <!-- getting-started:start -->
+
 ## Requirements
 
 - Adobe Illustrator 2026 (version 30.x).
@@ -70,4 +71,5 @@ to find.
   choose to remove them when it asks.
 - **macOS**: run `uninstall.sh` from the zip or from
   `/Library/Application Support/illustrator-powertoys/`.
+
 <!-- getting-started:end -->

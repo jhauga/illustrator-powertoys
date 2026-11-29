@@ -30,9 +30,9 @@ describe('links copied into docs/', () => {
 });
 
 describe('regions and sections', () => {
-  test('a region is replaced between its markers', () => {
+  test('a region is replaced between its markers, an empty line on each side', () => {
     const text = 'a\n<!-- t:start -->\nold\n<!-- t:end -->\nb\n';
-    assert.equal(replaceRegion(text, 't', 'new'), 'a\n<!-- t:start -->\nnew\n<!-- t:end -->\nb\n');
+    assert.equal(replaceRegion(text, 't', 'new'), 'a\n<!-- t:start -->\n\nnew\n\n<!-- t:end -->\nb\n');
     assert.throws(() => replaceRegion('no markers', 't', 'x'), /no <!-- t:start -->/);
   });
 

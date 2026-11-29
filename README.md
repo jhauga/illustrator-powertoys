@@ -77,6 +77,7 @@ to find.
 ## Modules
 
 <!-- modules:start -->
+
 | Module | What it does | Starts | Docs |
 | --- | --- | --- | --- |
 | PowerToys Settings | The module system and its settings window, opened from Illustrator's Preferences menu. | Always | [Guide](docs/powertoys-settings.md), [quickstart](docs/powertoys-settings_quickstart.md), [cheatsheet](docs/powertoys-settings_cheatsheet.md) |
@@ -87,6 +88,7 @@ to find.
 | Scroll Boost | Faster mouse wheel and trackpad scrolling inside Illustrator only, without touching system mouse settings. | Off | [Guide](docs/scroll-boost.md), [quickstart](docs/scroll-boost_quickstart.md), [cheatsheet](docs/scroll-boost_cheatsheet.md) |
 | Snapshot Saver | Saves timestamped backup copies of changed documents to a folder, without touching the documents themselves. | Off | [Guide](docs/snapshot-saver.md), [quickstart](docs/snapshot-saver_quickstart.md), [cheatsheet](docs/snapshot-saver_cheatsheet.md) |
 | Swatch Guard | Keeps CC Library gradients, patterns and colors from piling up in the Swatches panel, and never touches swatches you made on purpose. | Off | [Guide](docs/swatch-guard.md), [quickstart](docs/swatch-guard_quickstart.md), [cheatsheet](docs/swatch-guard_cheatsheet.md) |
+
 <!-- modules:end -->
 
 ## Settings

@@ -61,14 +61,16 @@ export function modulesTable(entries, prefix) {
   ].join('\n');
 }
 
-// The text between <!-- name:start --> and <!-- name:end -->, replaced.
+// The text between <!-- name:start --> and <!-- name:end -->, replaced, with
+// an empty line on each side: kramdown, which builds the site, takes a table
+// or heading right under a comment for part of the comment's block.
 export function replaceRegion(text, name, body) {
   const start = `<!-- ${name}:start -->`;
   const end = `<!-- ${name}:end -->`;
   const a = text.indexOf(start);
   const b = text.indexOf(end);
   if (a === -1 || b === -1 || b < a) throw new Error(`no ${start} ... ${end} region`);
-  return `${text.slice(0, a + start.length)}\n${body}\n${text.slice(b)}`;
+  return `${text.slice(0, a + start.length)}\n\n${body}\n\n${text.slice(b)}`;
 }
 
 // A level 2 section's body, without its heading.
