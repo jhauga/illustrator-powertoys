@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: 24
       - name: Test
-        run: node --test tests/ui tests/tools
+        run: node --test "tests/ui/*.test.mjs" "tests/tools/*.test.mjs"
 
   docs:
     name: Docs

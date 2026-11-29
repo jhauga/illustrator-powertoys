@@ -259,7 +259,7 @@ from a menu item, say; a window already open goes there at once.
    Illustrator's scripting can fault when the last document closes and
    another comes in the same script call, with or without PowerToys.
 8. Configure and build; the new folder is found on its own. Run `ctest` and
-   `node --test tests/ui tests/tools`.
+   `node --test "tests/ui/*.test.mjs" "tests/tools/*.test.mjs"`.
 9. Add a `CHANGELOG.md` line under the release being built, and a `TODO.md`
    section for the module's remaining work.
 

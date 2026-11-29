@@ -168,7 +168,7 @@ sudo tools/dev-install.sh
 cmake --preset logic-only
 cmake --build --preset logic-only
 ctest --preset logic-only
-node --test tests/ui tests/tools
+node --test "tests/ui/*.test.mjs" "tests/tools/*.test.mjs"
 ```
 
 The `logic-only` preset builds and tests everything that does not need the
