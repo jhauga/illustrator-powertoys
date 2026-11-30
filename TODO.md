@@ -590,8 +590,16 @@ Next version: minor.
 - [x] Patch `1.0.0-alpha.0.0.1`
   - *Done 11-29-26*: `node tools/version.mjs bump c`; `CHANGELOG.md` opens
     with its section and the empty `## [Unreleased]` heading is drained.
-    The zip, the tag and the release wait for `node tools/package.mjs` and
-    `githubtask /t release`.
+  - From: version.control = null
+- [x] Release `1.0.0-alpha.0.0.1`
+  - *Done 11-29-26*: once CI was green on every job, `githubtask /t
+    release` tagged `v1.0.0-alpha.0.0.1` (annotated) on `c98ecc1`, pushed
+    the tag and posted the release with its `CHANGELOG.md` section, not a
+    pre-release, so `releases/latest` finds it; the cleanup kept
+    `v1.0.0-alpha.0.0.0`. The Windows zip went up with `gh release upload`,
+    and a download matched it byte for byte. `node tools/package.mjs` now
+    leaves out an older signature in `ui/` (`META-INF`, `mimetype`), and
+    `.gitignore` keeps it and ZXPSignCmd's `.rnd` out of the repository.
   - From: version.control = null
 
 </details>
