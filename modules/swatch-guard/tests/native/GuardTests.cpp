@@ -33,13 +33,33 @@ Paint Fill(std::string fill) {
     return p;
 }
 
+// A click in a native panel `ago` seconds before a change at 0, with these
+// swatches in the swatch libraries open in panels.
+Signals NativeClick(double ago, const std::vector<Swatch>& libraries) {
+    Signals s;
+    s.hasPointer = true;
+    s.pointerAt = -ago;
+    s.pointerWindow = WindowKind::Panel;
+    for (const Swatch& l : libraries) s.openLibrarySwatches.insert(LibraryKey(l));
+    return s;
+}
+
+// Selected art painted with `fill`.
+Paint SelectedFill(std::string fill) {
+    Paint p = Fill(std::move(fill));
+    p.selected = true;
+    return p;
+}
+
 const Swatch kGradient = Make("Gradients 1", Kind::Gradient, "gradient \"Gradients 1\"");
 
 } // namespace
 
 // Every swatch list change of the S4 sitting that added swatches, replayed
 // with the window under the last click classified by the shipped rules,
-// exactly as the input hook classifies it.
+// exactly as the input hook classifies it. The probe could not list the
+// open swatch libraries (its log has -1), so none are open here; step 16
+// with its library open is a case of its own below.
 TEST_CASE("the S4 sitting's changes, replayed", "[swatch-guard]") {
     const auto rulesText = files::Read(IPT_SOURCE_DIR "/core/platform/window-classes.json");
     const auto fixtureText = files::Read(IPT_SOURCE_DIR "/modules/swatch-guard/tests/native/s4-sequences.json");
@@ -112,6 +132,71 @@ TEST_CASE("a library add needs every signal", "[swatch-guard]") {
     Paint stroke;
     stroke.stroke = kGradient.definition;
     CHECK(Classify(kGradient, PanelClick(0.4), 0.0, stroke, o).library);
+}
+
+// A pattern library's panel (Window > Swatch Libraries) with a rectangle
+// selected: each click paints the rectangle and adds the pattern's swatch.
+TEST_CASE("a swatch library's click adds the swatch it paints with", "[swatch-guard]") {
+    const Options o;
+    const Swatch dither = Make("Dither 1", Kind::Pattern, "pattern \"Dither 1\"");
+    const std::vector<Swatch> library{ dither, Make("Dither 4", Kind::Pattern, "pattern \"Dither 4\"") };
+    const Paint painted = SelectedFill(dither.definition);
+
+    const Decision d = Classify(dither, NativeClick(0.4, library), 0.0, painted, o);
+    CHECK(d.library);
+    CHECK(d.reason == Reason::SwatchLibrary);
+    CHECK(StepFor(dither, d, o) == Step::Quarantine);
+
+    // The definition may differ: a library's CMYK color is RGB in an RGB
+    // document, so the name and the kind are what match.
+    const Swatch earth = Make("C=20 M=85 Y=100 K=55", Kind::Process, "rgb 0.4314 0.1412 0.0196");
+    const std::vector<Swatch> earthtone{ Make("C=20 M=85 Y=100 K=55", Kind::Process, "cmyk 0.2000 0.8500 1.0000 0.5500") };
+    CHECK(Classify(earth, NativeClick(0.4, earthtone), 0.0, SelectedFill(earth.definition), o).reason == Reason::SwatchLibrary);
+
+    // Every other signal still has to hold.
+    CHECK(Classify(dither, NativeClick(1.6, library), 0.0, painted, o).reason == Reason::TooLate);
+    Signals command = NativeClick(0.4, library);
+    command.lastCommandAt = -0.2;
+    CHECK(Classify(dither, command, 0.0, painted, o).reason == Reason::CommandBetween);
+    CHECK(Classify(dither, NativeClick(0.4, library), 0.0, SelectedFill("rgb 1.0000 0.0000 0.0000"), o).reason ==
+          Reason::NotPainted);
+    Options allow;
+    allow.allowlist = { "Dither *" };
+    CHECK(Classify(dither, NativeClick(0.4, library), 0.0, painted, allow).reason == Reason::Allowlisted);
+}
+
+TEST_CASE("a native panel's click keeps a swatch no open swatch library holds", "[swatch-guard]") {
+    const Options o;
+    // Alt-clicking the Swatches panel's New Swatch button: a new swatch of
+    // the selection's own fill, right after a native panel click.
+    const Swatch made = Make("R=10 G=20 B=30", Kind::Process, "rgb 0.0392 0.0784 0.1176");
+    const Paint painted = SelectedFill(made.definition);
+    CHECK(Classify(made, NativeClick(0.2, {}), 0.0, painted, o).reason == Reason::NotInLibrary);
+    // Late, the libraries are not read at all: the reason is the time (the
+    // sitting's slow drag, 1546 ms after its click).
+    CHECK(Classify(made, NativeClick(1.546, {}), 0.0, painted, o).reason == Reason::TooLate);
+    const std::vector<Swatch> dither{ Make("Dither 1", Kind::Pattern, "pattern \"Dither 1\"") };
+    CHECK(Classify(made, NativeClick(0.2, dither), 0.0, painted, o).reason == Reason::NotInLibrary);
+    // The same name of another kind is another swatch.
+    const Swatch color = Make("Dither 1", Kind::Process, "rgb 0.5000 0.5000 0.5000");
+    CHECK(Classify(color, NativeClick(0.2, dither), 0.0, SelectedFill(color.definition), o).reason == Reason::NotInLibrary);
+    // A click in a native panel is never taken for the Libraries panel's.
+    CHECK_FALSE(Classify(kGradient, NativeClick(0.4, {}), 0.0, SelectedFill(kGradient.definition), o).library);
+}
+
+// S4's step 16: a swatch library's color clicked with nothing selected
+// (which adds nothing, but becomes the paint new art takes), then dragged
+// into the Swatches panel, which adds it. Kept even when the drag is quick.
+TEST_CASE("a swatch dragged in from a swatch library with nothing selected stays", "[swatch-guard]") {
+    const Options o;
+    const Swatch dragged = Make("C=20 M=85 Y=100 K=55", Kind::Process, "rgb 0.4314 0.1412 0.0196");
+    const std::vector<Swatch> earthtone{ Make("C=20 M=85 Y=100 K=55", Kind::Process, "cmyk 0.2000 0.8500 1.0000 0.5500") };
+    const Paint current = Fill(dragged.definition); // nothing selected
+    CHECK(Classify(dragged, NativeClick(1.95, earthtone), 0.0, current, o).reason == Reason::TooLate); // as in the sitting
+    CHECK(Classify(dragged, NativeClick(0.4, earthtone), 0.0, current, o).reason == Reason::NothingSelected);
+    // The Libraries panel's rule is S4's own and does not look at the selection.
+    const Paint nothing = Fill(kGradient.definition);
+    CHECK(Classify(kGradient, PanelClick(0.4), 0.0, nothing, o).library);
 }
 
 TEST_CASE("the person's lists and the quarantine group always keep", "[swatch-guard]") {

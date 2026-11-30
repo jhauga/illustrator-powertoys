@@ -1,7 +1,7 @@
 {
   "id": "swatch-guard",
   "name": "Swatch Guard",
-  "summary": "Keeps CC Library gradients, patterns and colors from piling up in the Swatches panel, and never touches swatches you made on purpose.",
+  "summary": "Keeps gradients, patterns and colors applied from CC Libraries or swatch libraries from piling up in the Swatches panel, and never touches swatches you made on purpose.",
   "stability": "stable",
   "unofficial": true,
   "defaultEnabled": false,
@@ -30,7 +30,7 @@
       "maxItems": 50, "default": [] },
     { "key": "originWindowMs", "type": "integer", "label": "Time after a panel click", "unit": "ms",
       "min": 300, "max": 5000, "step": 100, "default": 1500, "advanced": true,
-      "help": "How long after a click in an HTML panel such as Libraries a new swatch counts as its side effect." }
+      "help": "How long after a click in the Libraries panel or a swatch library's panel a new swatch counts as its side effect." }
   ],
   "ui": { "extensions": [], "settingsPage": "swatch-guard/settings-page.js" }
 }

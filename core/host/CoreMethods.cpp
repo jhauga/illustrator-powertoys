@@ -31,6 +31,7 @@
 #include "AIMdMemory.h"
 #include "AIPathStyle.h"
 #include "AIPattern.h"
+#include "AISwatchLibraries.h"
 #include "AISwatchList.h"
 #include "IAIUnicodeString.h"
 
@@ -317,12 +318,14 @@ void Plugin::RegisterCoreMethods() {
             { kAIRuntimeSuite, kAIRuntimeSuiteVersion },
             { kAIUnicodeStringSuite, kAIUnicodeStringSuiteVersion },
             // Taken by the modules since: Command Palette, the Custom Layers
-            // Panel, Layers Bottom Cue, Color Copy, and the core's paths.
+            // Panel, Layers Bottom Cue, Color Copy, the core's paths, and
+            // Swatch Guard's swatch libraries.
             { kAICommandManagerSuite, kAICommandManagerSuiteVersion },
             { kAIGroupSuite, kAIGroupSuiteVersion },
             { kAIIsolationModeSuite, kAIIsolationModeSuiteVersion },
             { kAIMdMemorySuite, kAIMdMemorySuiteVersion },
             { kAIFilePathSuite, kAIFilePathSuiteVersion },
+            { kAISwatchLibrariesSuite, kAISwatchLibrariesSuiteVersion },
         };
         Json suites = Json::array();
         int failed = 0;

@@ -58,9 +58,11 @@ to see them for yourself: the rest are the ones that need a person.
   [`wheel-cost.jsx`](wheel-cost.jsx) from **File > Scripts > Other
   Script…**. It shows the average and the longest time the hook took for a
   wheel event; the budget is 50 microseconds.
-- **Illustrator 2027 (31.0.0).** Once its `Plug-ins\illustrator-powertoys`
-  folder is writable (a `TODO.md` item for you), copy the build's
-  `IllustratorPowerToys.aip` there, start Illustrator 2027, and run
+- **Illustrator 2027 (31.x).** Tried 11-29-26 with the
+  `1.0.0-alpha.0.0.0` release build, installed by hand: it loads and works;
+  `1.0.0-alpha.0.0.1` passed the suite check there the same day. To run it
+  again, install the build there (the zip's `install.cmd` does it), start
+  Illustrator 2027, and run
   [`suite-check.jsx`](suite-check.jsx) from **File > Scripts > Other
   Script…**: it says whether PowerToys loaded and whether every suite its
   core and modules use was handed over.
@@ -81,6 +83,13 @@ built from.
 | 1.0.0-alpha.0.0.0 | 11-29-26 | Windows 11 | 30.8.2 | Scroll Boost | 13 | 0 | 3 | agent, driving the desktop |
 | 1.0.0-alpha.0.0.0 | 11-29-26 | Windows 11 | 30.8.2 | Swatch Guard | 14 | 0 | 5 | agent, driving the desktop |
 | 1.0.0-alpha.0.0.0 | 11-29-26 | Windows 11 | 30.8.2 | Template | 6 | 0 | 0 | agent, driving the desktop |
+| 1.0.0-alpha.0.0.1 | 11-29-26 | Windows 11 | 30.8.2 | Swatch Guard, rows 20 to 26 | 7 | 0 | 0 | agent, driving the desktop |
+| 1.0.0-alpha.0.0.1 | 11-29-26 | Windows 11 | 31.0.0 | `suite-check.jsx`, every suite | 29 | 0 | 0 | agent |
+
+The `1.0.0-alpha.0.0.1` rows ran on that version's release build,
+installed by its zip's `install.cmd`, before one change: a slow drag's
+reason now reads `tooLate` rather than `notInLibrary`. What is kept and
+what moves did not change.
 
 The sitting of 11-29-26 began on the build of commit `1dfd5c6`. Each fail
 it found was fixed during the sitting and its row run again on the fixed

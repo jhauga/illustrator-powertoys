@@ -59,7 +59,9 @@ Type: files; Name: "{app}\installed-into.txt"
 [Code]
 const
   UninstallKey = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall';
-  Supported = 'Adobe Illustrator 2026';
+  // The versions tested: checked at the start. Any other is offered as not tested.
+  Tested2026 = 'Adobe Illustrator 2026';
+  Tested2027 = 'Adobe Illustrator 2027';
   IntoList = '{app}\installed-into.txt';
 
 var
@@ -84,7 +86,7 @@ begin
   SetArrayLength(Tested, N + 1);
   Names[N] := Name;
   Paths[N] := Path;
-  Tested[N] := CompareText(Name, Supported) = 0;
+  Tested[N] := (CompareText(Name, Tested2026) = 0) or (CompareText(Name, Tested2027) = 0);
 end;
 
 // Illustrator's own uninstall entries (ILST_...) name each version and where
@@ -113,8 +115,10 @@ var
 begin
   FindIn(HKLM64);
   FindIn(HKLM32);
-  Fallback := ExpandConstant('{commonpf64}\Adobe\Adobe Illustrator 2026');
-  if DirExists(Fallback + '\Plug-ins') then Remember(Supported, Fallback);
+  Fallback := ExpandConstant('{commonpf64}\Adobe\') + Tested2026;
+  if DirExists(Fallback + '\Plug-ins') then Remember(Tested2026, Fallback);
+  Fallback := ExpandConstant('{commonpf64}\Adobe\') + Tested2027;
+  if DirExists(Fallback + '\Plug-ins') then Remember(Tested2027, Fallback);
 end;
 
 function InitializeSetup(): Boolean;
@@ -128,7 +132,7 @@ begin
   FindIllustrators();
   if GetArrayLength(Paths) = 0 then
   begin
-    MsgBox('No Adobe Illustrator was found. Install Illustrator 2026 first.', mbError, MB_OK);
+    MsgBox('No Adobe Illustrator was found. Install Illustrator 2026 or 2027 first.', mbError, MB_OK);
     Exit;
   end;
   Result := True;
@@ -140,7 +144,7 @@ var
   Caption: String;
 begin
   Choice := CreateInputOptionPage(wpLicense, 'Illustrator', 'Which Illustrator should PowerToys be added to?',
-    'Choose one or more. PowerToys is tested with Illustrator 2026 (version 30).', False, False);
+    'Choose one or more. PowerToys is tested with Illustrator 2026 (version 30) and works with 2027 (version 31).', False, False);
   for I := 0 to GetArrayLength(Paths) - 1 do
   begin
     Caption := Names[I] + '   (' + Paths[I] + ')';

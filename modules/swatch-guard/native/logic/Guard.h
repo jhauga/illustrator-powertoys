@@ -1,12 +1,15 @@
-// Swatch Guard's rules without the SDK: which new swatches a CC Library
-// item added as a side effect, and what to do with them. The module reads
-// the swatch list and the signals around a change; this decides.
+// Swatch Guard's rules without the SDK: which new swatches a library added
+// as a side effect, and what to do with them. The module reads the swatch
+// list and the signals around a change; this decides.
 //
 // The rule is spike S4's (.claude/spikes/S4-swatch-origin.md): no swatch
 // carries a mark of its origin, so a new swatch counts as a library side
-// effect only when the last pointer-down before it was in an HTML (CEP)
+// effect only when the last pointer-down before it was in a library's
 // panel, within originWindowMs, with no menu command in between, and the
-// selection is painted with it afterwards. Everything else is kept.
+// selection is painted with it afterwards. Two panels count: an HTML (CEP)
+// panel, which is what the CC Libraries panel is, and a native panel while
+// a swatch library open in a panel holds a swatch of the new one's name and
+// kind, with art selected. Everything else is kept.
 #pragma once
 
 #include <ipt/Input.h>
@@ -55,31 +58,44 @@ Options OptionsFrom(const Json& settings);
 // * matches any run, ? one character; letters match either case.
 bool GlobMatch(std::string_view pattern, std::string_view text);
 
+// What a swatch library's swatch and the one it adds to a document share:
+// the name and the kind. Not the definition: a library's CMYK color becomes
+// RGB in an RGB document (S4, step 16).
+std::string LibraryKey(const Swatch& s);
+
 // What came before a swatch list change, on one clock (seconds).
 struct Signals {
     bool hasPointer = false;
     double pointerAt = 0;
     WindowKind pointerWindow = WindowKind::Other;
     double lastCommandAt = -1; // < 0: none seen
+    // The LibraryKey of every swatch in the swatch libraries open in panels;
+    // read only after a click in a native panel.
+    std::set<std::string> openLibrarySwatches;
 };
 
 // The selection's paint afterwards, described as Swatch::definition is;
-// "none" when there is none.
+// "none" when there is none. With nothing selected it is the paint new art
+// would take.
 struct Paint {
     std::string fill = "none";
     std::string stroke = "none";
+    bool selected = false; // some art is selected
 };
 
 enum class Reason {
     Allowlisted,
     ProtectedGroup,
     InQuarantine,   // already in the quarantine group
-    NotPaint,       // a kind no art is painted with (none, registration)
-    NoPanelClick,   // the last pointer-down was not in an HTML panel
-    TooLate,        // longer ago than originWindowMs, or after the change
-    CommandBetween, // a menu command ran after the click
-    NotPainted,     // the selection is not painted with it
-    Library,
+    NotPaint,        // a kind no art is painted with (none, registration)
+    NoPanelClick,    // the last pointer-down was in neither an HTML nor a native panel
+    TooLate,         // longer ago than originWindowMs, or after the change
+    CommandBetween,  // a menu command ran after the click
+    NotInLibrary,    // in a native panel, and no open swatch library holds it
+    NothingSelected, // from a swatch library with no art selected: dragged in on purpose
+    NotPainted,      // the selection is not painted with it
+    Library,         // from the CC Libraries panel (or another HTML panel)
+    SwatchLibrary,   // from a swatch library's panel
 };
 const char* ReasonName(Reason reason);
 

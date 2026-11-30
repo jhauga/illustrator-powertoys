@@ -108,3 +108,30 @@ signal also covers other extensions' panels.
 From S1, not S4: since the Libraries panel cannot be identified, `action`
 defaults to `quarantine` (moved into the `Swatch Guard` group), with
 `remove` (D5) as the other choice.
+
+## Found Later
+
+11-29-26, from the owner's recording `.support/swatch-guard-init-issue.gif`:
+step 16 clicked a swatch library's swatch with nothing selected. With a
+shape selected, every click in a swatch library's panel (a pattern library
+in the recording) paints the shape and adds the swatch to the document, and
+rule 2 kept them all, since the click is in a native panel. The probe's
+`openSwatchLibraries` count came back -1 throughout, so the sitting has no
+data on which libraries were open.
+
+The rule gains a second panel: a native panel's click counts when a swatch
+library open in a panel (`AISwatchLibrariesSuite::NthLibraryIsOpen`) holds a
+swatch of the new one's name and kind, and some art is selected; the other
+conditions are unchanged. Name and kind, not the definition: step 16's
+library color is CMYK and its document swatch RGB. The selection condition
+keeps step 16's drag, which came with nothing selected, however quick.
+
+Checked the same day in 30.8.2 by the agent at the desk, on the
+`1.0.0-alpha.0.0.1` release build (Swatch Guard's checklist, rows 20 to
+26): `AISwatchLibrariesSuite` is handed over (and in 31.0.0), and lists the
+library in the front tab of its panel. Dither patterns and a Metallic
+gradient, clicked with a shape selected, were each flagged 0.3 to 0.4 s
+after the click; an Earthtone color painted the shape and added no swatch,
+as a CC Library's color does. A quick drag into the Swatches panel with
+nothing selected, Add to Swatches from the library's menu, and an
+Alt-click on New Swatch with Earthtone open were all kept.

@@ -1,15 +1,17 @@
-// Swatch Guard: swatches a CC Library item added as a side effect are moved
-// into a swatch group of their own (or removed), and nothing the person
-// added on purpose is touched. The rules are in logic/Guard; this side
-// reads the swatch list, keeps the signals around each change, and carries
-// out cleanups.
+// Swatch Guard: swatches a CC Library item or a swatch library added as a
+// side effect are moved into a swatch group of their own (or removed), and
+// nothing the person added on purpose is touched. The rules are in
+// logic/Guard; this side reads the swatch list, keeps the signals around
+// each change, and carries out cleanups.
 //
 // From the spikes: the swatch list notifier only notes the change and its
 // time, and the list is read in a debounced task (never inside a
 // notifier); the last pointer-down and its window come from the core's
 // input hook (S1); the baseline is kept per document (S4); a cleanup is a
 // deferred edit joined to the person's step, so one Undo takes back both
-// the library apply and the cleanup (S6).
+// the library apply and the cleanup (S6). A swatch library's panel looks
+// like every other native panel (S1), so the swatch libraries open in
+// panels are read for the new swatches' names after a native panel's click.
 
 #include <ipt/Module.h>
 #include <ipt/ModuleContext.h>
@@ -19,8 +21,10 @@
 #include "AIColor.h"
 #include "AICustomColor.h"
 #include "AIGradient.h"
+#include "AIMatchingArt.h"
 #include "AIPathStyle.h"
 #include "AIPattern.h"
+#include "AISwatchLibraries.h"
 #include "AISwatchList.h"
 #include "IAIUnicodeString.h"
 
@@ -30,6 +34,7 @@
 #include <ctime>
 #include <deque>
 #include <map>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -115,6 +120,13 @@ struct Wanted {
     sg::Step step = sg::Step::Keep;
 };
 
+// A swatch library open in a panel (Window > Swatch Libraries, or Other
+// Library).
+struct OpenLibrary {
+    std::string name;
+    AISwatchListRef list = nullptr;
+};
+
 class SwatchGuardModule final : public ipt::IModule {
 public:
     void Register(ipt::ModuleContext& ctx) override {
@@ -124,6 +136,9 @@ public:
         gradient_ = Acquire<AIGradientSuite>(ctx, kAIGradientSuite, kAIGradientSuiteVersion);
         pattern_ = Acquire<AIPatternSuite>(ctx, kAIPatternSuite, kAIPatternSuiteVersion);
         style_ = Acquire<AIPathStyleSuite>(ctx, kAIPathStyleSuite, kAIPathStyleSuiteVersion);
+        match_ = Acquire<AIMatchingArtSuite>(ctx, kAIMatchingArtSuite, kAIMatchingArtSuiteVersion);
+        // The swatch libraries suite comes from a plug-in of Illustrator's
+        // own, so it is asked for when needed (OpenLibraries), not here.
 
         for (const char* name : { ipt::notifiers::SwatchListChanged, kSwatchListChangedInternally }) {
             ctx.Notifiers().Subscribe(name, [this, &ctx](const ipt::Notice& n) { OnSwatchNotice(ctx, n); });
@@ -307,25 +322,83 @@ private:
         const ai::int32 count = list_->CountSwatches(list);
         out.reserve(static_cast<std::size_t>(std::max<ai::int32>(count, 0)));
         for (ai::int32 i = 0; i < count; ++i) {
-            Entry e;
-            e.ref = list_->GetNthSwatch(list, i);
-            if (!e.ref) continue;
-            ai::UnicodeString name;
-            list_->GetSwatchName(e.ref, name);
-            e.swatch.name = name.as_UTF8();
-            bool spot = false, registration = false;
-            if (list_->GetAIColor(e.ref, &e.color) == kNoErr) {
-                e.swatch.definition = Describe(e.color, &spot, &registration);
-                e.swatch.kind = registration ? sg::Kind::Other : sg::KindFrom(KindWord(e.color), spot);
-            }
+            AISwatchRef ref = list_->GetNthSwatch(list, i);
+            if (!ref) continue;
+            Entry e = ReadEntry(ref);
             if (const auto it = groups.find(e.ref); it != groups.end()) e.swatch.group = it->second;
             out.push_back(std::move(e));
         }
         return out;
     }
 
+    // A swatch's name, kind and definition, from any swatch list; the group
+    // is the caller's to add.
+    Entry ReadEntry(AISwatchRef ref) const {
+        Entry e;
+        e.ref = ref;
+        ai::UnicodeString name;
+        list_->GetSwatchName(ref, name);
+        e.swatch.name = name.as_UTF8();
+        bool spot = false, registration = false;
+        if (list_->GetAIColor(ref, &e.color) == kNoErr) {
+            e.swatch.definition = Describe(e.color, &spot, &registration);
+            e.swatch.kind = registration ? sg::Kind::Other : sg::KindFrom(KindWord(e.color), spot);
+        }
+        return e;
+    }
+
+    // The swatch libraries open in panels now. Null when Illustrator does not
+    // hand over its swatch libraries, which the log says once: swatches a
+    // swatch library adds are then kept.
+    std::optional<std::vector<OpenLibrary>> OpenLibraries(ipt::ModuleContext& ctx) {
+        auto* libraries = Acquire<AISwatchLibrariesSuite>(ctx, kAISwatchLibrariesSuite, kAISwatchLibrariesSuiteVersion);
+        ai::int32 count = 0;
+        if (!list_ || !libraries || libraries->CountLibraries(&count) != kNoErr) {
+            if (!librariesMissing_) {
+                ctx.Log().Warn("Illustrator did not hand over its swatch libraries: swatches a swatch library adds are kept");
+            }
+            librariesMissing_ = true;
+            return std::nullopt;
+        }
+        std::vector<OpenLibrary> out;
+        const AISwatchListRef document = List();
+        // The count takes in the front document's own list, at 0; the
+        // libraries Illustrator knows of follow, most of them never opened.
+        for (ai::int32 n = 1; n < count; ++n) {
+            if (!libraries->NthLibraryIsOpen(n, true)) continue; // shown in a panel now
+            OpenLibrary l;
+            if (libraries->GetNthLibrary(n, &l.list) != kNoErr || !l.list || l.list == document) continue;
+            ai::UnicodeString name;
+            libraries->GetNthLibraryName(n, name);
+            l.name = name.as_UTF8();
+            out.push_back(std::move(l));
+        }
+        return out;
+    }
+
+    // Which of these new swatches a swatch library open in a panel holds, by
+    // sg::LibraryKey. Only swatches with one of their names are read.
+    std::set<std::string> HeldByOpenLibraries(ipt::ModuleContext& ctx, const std::vector<sg::Swatch>& fresh) {
+        std::set<std::string> held;
+        const auto open = OpenLibraries(ctx);
+        if (!open) return held;
+        std::set<std::string> names;
+        for (const sg::Swatch& s : fresh) names.insert(s.name);
+        for (const OpenLibrary& l : *open) {
+            const ai::int32 count = list_->CountSwatches(l.list);
+            for (ai::int32 i = 0; i < count; ++i) {
+                AISwatchRef ref = list_->GetNthSwatch(l.list, i);
+                ai::UnicodeString name;
+                if (!ref || list_->GetSwatchName(ref, name) != kNoErr || !names.count(name.as_UTF8())) continue;
+                held.insert(sg::LibraryKey(ReadEntry(ref).swatch));
+            }
+        }
+        return held;
+    }
+
     sg::Paint Selection() const {
         sg::Paint paint;
+        paint.selected = match_ && match_->IsSomeArtSelected();
         if (!style_) return paint;
         AIPathStyle style{};
         AIPathStyleMap map{};
@@ -377,8 +450,13 @@ private:
         signals.pointerAt = pointerAt_;
         signals.pointerWindow = pointerWindow_;
         signals.lastCommandAt = commandAt_;
-        const sg::Paint paint = Selection();
         const sg::Options o = OptionsFor(ctx);
+        // Read only when they can matter: after a native panel's click in time.
+        if (const double ago = changeAt - pointerAt_;
+            hasPointer_ && pointerWindow_ == ipt::WindowKind::Panel && ago >= 0 && ago * 1000.0 <= o.originWindowMs) {
+            signals.openLibrarySwatches = HeldByOpenLibraries(ctx, fresh);
+        }
+        const sg::Paint paint = Selection();
 
         std::vector<Wanted> act;
         for (const sg::Swatch& s : fresh) {
@@ -713,6 +791,14 @@ private:
             out["document"] = ctx.Docs().ActiveName();
             out["baselined"] = st.baselined;
             out["known"] = st.known.size();
+            // Null when Illustrator does not hand over its swatch libraries.
+            if (const auto open = OpenLibraries(ctx)) {
+                Json names = Json::array();
+                for (const OpenLibrary& l : *open) names.push_back(l.name);
+                out["openSwatchLibraries"] = std::move(names);
+            } else {
+                out["openSwatchLibraries"] = nullptr;
+            }
         }
         return out;
     }
@@ -723,6 +809,8 @@ private:
     AIGradientSuite* gradient_ = nullptr;
     AIPatternSuite* pattern_ = nullptr;
     AIPathStyleSuite* style_ = nullptr;
+    AIMatchingArtSuite* match_ = nullptr;
+    bool librariesMissing_ = false; // said in the log once
 
     bool hasPointer_ = false;
     double pointerAt_ = 0;

@@ -24,8 +24,8 @@ Two parts of M0's exit move on, each with its `TODO.md` item:
 - **The macOS build** is written but not built or checked (D11); its
   packages come with M1's macOS sitting.
 
-Still moved from P1: the load check in Illustrator 31.0.0, once a plug-in
-folder there is writable (D12).
+Moved from P1 and done 11-29-26: the load check in Illustrator 31.x, by
+the owner's try with the release build (D12).
 
 ## The sequence
 
@@ -35,9 +35,8 @@ Fixes and checks only, from `## Alpha Hardening`.
 
 1. **Windows fixes from the sitting and the doc review**, in `## Current`
    now: Command Palette placeholder items and ranking, menu shortcut key
-   boxes; then the setup program (once Inno Setup 6 is installed), the
-   intermittent `custom-layers-panel-edits` failure, and the 31.0.0 load
-   check (once its folder is writable).
+   boxes; then the setup program (once Inno Setup 6 is installed) and the
+   intermittent `custom-layers-panel-edits` failure.
 2. **The rest of the Windows items**: the input hook's first wheel event
    over a window, the Illustrator hang met in a script's file open, the Esc
    decision in PowerToys Settings, the accessibility pass, the Windows 10
@@ -93,7 +92,7 @@ The owner's decisions that `TODO.md` names by number. Open ones are marked.
 | D9 | Command Palette's default shortcut | Ctrl+Alt+Shift+Q, checked free in Illustrator's default set |
 | D10 | Color Copy's CSS format | Custom properties, `--brand-blue: #1A2B3C;` |
 | D11 | macOS verification | **Open in M1**: the initial commit ships Windows-verified and macOS unverified; a Mac is not known to be available, so M1 starts with the Windows items |
-| D12 | Illustrator 2027 (31.x) | **Open in M2**: the target is 30.x; the 31.0.0 load check feeds the support decision |
+| D12 | Illustrator 2027 (31.x) | **Open in M2**: the target is 30.x. Tried 11-29-26: the 30.x build loads and works in 31.x and passes the suite check there, and the docs name 2027 as tried; the unofficial modules' re-test there decides support |
 | D13 | The name | Kept, with a notice of no affiliation and original marks; **reviewed before `1.0.0`** |
 | D14 | Paths a global gitignore excludes | The repository tracks its `.gitignore`, its workflows, the roadmap, the constants and the spike reports |
 | D15 | The SDK | Built against the 2027 (31.0) SDK, which 30.8.2 loads with every suite |
@@ -103,6 +102,5 @@ The owner's decisions that `TODO.md` names by number. Open ones are marked.
 
 ## What that leaves
 
-M1, from `## Current`: five items, two of them ready to work on Windows
-now, and three that wait on the owner (Inno Setup 6, the 2027 plug-in
-folder) or on more full runs.
+M1, from `## Current`: four items, two of them ready to work on Windows
+now, and two that wait on the owner (Inno Setup 6) or on more full runs.

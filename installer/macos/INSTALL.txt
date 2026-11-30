@@ -1,10 +1,10 @@
 Illustrator PowerToys {{version}} for macOS
 
-Installing by hand, from this zip. The installer package does the same for
-you; use one or the other.
+Installing from this zip. The installer package does the same for you; use
+one or the other.
 
-Needs Adobe Illustrator 2026 (version 30.x) on macOS 12 or later, on Apple
-silicon or Intel.
+Needs Adobe Illustrator 2026 (version 30.x) or 2027 (version 31.x) on
+macOS 12 or later, on Apple silicon or Intel.
 
 
 Install
@@ -12,14 +12,32 @@ Install
 
 1. Quit Illustrator.
 
-2. Unzip the zip. This build is not notarized, and Illustrator does not load
-   a plug-in macOS has quarantined, so clear the quarantine flag from the
-   unzipped folder in Terminal (with the folder's own place if it is not in
-   Downloads):
+2. Unzip the zip, then run install.sh from it in Terminal (with the
+   folder's own place if it is not in Downloads):
+
+       bash ~/Downloads/illustrator-powertoys/install.sh
+
+   It installs into every Illustrator 2026 and 2027 it finds, and asks for
+   an administrator's password for the Plug-ins folder. This build is not
+   notarized, and Illustrator does not load a plug-in macOS has
+   quarantined, so it clears the quarantine flag from the folder first.
+
+   For one version only:
+
+       bash ~/Downloads/illustrator-powertoys/install.sh --version 2027
+
+3. Start Illustrator. PowerToys Settings is in Illustrator > Settings.
+
+
+Install by hand instead
+-----------------------
+
+1. Quit Illustrator, unzip the zip, and clear the quarantine flag from the
+   unzipped folder in Terminal:
 
        xattr -dr com.apple.quarantine ~/Downloads/illustrator-powertoys
 
-3. Copy the folder
+2. Copy the folder
 
        illustrator-powertoys/Plug-ins/illustrator-powertoys
 
@@ -27,9 +45,10 @@ Install
 
        /Applications/Adobe Illustrator 2026/Plug-ins
 
-   Finder asks for an administrator's password.
+   (or Adobe Illustrator 2027). Finder asks for an administrator's
+   password.
 
-4. Copy the folder
+3. Copy the folder
 
        illustrator-powertoys/CEP/com.illustratorpowertoys
 
@@ -41,7 +60,7 @@ Install
    extensions folders if they are not there). If a folder of that name is
    there already, replace it.
 
-5. Start Illustrator. PowerToys Settings is in Illustrator > Settings.
+4. Start Illustrator.
 
 
 Uninstall

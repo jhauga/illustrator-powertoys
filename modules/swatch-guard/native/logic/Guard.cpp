@@ -71,6 +71,10 @@ std::string Identity(const Swatch& s) {
     return s.name + '\x1f' + KindName(s.kind) + '\x1f' + s.definition;
 }
 
+std::string LibraryKey(const Swatch& s) {
+    return s.name + '\x1f' + KindName(s.kind);
+}
+
 Options OptionsFrom(const Json& v) {
     Options o;
     if (!v.is_object()) return o;
@@ -133,10 +137,13 @@ const char* ReasonName(Reason reason) {
     case Reason::InQuarantine: return "inQuarantine";
     case Reason::NotPaint: return "notPaint";
     case Reason::NoPanelClick: return "noPanelClick";
+    case Reason::NotInLibrary: return "notInLibrary";
     case Reason::TooLate: return "tooLate";
     case Reason::CommandBetween: return "commandBetween";
+    case Reason::NothingSelected: return "nothingSelected";
     case Reason::NotPainted: return "notPainted";
     case Reason::Library: return "library";
+    case Reason::SwatchLibrary: return "swatchLibrary";
     }
     return "noPanelClick";
 }
@@ -147,7 +154,11 @@ Decision Classify(const Swatch& s, const Signals& signals, double changeAt, cons
     // Every HTML panel counts but PowerToys' own, whose clicks the module
     // records as Other (the Custom Layers Panel tells the core about them);
     // the Libraries panel cannot be told from another extension's (S1).
-    if (!signals.hasPointer || signals.pointerWindow != WindowKind::CepPanel) {
+    const bool html = signals.hasPointer && signals.pointerWindow == WindowKind::CepPanel;
+    // Native panels all look alike (S1), so a swatch library's panel is told
+    // apart by what it holds: a swatch of the new one's name and kind.
+    const bool native = signals.hasPointer && signals.pointerWindow == WindowKind::Panel;
+    if (!html && !native) {
         d.reason = Reason::NoPanelClick;
         return d;
     }
@@ -160,12 +171,24 @@ Decision Classify(const Swatch& s, const Signals& signals, double changeAt, cons
         d.reason = Reason::CommandBetween;
         return d;
     }
+    // After the timing: the module reads the open libraries only for a
+    // click in time.
+    if (native && !signals.openLibrarySwatches.count(LibraryKey(s))) {
+        d.reason = Reason::NotInLibrary;
+        return d;
+    }
+    // A swatch library's click with nothing selected adds no swatch; one
+    // that comes then was dragged into the Swatches panel (S4, step 16).
+    if (native && !selection.selected) {
+        d.reason = Reason::NothingSelected;
+        return d;
+    }
     if (s.definition != selection.fill && s.definition != selection.stroke) {
         d.reason = Reason::NotPainted;
         return d;
     }
     d.library = true;
-    d.reason = Reason::Library;
+    d.reason = html ? Reason::Library : Reason::SwatchLibrary;
     return d;
 }
 

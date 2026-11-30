@@ -18,8 +18,9 @@ The most needed first. The [full guide](swatch-guard.md) explains each item.
 
 | A new swatch | Kept or cleaned up |
 | --- | --- |
-| Added by New Swatch, dragging, Add Used Colors, Make Pattern, Paste, Recolor Artwork, Color Guide | Kept |
+| Added by New Swatch, dragging (from a swatch library too), Add Used Colors, Make Pattern, Paste, Recolor Artwork, Color Guide | Kept |
 | Added right after a click in the Libraries panel, and painted onto the selection | Cleaned up |
+| Added by clicking a gradient or pattern in a swatch library's panel with art selected | Cleaned up |
 | Matched by Never touch swatches named, or in a group listed under Never touch swatches in these groups | Kept |
 | A spot color, with Spot colors off | Kept |
 

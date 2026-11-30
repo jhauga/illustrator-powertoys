@@ -8,16 +8,6 @@ D1 to D18 are the decisions listed in the roadmap.
 
 ## Current
 
-- [ ] The Illustrator 31.0.0 load check with the full build (D12)
-  - *Not run in P1*: Illustrator 2027's `Plug-ins` folder has no
-    `illustrator-powertoys` subfolder the owner's account can write to (a
-    `User Use Only` item). This is now the first 31.0.0 check, so it also
-    runs `core.suiteCheck` there.
-  - *Ready 11-29-26*: `tests/manual/suite-check.jsx` runs it from File >
-    Scripts once the folder is writable; `core.suiteCheck` now covers all
-    28 suites the core and modules take.
-  - From: Initial Commit: Testing, Packaging and Docs `->` P17: Integration,
-    Performance and the Test Sitting
 - [ ] `custom-layers-panel-edits` failed in two of three full runs on the
       build with the sitting's fixes
   - **Issue**: after its first step the Art layer's objects were not
@@ -87,7 +77,9 @@ D1 to D18 are the decisions listed in the roadmap.
 - [ ] Name the copyright holder in `LICENSE`, if it should be a person or an
       organization rather than "illustrator-powertoys contributors"
 - [ ] Make Illustrator 2027's plug-in folder writable for your account
-      (needed by the 31.0.0 load check in P17), from an elevated PowerShell:
+      (needed by `tools/dev-install.ps1 -Version 2027`; the zip's
+      `install.cmd` asks for administrator permission instead), from an
+      elevated PowerShell:
 
   ```powershell
   $dir = "C:\Program Files\Adobe\Adobe Illustrator 2027\Plug-ins\illustrator-powertoys"
@@ -230,6 +222,11 @@ Next version: patch.
       and screen reader labels
 - [ ] Illustrator 2027 (31.x): the support decision from the load checks,
       and builds per host version if the 30.x build does not load (D12)
+  - *Found 11-29-26*: the 30.x build loads and works in 31.x, by the
+    owner's try, and the docs and installers name 2027 as tried.
+    `1.0.0-alpha.0.0.1` passed `core.suiteCheck` in 31.0.0, all 29 suites.
+    Left: the re-test after an Illustrator update for Scroll Boost and
+    Swatch Guard, then `31.x` in their `testedHosts`.
 - [ ] Windows on ARM64: check whether Illustrator and the SDK support it
 - [ ] The macOS package and zip built and tested on a Mac:
       `node tools/package.mjs` there, then the package's install and
@@ -535,6 +532,66 @@ Next version: minor.
     it. The Windows zip was attached with `gh release upload`, and a
     download matched it byte for byte. The task's `make` is WinGet's, on
     the user PATH; a shell that lacks it fails the post.
+  - From: version.control = null
+- [x] The Illustrator 31.0.0 load check with the full build (D12)
+  - *Done 11-29-26*: the owner installed the `1.0.0-alpha.0.0.0` release
+    build into Illustrator 2027 by hand, and it loads and works there.
+    `core.suiteCheck` there was not reported; it moves to the 2027 support
+    item in `## Alpha Hardening`.
+  - From: Initial Commit: Testing, Packaging and Docs `->` P17: Integration,
+    Performance and the Test Sitting
+- [x] Swatch Guard: swatches a swatch library's panel adds are cleaned up
+  - **Issue**: with a shape selected, every click in a swatch library's
+    panel (Window > Swatch Libraries) painted the shape and added the
+    swatch to the document, and Swatch Guard kept each one: the click was
+    in a native panel, which its rule never counted, and S4's row 16 had
+    nothing selected (`.support/swatch-guard-init-issue.gif`).
+  - **Goal**: those swatches move into the group as a CC Library's do, and
+    no swatch added on purpose moves.
+  - *Done 11-29-26*: a native panel's click counts while a swatch library
+    open in a panel holds a swatch of the new one's name and kind and some
+    art is selected, read with `AISwatchLibrariesSuite` only after such a
+    click; three new Catch2 cases, S4's report and the module's docs
+    updated, rows 20 to 26 added to its checklist.
+  - From: Alpha Hardening
+- [x] Swatch Guard's swatch library rows checked in Illustrator: rows 20 to
+      26 of its manual checklist
+  - *Done 11-29-26*: all seven passed in 30.8.2 on the `1.0.0-alpha.0.0.1`
+    release build, the agent at the desk: `AISwatchLibrariesSuite` is
+    handed over, Dither patterns and a Metallic gradient moved into the
+    group 0.3 to 0.4 s after each click, one Undo took back a pattern and
+    its move, and the drag, Add to Swatches and Alt-click New Swatch were
+    kept. Two findings: an Earthtone color adds no swatch at all (row 22
+    and the docs now say so), and a slow drag's reason read
+    `notInLibrary`, so the timing is now looked at first (`tooLate`).
+  - From: Alpha Hardening
+- [x] Install scripts in the zips, for each system
+  - *Done 11-29-26*: `install.cmd`, `install.ps1` and `uninstall.cmd` in the
+    Windows zip, and `install.sh` beside `uninstall.sh` in the macOS one,
+    copied by `tools/package.mjs`; `INSTALL.txt`, README and the install
+    page lead with them. `install.ps1` ran against a test copy of the
+    folders: the defaults, `-Version` with one, two, an untested and a too
+    old year, a `Plug-ins` folder that needs an administrator, a
+    development link where the extension goes, and uninstall with and
+    without the settings. `install.sh` passed `bash -n` only (D11). The
+    `1.0.0-alpha.0.0.1` zip's `install.cmd` then installed into Illustrator
+    2026 and 2027 on this machine, asking for administrator permission once
+    for 2027, and put a signed copy of the extension where the development
+    link was.
+  - From: Initial Commit: Testing, Packaging and Docs `->` P18: Packaging
+    and Release Tooling
+- [x] Illustrator 2027 named in the docs as tried and working
+  - *Done 11-29-26*: README's Getting Started and the install page, the
+    site's home, the quickstart, both `INSTALL.txt`, the setup program's
+    list of tested versions and the macOS package; 2026 stays the version
+    every check runs on, and the docs say Scroll Boost and Swatch Guard
+    ask for an OK on 2027.
+  - From: version.control = null
+- [x] Patch `1.0.0-alpha.0.0.1`
+  - *Done 11-29-26*: `node tools/version.mjs bump c`; `CHANGELOG.md` opens
+    with its section and the empty `## [Unreleased]` heading is drained.
+    The zip, the tag and the release wait for `node tools/package.mjs` and
+    `githubtask /t release`.
   - From: version.control = null
 
 </details>

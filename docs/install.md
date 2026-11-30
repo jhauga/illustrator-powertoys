@@ -1,14 +1,18 @@
 # Install
 
-Illustrator PowerToys installs into Illustrator 2026 on Windows by hand
-from a zip. A Windows setup program and the macOS package and zip follow
-in a later alpha, and their steps are here already.
+Illustrator PowerToys installs into Illustrator 2026 and 2027 on Windows
+from a zip, with a script inside it that copies its two folders. A Windows
+setup program and the macOS package and zip follow in a later alpha, and
+their steps are here already.
 
 <!-- getting-started:start -->
 
 ## Requirements
 
-- Adobe Illustrator 2026 (version 30.x).
+- Adobe Illustrator 2026 (version 30.x), or Illustrator 2027 (version 31.x).
+  2026 is the version every check runs on; 2027 has been tried and works.
+  There, Scroll Boost and Swatch Guard ask for your OK on their pages
+  before they start, until they have been re-tested on it.
 - Windows 10 or 11, x64. The code is written for macOS on Apple silicon or
   Intel too, but not yet built or tested there; the macOS packages come
   once it has been tested on a Mac.
@@ -30,9 +34,12 @@ alpha; their steps are below.
 1. Quit Illustrator.
 2. Right-click the zip, choose **Properties**, tick **Unblock** if it is
    there, and choose **OK**. Then extract the whole zip.
-3. Follow `INSTALL.txt` inside it: two folders to copy, one into
-   Illustrator's `Plug-ins` folder and one into
-   `%APPDATA%\Adobe\CEP\extensions`.
+3. Double-click `install.cmd` in the extracted folder. It installs into
+   every Illustrator 2026 and 2027 it finds; choose **Yes** when Windows
+   asks for administrator permission for the `Plug-ins` folder. For one
+   version only, run `install.cmd -Version 2027` from a Command Prompt
+   there. `INSTALL.txt` has the steps to copy the two folders by hand
+   instead.
 4. Start Illustrator.
 
 With the setup program instead, run
@@ -48,12 +55,14 @@ Windows SmartScreen may show "Windows protected your PC": choose
    installer.
 3. Start Illustrator.
 
-To install from the zip instead, follow `INSTALL.txt` inside it. Alpha zips
-are not notarized, and Illustrator does not load a plugin that macOS has
-quarantined, so clear the quarantine flag on the unzipped folder first:
+To install from the zip instead, unzip it and run its `install.sh` in
+Terminal. Alpha zips are not notarized, and Illustrator does not load a
+plugin that macOS has quarantined, so the script clears the quarantine flag
+on the unzipped folder first; it asks for an administrator's password for
+the `Plug-ins` folder, and takes `--version 2027` for one version only:
 
 ```bash
-xattr -dr com.apple.quarantine ~/Downloads/illustrator-powertoys
+bash ~/Downloads/illustrator-powertoys/install.sh
 ```
 
 ## First Run
@@ -65,8 +74,9 @@ to find.
 
 ## Uninstall
 
-- **Windows**: after a zip install, follow the Uninstall part of
-  `INSTALL.txt`. After the setup program, Settings > Apps > Installed apps >
+- **Windows**: after a zip install, double-click `uninstall.cmd` from the
+  zip; it asks whether to remove your settings and logs too. After the
+  setup program, Settings > Apps > Installed apps >
   Illustrator PowerToys > Uninstall; settings and logs are kept unless you
   choose to remove them when it asks.
 - **macOS**: run `uninstall.sh` from the zip or from

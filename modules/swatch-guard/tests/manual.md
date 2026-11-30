@@ -28,3 +28,10 @@ for by `test.pointer`.
 | 17 | Switch Swatch Guard on with a document open that already has `Gradients 1` | Nothing moves until you use Clean Now | | | |
 | 18 | Turn off General > Advanced > Let modules watch the mouse wheel and clicks, then on again | Swatch Guard's page warns, and a library gradient's swatch stays; with the setting on again, the warning goes within a second | | | |
 | 19 | Save, close and reopen the document | The Swatch Guard group and its swatches are still there; nothing moves on open | | | |
+| 20 | Window > Swatch Libraries > Patterns > Dither; select the rectangle and click three of its patterns, one after another | The rectangle takes each; each pattern's swatch moves into the group, and the general group gains none | pass, 1.0.0-alpha.0.0.1 on 30.8.2: Dither 1, 4 and 7, each 0.3 s after its click | | |
+| 21 | Press Ctrl+Z (Cmd+Z) once | The last pattern and its move are both taken back | pass: Dither 7 gone, no second cleanup | | |
+| 22 | Open a color library (Window > Swatch Libraries > Earthtone); with the rectangle selected, click one of its colors | The rectangle takes it; no swatch is added at all, as with a CC Library's color | pass | | |
+| 23 | Deselect all, then drag a swatch from that library into the Swatches panel | It stays where it was dropped | pass: `nothingSelected` for a quick drag, `tooLate` for a slow one | | |
+| 24 | With the rectangle selected, choose Add to Swatches from the library panel's menu | The swatch stays | pass: `noPanelClick` (a menu) | | |
+| 25 | With the Earthtone library still open, select the rectangle and Alt-click (Option-click) the Swatches panel's New Swatch button | The new swatch stays | pass: `notInLibrary` | | |
+| 26 | Window > Swatch Libraries > Gradients > Metallic; with the rectangle selected, click one of its gradients | The rectangle takes it; its swatch moves into the group | pass: Metallic 1 | | |

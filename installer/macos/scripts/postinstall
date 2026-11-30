@@ -1,8 +1,8 @@
 #!/bin/bash
 # Copies the plug-in from the package's payload into each supported
-# Illustrator. Illustrator 2026 (version 30) is the one tested.
+# Illustrator: 2026 (version 30) and 2027 (version 31) are the ones tested.
 payload="/Library/Application Support/illustrator-powertoys/IllustratorPowerToys.aip"
-for app in "/Applications/Adobe Illustrator 2026"; do
+for app in "/Applications/Adobe Illustrator 2026" "/Applications/Adobe Illustrator 2027"; do
   [ -d "$app/Plug-ins" ] || continue
   dir="$app/Plug-ins/illustrator-powertoys"
   rm -rf "$dir"

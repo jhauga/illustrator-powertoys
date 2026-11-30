@@ -9,9 +9,11 @@ Working in under a minute. For every setting, see the
    **Illustrator > Settings > PowerToys Settings…**), select
    **Swatch Guard**, and switch it on.
 2. In a document such as `Untitled-1.ai`, select a shape.
-3. Click a gradient in the Libraries panel: the shape takes it.
-4. Look at the Swatches panel: the gradient's swatch is in the
-   **Swatch Guard** group at the bottom.
+3. Click a gradient in the Libraries panel, or a pattern in a swatch
+   library's panel (**Window > Swatch Libraries > Patterns > Dither**): the
+   shape takes it.
+4. Look at the Swatches panel: the new swatch is in the **Swatch Guard**
+   group at the bottom.
 5. For swatches from before, choose **Window > PowerToys > Swatch Guard >
    Clean Now…**, uncheck any you made on purpose, and press the button.
 

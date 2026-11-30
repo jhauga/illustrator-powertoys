@@ -1,10 +1,10 @@
 # Illustrator PowerToys
 
-One plug-in for Adobe Illustrator 2026, loaded with Illustrator, made of
-modules that each fix one inconvenience. Switch each one on or off in
-PowerToys Settings, from Illustrator's Preferences menu. PowerToys runs on
-Windows, with macOS to follow once it has been tested on a Mac, and is not
-affiliated with Adobe or Microsoft.
+One plug-in for Adobe Illustrator 2026 and 2027, loaded with Illustrator,
+made of modules that each fix one inconvenience. Switch each one on or off
+in PowerToys Settings, from Illustrator's Preferences menu. PowerToys runs
+on Windows, with macOS to follow once it has been tested on a Mac, and is
+not affiliated with Adobe or Microsoft.
 
 ![PowerToys Settings, open on its Welcome page](assets/screens/settings-welcome.png)
 
@@ -24,7 +24,7 @@ a cheatsheet of its settings, menus and shortcuts.
 | Layers Bottom Cue | Makes the bottom of the Layers panel obvious: an end marker layer under the last layer, or a highlight color on it. | Off | [Guide](layers-bottom-cue.md), [quickstart](layers-bottom-cue_quickstart.md), [cheatsheet](layers-bottom-cue_cheatsheet.md) |
 | Scroll Boost | Faster mouse wheel and trackpad scrolling inside Illustrator only, without touching system mouse settings. | Off | [Guide](scroll-boost.md), [quickstart](scroll-boost_quickstart.md), [cheatsheet](scroll-boost_cheatsheet.md) |
 | Snapshot Saver | Saves timestamped backup copies of changed documents to a folder, without touching the documents themselves. | Off | [Guide](snapshot-saver.md), [quickstart](snapshot-saver_quickstart.md), [cheatsheet](snapshot-saver_cheatsheet.md) |
-| Swatch Guard | Keeps CC Library gradients, patterns and colors from piling up in the Swatches panel, and never touches swatches you made on purpose. | Off | [Guide](swatch-guard.md), [quickstart](swatch-guard_quickstart.md), [cheatsheet](swatch-guard_cheatsheet.md) |
+| Swatch Guard | Keeps gradients, patterns and colors applied from CC Libraries or swatch libraries from piling up in the Swatches panel, and never touches swatches you made on purpose. | Off | [Guide](swatch-guard.md), [quickstart](swatch-guard_quickstart.md), [cheatsheet](swatch-guard_cheatsheet.md) |
 
 <!-- modules:end -->
 

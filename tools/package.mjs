@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Packages a release build for one system into dist/: the zip a person
-// installs by hand (the plug-in, the signed CEP extension, INSTALL.txt and
-// LICENSE), and the installer when its tool is there (Inno Setup on Windows;
-// on macOS, installer/macos/build-pkg.sh).
+// installs from (the plug-in, the signed CEP extension, the scripts that
+// install and remove them, INSTALL.txt and LICENSE), and the installer when
+// its tool is there (Inno Setup on Windows; on macOS,
+// installer/macos/build-pkg.sh).
 //
 //   node tools/package.mjs                    this system, from the release preset's build
 //   node tools/package.mjs --build build/win-x64/Release
@@ -29,18 +30,23 @@ import { deriveFields, readVersionFile } from './version.mjs';
 
 export const PRODUCT = 'illustrator-powertoys';
 
-const PLATFORMS = {
-  windows: { build: join('build', 'win-x64', 'Release'), label: 'windows-x64', installer: 'windows' },
-  macos: { build: join('build', 'mac-universal', 'Release'), label: 'macos-universal', installer: 'macos' },
+// scripts: copied from installer/<installer>/ to the top of the zip.
+export const PLATFORMS = {
+  windows: { build: join('build', 'win-x64', 'Release'), label: 'windows-x64', installer: 'windows',
+    scripts: ['install.cmd', 'install.ps1', 'uninstall.cmd'] },
+  macos: { build: join('build', 'mac-universal', 'Release'), label: 'macos-universal', installer: 'macos',
+    scripts: ['install.sh', 'uninstall.sh'] },
 };
 
 // What of ui/ is development only: debug ports, the manifest's template and
 // its development copy (the bundle gets its own), Node's package file for
-// the UI tests, and the spike probes' pages.
+// the UI tests, the spike probes' pages, and an older signature (META-INF
+// and mimetype), left when a signed copy was put over the development link.
 export function bundled(path) {
   const p = path.split(sep).join('/');
   return !(p === '.debug' || p === 'package.json' || p === 'spikes' || p.startsWith('spikes/') ||
-    p === 'CSXS/manifest.template.xml' || p === 'CSXS/manifest.xml' || /(^|\/)\.DS_Store$/.test(p));
+    p === 'CSXS/manifest.template.xml' || p === 'CSXS/manifest.xml' || /(^|\/)\.DS_Store$/.test(p) ||
+    p === 'META-INF' || p.startsWith('META-INF/') || p === 'mimetype');
 }
 
 export function names(version, platform) {
@@ -153,11 +159,11 @@ export function packageBuild({ root, platform, build, installer = true, unsigned
     }
   }
 
-  // INSTALL.txt, the license, and on macOS the uninstaller.
+  // INSTALL.txt, the license, and the scripts that install and remove it.
   const dir = join(root, 'installer', PLATFORMS[platform].installer);
   writeFileSync(join(top, 'INSTALL.txt'), fillTemplate(readFileSync(join(dir, 'INSTALL.txt'), 'utf8'), { version: fields.full }));
   cpSync(join(root, 'LICENSE'), join(top, 'LICENSE.txt'));
-  if (platform === 'macos') cpSync(join(dir, 'uninstall.sh'), join(top, 'uninstall.sh'));
+  for (const script of PLATFORMS[platform].scripts) cpSync(join(dir, script), join(top, script));
 
   const zip = join(dist, n.zip);
   rmSync(zip, { force: true });

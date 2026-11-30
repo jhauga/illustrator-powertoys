@@ -8,8 +8,9 @@ start.
 1. Quit Illustrator.
 2. From the [latest release](https://github.com/jhauga/illustrator-powertoys/releases/latest),
    download the file for your system. Run the installer if the release has
-   one, or unzip the zip and follow its `INSTALL.txt`.
-3. Start Illustrator 2026.
+   one, or unzip the zip and run its install script: `install.cmd` on
+   Windows, `install.sh` on macOS.
+3. Start Illustrator 2026 or 2027.
 
 [Install](docs/install.md) has every step, for both systems.
 

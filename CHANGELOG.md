@@ -6,6 +6,37 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 the scheme in [README.md › Versioning](README.md#versioning).
 
+## [1.0.0-alpha.0.0.1] - 2026-11-29
+
+### Added
+
+- Packaging: install scripts in the zips. On Windows, `install.cmd` copies
+  the plug-in into every Illustrator 2026 and 2027 it finds, or the ones
+  named with `-Version`, asking for administrator permission once for the
+  `Plug-ins` folder, and the CEP extension into the person's own folder;
+  `uninstall.cmd` removes both and asks about settings and logs. On macOS,
+  `install.sh` does the same, clearing the quarantine flag first. Each
+  stops while Illustrator runs, or when the setup program or the package
+  installed PowerToys.
+
+### Changed
+
+- Illustrator 2027 (31.x) is named as tried and working in the docs, the
+  zips' `INSTALL.txt`, the Windows setup program and the macOS package.
+  2026 stays the version every check runs on, and Scroll Boost and Swatch
+  Guard still ask for an OK before they start on 2027.
+
+### Fixed
+
+- Swatch Guard: a gradient or pattern from a swatch library's panel
+  (Window > Swatch Libraries, or Other Library), clicked with art selected,
+  now moves into the Swatch Guard group or is removed, as a CC Library's
+  does; before, its swatch stayed in the Swatches panel. A click in a
+  native panel counts only while a swatch library open in a panel holds a
+  swatch of the same name and kind, so swatches made in the Swatches panel,
+  and one dragged in from a swatch library, stay. `core.suiteCheck` covers
+  the swatch libraries suite it takes, handed over in 30.8.2 and 31.0.0.
+
 ## [1.0.0-alpha.0.0.0] - 2026-11-29
 
 ### Added
@@ -103,4 +134,5 @@ the scheme in [README.md › Versioning](README.md#versioning).
   the Windows setup program and for the Custom Layers Panel in Illustrator's
   docks.
 
+[1.0.0-alpha.0.0.1]: https://github.com/jhauga/illustrator-powertoys/releases/tag/v1.0.0-alpha.0.0.1
 [1.0.0-alpha.0.0.0]: https://github.com/jhauga/illustrator-powertoys/releases/tag/v1.0.0-alpha.0.0.0
