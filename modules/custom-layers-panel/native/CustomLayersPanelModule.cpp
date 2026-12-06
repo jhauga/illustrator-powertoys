@@ -16,14 +16,27 @@
 //
 // The selection is sent apart from the rows: the ids of the rows the panel
 // holds that are selected, and of those holding something selected, read
-// from each row's own selection bits, so a thousand selected objects are a
-// thousand ids rather than a thousand changed rows. A click in the panel
+// from each row's own selection bits (a layer's from those of the art on
+// it), so a thousand selected objects are a thousand ids rather than a
+// thousand changed rows. A click in the panel
 // selects through a silent edit: as Illustrator's own selection changes,
 // it is no undo step.
 //
 // A drop moves the rows with the SDK's ReorderArt, layers too (on their
 // groups, as S6 found), one at a time in an order that leaves them together
 // as they were shown; one undo step for the lot.
+//
+// The panel is a web page, and Chromium keeps Ctrl+C, Ctrl+X, Ctrl+V and
+// Ctrl+A for its own editing: pressed while the panel has the focus, they
+// never reached Illustrator, so a row clicked and copied was not copied.
+// The page sends those four here, and the core runs Illustrator's Copy,
+// Cut, Paste or Select All itself, after any selection the panel asked for.
+//
+// Power Rename works out every new name in the panel, where it shows them
+// as you type; they come here together and are given in one undo step.
+//
+// The three switches in the panel's menu work in the document whether the
+// panel is open or not: Switches.h.
 
 #include <ipt/Module.h>
 #include <ipt/ModuleContext.h>
@@ -32,11 +45,15 @@
 #include "logic/Move.h"
 #include "logic/Selection.h"
 #include "logic/Tree.h"
+#include "Switches.h"
 
 #include "AIArt.h"
+#include "AICommandManager.h"
 #include "AIGroup.h"
 #include "AILayer.h"
 #include "AIMatchingArt.h"
+#include "AIMenu.h"
+#include "AIMenuCommandNotifiers.h"
 #include "AIUndo.h"
 #include "IAIUnicodeString.h"
 
@@ -47,6 +64,7 @@
 #include <set>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -75,16 +93,24 @@ public:
         group_ = Acquire<AIGroupSuite>(ctx, kAIGroupSuite, kAIGroupSuiteVersion);
         undo_ = Acquire<AIUndoSuite>(ctx, kAIUndoSuite, kAIUndoSuiteVersion);
         match_ = Acquire<AIMatchingArtSuite>(ctx, kAIMatchingArtSuite, kAIMatchingArtSuiteVersion);
+        menu_ = Acquire<AIMenuSuite>(ctx, kAIMenuSuite, kAIMenuSuiteVersion);
+        command_ = Acquire<AICommandManagerSuite>(ctx, kAICommandManagerSuite, kAICommandManagerSuiteVersion);
+        switches_.Init({ art_, layer_, group_, undo_ });
 
         for (const char* name : { ipt::notifiers::ArtPropertiesChanged, ipt::notifiers::LayerListChanged, ipt::notifiers::LayerSet,
                                   ipt::notifiers::LayerOptions, ipt::notifiers::LayerDeletion, ipt::notifiers::DocumentChanged,
                                   ipt::notifiers::DocumentOpened, ipt::notifiers::DocumentNew, ipt::notifiers::DocumentClosed }) {
             ctx.Notifiers().Subscribe(name, [this, &ctx, name](const ipt::Notice&) { Schedule(ctx, name); });
         }
-        // The selection alone: read again, the rows not walked.
-        ctx.Notifiers().Subscribe(ipt::notifiers::ArtSelectionChanged, [this, &ctx](const ipt::Notice&) {
+        // The selection alone: read again, the rows not walked; and what a
+        // Pathfinder result would be named.
+        ctx.Notifiers().Subscribe(ipt::notifiers::ArtSelectionChanged, [this, &ctx](const ipt::Notice& n) {
             Schedule(ctx, ipt::notifiers::ArtSelectionChanged, false);
+            switches_.SelectionChanged(ctx, n);
         });
+        ctx.Notifiers().Subscribe(kAIAfterAltOptionDragCopyCommandPostNotifierStr,
+                                  [this, &ctx](const ipt::Notice& n) { switches_.AfterDragCopy(ctx, n); });
+        ctx.Notifiers().Subscribe(kAIGroupCommandPostNotifierStr, [this, &ctx](const ipt::Notice& n) { switches_.AfterGroup(ctx, n); });
 
         ctx.Menus().Add({ .id = "custom-layers-panel.open",
                           .anchor = ipt::MenuAnchor::PowerToysSubmenu,
@@ -116,6 +142,10 @@ public:
         b.Handle("custom-layers-panel.rename", [this, &ctx](const Json& p) {
             return Rename(ctx, p.at("id").get<int>(), p.at("name").get<std::string>());
         }, Json{ { "id", "integer" }, { "name", "string" } });
+        // Power Rename: [{id, name}, ...], one undo step.
+        b.Handle("custom-layers-panel.renameMany", [this, &ctx](const Json& p) {
+            return RenameMany(ctx, p.at("items"));
+        }, Json{ { "items", "array" } });
         // A click on rows: ids in the panel's order, the clicked row last,
         // whose layer becomes the current one.
         b.Handle("custom-layers-panel.select", [this, &ctx](const Json& p) {
@@ -129,6 +159,11 @@ public:
             if (!place) throw ipt::MethodError("invalid", "place is above, below or into.", "place");
             return Move(ctx, p.at("ids"), p.at("target").get<int>(), *place);
         }, Json{ { "ids", "array" }, { "target", "integer" }, { "place", "string" } });
+        // A key the page keeps from Illustrator (see above): copy, cut,
+        // paste or selectall.
+        b.Handle("custom-layers-panel.command", [this, &ctx](const Json& p) {
+            return Command(ctx, p.at("command").get<std::string>());
+        }, Json{ { "command", "string" } });
         // The panel is going away: nothing to walk for until one asks again.
         b.Handle("custom-layers-panel.closed", [this](const Json&) {
             Forget();
@@ -143,10 +178,14 @@ public:
         }
         ctx.Status().Ok();
         Forget();
+        switches_.Reset();
         ctx.Bridge().Emit("custom-layers-panel.reset", Json{ { "reason", "on" } });
     }
 
-    void Disable(ipt::ModuleContext&) override { Forget(); }
+    void Disable(ipt::ModuleContext&) override {
+        Forget();
+        switches_.Reset();
+    }
 
     // What the walk shows changed: the panel loads the tree again. The
     // selection on or off: sent again.
@@ -258,6 +297,7 @@ private:
         ai::UnicodeString name;
         ASBoolean isDefault = false;
         if (art_->GetArtName(art, name, &isDefault) == kNoErr) n.name = name.as_UTF8();
+        n.unnamed = isDefault || n.name.empty();
         if (n.name.empty()) n.name = lp::DefaultName(n.kind);
         ai::int32 attr = 0;
         if (art_->GetArtUserAttr(art, kArtHidden | kArtLocked | kArtIsClipMask, &attr) == kNoErr) {
@@ -576,14 +616,66 @@ private:
         return Json{ { "queued", true } };
     }
 
+    // Each row checked now, so the panel hears at once of one that is gone or
+    // a name it cannot take; given at the next turn of the event loop, the
+    // rows gone by then left out and counted.
+    Json RenameMany(ipt::ModuleContext& ctx, const Json& items) {
+        std::vector<lp::RenameItem> list;
+        if (const auto problem = lp::ReadRenames(items, list)) throw ipt::MethodError("invalid", *problem, "items");
+        for (const lp::RenameItem& item : list) {
+            const Target t = Resolve(ctx, item.id);
+            if (const auto problem = lp::NameProblem(t.kind, item.name)) throw ipt::MethodError("invalid", *problem, "items");
+        }
+        const int generation = generation_;
+        ctx.Tasks().Soon(0, [this, &ctx, list, generation] {
+            if (generation != generation_) return;
+            std::vector<int> ids;
+            std::vector<std::pair<Target, const std::string*>> todo;
+            int gone = 0;
+            for (const lp::RenameItem& item : list) {
+                ids.push_back(item.id);
+                try {
+                    todo.emplace_back(Resolve(ctx, item.id), &item.name);
+                } catch (const ipt::MethodError&) {
+                    ++gone;
+                }
+            }
+            const std::string label = lp::PowerRenameLabel();
+            int changed = 0;
+            AIErr error = kNoErr;
+            if (!todo.empty()) {
+                ctx.Edits().Run(label, [&] {
+                    for (const auto& [t, name] : todo) {
+                        const ai::UnicodeString text = ai::UnicodeString::FromUTF8(*name);
+                        const AIErr e = t.layer ? layer_->SetLayerTitle(t.layer, text) : art_->SetArtName(t.art, text);
+                        if (e == kNoErr) ++changed;
+                        else if (error == kNoErr) error = e;
+                    }
+                });
+            }
+            std::string problem;
+            if (error != kNoErr) {
+                problem = "Illustrator refused a name (error " + std::to_string(error) + ").";
+            } else if (gone > 0) {
+                problem = gone == 1 ? "A row was gone, so it was not renamed."
+                                    : std::to_string(gone) + " rows were gone, so they were not renamed.";
+            }
+            Edited(ctx, 0, label, changed, problem, ids);
+        });
+        return Json{ { "queued", true }, { "count", list.size() } };
+    }
+
     // After an edit: the walk sends what changed now, rather than after the
-    // notices, and the panel hears how it went.
-    void Edited(ipt::ModuleContext& ctx, int id, const std::string& label, int changed, const std::string& problem) {
+    // notices, and the panel hears how it went: of the row id, or of each
+    // in ids when the edit was of many.
+    void Edited(ipt::ModuleContext& ctx, int id, const std::string& label, int changed, const std::string& problem,
+                const std::vector<int>& ids = {}) {
         if (changed > 0) {
             treeDirty_ = true; // its notices come once this returns
             Update(ctx);
         }
         lastEdit_ = Json{ { "id", id }, { "label", label }, { "changed", changed }, { "ok", problem.empty() } };
+        if (!ids.empty()) lastEdit_["ids"] = ids;
         if (!problem.empty()) {
             lastEdit_["message"] = problem;
             ctx.Log().Warn(problem);
@@ -593,30 +685,55 @@ private:
 
     // --- Selection -------------------------------------------------------------
 
+    // Whether anything on a layer is selected (lp::LayerHolds says why it is
+    // not the layer's own word): its children's own bits, a sublayer's in
+    // turn from its children. Bits only, as the rest of the selection is
+    // read: asking Illustrator for its selected art outside a silent edit
+    // settled the selection there as an undo step. memo: the layer groups
+    // answered in this read.
+    bool LayerHolds(AIArtHandle group, std::unordered_map<AIArtHandle, bool>& memo) const {
+        if (const auto it = memo.find(group); it != memo.end()) return it->second;
+        const bool holds = lp::LayerHolds(
+            group,
+            [this](AIArtHandle a) {
+                AIArtHandle child = nullptr;
+                return art_->GetArtFirstChild(a, &child) == kNoErr ? child : nullptr;
+            },
+            [this](AIArtHandle a) {
+                AIArtHandle next = nullptr;
+                return art_->GetArtSibling(a, &next) == kNoErr ? next : nullptr;
+            },
+            [this](AIArtHandle a) { return IsLayerGroup(a); },
+            [this](AIArtHandle a) {
+                ai::int32 attr = 0;
+                art_->GetArtUserAttr(a, kArtSelected, &attr);
+                return (attr & kArtSelected) != 0;
+            },
+            [this, &memo](AIArtHandle sub) { return LayerHolds(sub, memo); });
+        memo[group] = holds;
+        return holds;
+    }
+
     // Read while the rows the panel holds are as walked (no change since),
     // so their handles are good without asking ValidArt of each.
-    lp::Mark MarkOfRow(int id, lp::Kind kind) const {
+    lp::Mark MarkOfRow(int id, lp::Kind kind, std::unordered_map<AIArtHandle, bool>& memo) const {
         AIArtHandle art = HandleOf(id);
         if (!art) return lp::Mark::None;
         ai::int32 attr = 0;
         art_->GetArtUserAttr(art, kArtSelected | kArtFullySelected, &attr);
-        lp::Mark mark = lp::MarkOf(kind, (attr & kArtSelected) != 0, (attr & kArtFullySelected) != 0);
-        if (mark == lp::Mark::None && (kind == lp::Kind::Layer || kind == lp::Kind::Sublayer)) {
-            AILayerHandle layer = nullptr;
-            AIBoolean has = false;
-            if (art_->GetLayerOfArt(art, &layer) == kNoErr && layer && layer_->LayerHasSelectedArt(layer, &has) == kNoErr && has) {
-                mark = lp::Mark::Partial;
-            }
+        if (kind == lp::Kind::Layer || kind == lp::Kind::Sublayer) {
+            return lp::LayerMark(LayerHolds(art, memo), (attr & kArtFullySelected) != 0);
         }
-        return mark;
+        return lp::MarkOf(kind, (attr & kArtSelected) != 0, (attr & kArtFullySelected) != 0);
     }
 
     lp::Selection ReadSelection(ipt::ModuleContext& ctx) {
         const double start = NowMs();
         lp::Selection s;
         if (!ctx.Settings().Get<bool>("syncSelection", true) || !ctx.Docs().HasActive()) return s;
+        std::unordered_map<AIArtHandle, bool> memo;
         for (const auto& [id, node] : sent_.nodes) {
-            const lp::Mark mark = MarkOfRow(id, node.kind);
+            const lp::Mark mark = MarkOfRow(id, node.kind, memo);
             if (mark == lp::Mark::Full) s.selected.push_back(id);
             else if (mark == lp::Mark::Partial) s.partial.push_back(id);
         }
@@ -737,9 +854,10 @@ private:
             if (treeDirty_) Update(ctx); // the rows as the document has them now
             if (generation != generation_) return;
             std::vector<std::pair<int, lp::Mark>> rows;
+            std::unordered_map<AIArtHandle, bool> memo;
             for (const int id : list) {
                 const auto node = sent_.nodes.find(id);
-                if (node != sent_.nodes.end()) rows.push_back({ id, MarkOfRow(id, node->second.kind) });
+                if (node != sent_.nodes.end()) rows.push_back({ id, MarkOfRow(id, node->second.kind, memo) });
             }
             const lp::SelectPlan plan = lp::PlanSelect(mode, rows);
             std::vector<int> select;
@@ -771,6 +889,31 @@ private:
             // Read at the next turn: Illustrator settles the groups' and
             // layers' selection once this returns.
             Schedule(ctx, "select", false);
+        });
+        return Json{ { "queued", true } };
+    }
+
+    // --- Keys the page keeps ---------------------------------------------------------
+
+    // Copy, Cut, Paste or Select All, as the menu item runs it. At the next
+    // turn of the event loop, as the panel's selection is (Select), so a
+    // row clicked and copied at once copies that row; Illustrator settles a
+    // selection once the context that made it ends, which is before this.
+    Json Command(ipt::ModuleContext& ctx, const std::string& name) {
+        if (!lp::IsPanelCommand(name)) throw ipt::MethodError("invalid", "command is copy, cut, paste or selectall.", "command");
+        if (!menu_ || !command_) throw ipt::MethodError("unavailable", "Illustrator did not hand over its menu suites.", "command");
+        if (!ctx.Docs().HasActive()) throw ipt::MethodError("refused", "No document is open.", "command");
+        ctx.Tasks().Soon(0, [this, &ctx, name] {
+            AICommandID id = 0;
+            AIErr error = command_->GetCommandIDFromName(name.c_str(), &id);
+            if (error == kNoErr && id) error = menu_->InvokeMenuAction(id);
+            else if (error == kNoErr) error = kBadParameterErr;
+            ++stats_.commands;
+            lastCommand_ = Json{ { "command", name }, { "ok", error == kNoErr } };
+            if (error != kNoErr) {
+                lastCommand_["error"] = error;
+                Edited(ctx, 0, "", 0, "Illustrator did not run " + name + " (error " + std::to_string(error) + ").");
+            }
         });
         return Json{ { "queued", true } };
     }
@@ -932,12 +1075,14 @@ private:
                      { "listening", listening_ },
                      { "undo", undo },
                      { "lastEdit", lastEdit_ },
+                     { "lastCommand", lastCommand_ },
+                     { "switches", switches_.StateJson() },
                      { "version", version_ },
                      { "expanded", open },
                      { "rows", sent_.nodes.size() },
                      { "notices", notices },
                      { "stats", { { "walks", stats_.walks }, { "lastWalkMs", stats_.lastMs }, { "maxWalkMs", stats_.maxMs },
-                                  { "deltas", stats_.deltas }, { "resets", stats_.resets },
+                                  { "deltas", stats_.deltas }, { "resets", stats_.resets }, { "commands", stats_.commands },
                                   { "lastDeltaMs", stats_.lastDeltaMs }, { "lastWaitMs", stats_.lastWaitMs },
                                   { "maxWaitMs", stats_.maxWaitMs }, { "selections", stats_.selections },
                                   { "lastSelectionMs", stats_.lastSelectionMs }, { "lastSelectMs", stats_.lastSelectMs },
@@ -949,6 +1094,8 @@ private:
     AIGroupSuite* group_ = nullptr;
     AIUndoSuite* undo_ = nullptr;
     AIMatchingArtSuite* match_ = nullptr;
+    AIMenuSuite* menu_ = nullptr;
+    AICommandManagerSuite* command_ = nullptr;
 
     std::unordered_map<AIArtHandle, int> ids_;
     std::unordered_map<int, AIArtHandle> handles_;
@@ -965,13 +1112,15 @@ private:
     int burst_ = 0; // walks in a row, each within 50 ms of the one before
     std::deque<std::pair<const char*, double>> notices_; // the last ones, for troubleshooting
     Json lastEdit_ = nullptr;
-    bool treeDirty_ = false;                    // a change to walk for, not only the selection
+    Json lastCommand_ = nullptr; // the last key the page kept, for scenarios
+    lp::Switches switches_;
+    bool treeDirty_ = false;                   // a change to walk for, not only the selection
     std::optional<lp::Selection> selectionSent_; // what the panel holds
     int selectionVersion_ = 0;
     double askedAt_ = 0; // a click's selection, waiting to be read
     int refused_ = 0;    // rows of it hidden or locked
     struct {
-        int walks = 0, deltas = 0, resets = 0, rows = 0, selections = 0;
+        int walks = 0, deltas = 0, resets = 0, rows = 0, selections = 0, commands = 0;
         double lastMs = 0, maxMs = 0, lastDeltaMs = 0, lastWaitMs = 0, maxWaitMs = 0;
         double lastSelectionMs = 0, lastSelectMs = 0, lastSelectionReadMs = 0;
     } stats_;

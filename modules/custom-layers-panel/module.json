@@ -1,7 +1,7 @@
 {
   "id": "custom-layers-panel",
   "name": "Custom Layers Panel",
-  "summary": "A Layers panel you can tune: row height, room after the last layer, an end rule, and smooth scrolling through large documents.",
+  "summary": "A Layers panel you can tune: row height, room after the last layer, an end rule, and smooth scrolling through large documents. Its menu has Power Rename, and switches for Alt-drag copies, groups and Pathfinder results.",
   "stability": "beta",
   "unofficial": false,
   "defaultEnabled": true,
@@ -22,6 +22,12 @@
       "help": "Clicking a row selects its objects, and what you select on the canvas shows here." },
     { "key": "wheelMultiplier", "type": "number", "label": "Scroll speed", "unit": "x", "min": 0.5, "max": 5, "step": 0.25, "default": 1,
       "help": "The panel's own: Scroll Boost does not reach HTML panels." },
+    { "key": "dragCopyMovesDown", "type": "boolean", "label": "Drag-n-Copy Layer Moves Down", "default": false,
+      "help": "An Alt-drag (Option-drag) copy goes below its original, not above it. Also in the panel's menu." },
+    { "key": "pathfinderKeepsTopName", "type": "boolean", "label": "Pathfinder Keeps Top Layer Name", "default": false,
+      "help": "A Pathfinder result takes the name of the top object it was made from, not <Path> or <Compound Path>. Also in the panel's menu." },
+    { "key": "groupKeepsTopName", "type": "boolean", "label": "Group Keeps Top Layer Name", "default": false,
+      "help": "A new group takes the name of its top object, not <Group>. Also in the panel's menu." },
     { "key": "pageSize", "type": "integer", "label": "Rows sent at a time", "min": 50, "max": 2000, "step": 50, "default": 500,
       "advanced": true, "help": "How many children of an opened row come at once; a Show more row asks for the next." }
   ],

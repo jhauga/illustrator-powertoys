@@ -10,6 +10,11 @@ Mark MarkOf(Kind kind, bool selected, bool fully) {
     return Mark::Partial;
 }
 
+Mark LayerMark(bool holds, bool fully) {
+    if (!holds) return Mark::None;
+    return fully ? Mark::Full : Mark::Partial;
+}
+
 Json SelectionJson(const Selection& s, int version, const std::string& cause) {
     return Json{ { "version", version },
                  { "cause", cause },

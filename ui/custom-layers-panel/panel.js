@@ -5,16 +5,22 @@
 // name ask the core for an edit, shown at once and settled by its answer. A
 // click on a row selects its objects, and the canvas's selection marks the
 // rows: the core sends it apart from them. Dragging rows moves them, the
-// selected ones together.
+// selected ones together. Ctrl+C, Ctrl+X, Ctrl+V and Ctrl+A run
+// Illustrator's commands through the core (edit-keys.js says why). The
+// panel's own menu has Power Rename (rename-sheet.js), three switches that
+// are module settings, and the way to the rest of them.
 
 import { createClient } from "../shared/bridge/client.js";
 import { createCsxsTransport } from "../shared/bridge/transport-csxs.js";
 import { createScriptTransport } from "../shared/bridge/transport-script.js";
-import { nativeCep } from "../shared/cep.js";
+import { PANEL_MENU_CLICKED, addEventListener, keepKeys, nativeCep, setPanelMenu, tabKeys } from "../shared/cep.js";
 import { clear, el } from "../shared/kit/components.js";
 import { followHostTheme } from "../shared/kit/theme.js";
 import { draggedIds, dropAt, dropProblem, edgeSpeed } from "./drag.js";
+import { keptCommand, keptKeys } from "./edit-keys.js";
 import { KIND_LABELS, iconNode } from "./icons.js";
+import { POWER_RENAME, SETTINGS, clickedId, menuXml, switchPatch } from "./panel-menu.js";
+import { createRenameSheet } from "./rename-sheet.js";
 import { clickSelection, expectedSelection, scrollForMarked } from "./selection.js";
 import { createTreeStore } from "./tree-store.js";
 import { contentHeight, wheelPixels, windowFor } from "./virtual-list.js";
@@ -28,6 +34,7 @@ const rowsBox = document.getElementById("rows");
 const endRule = document.getElementById("end");
 const noteBox = document.getElementById("note");
 const dropMark = document.getElementById("drop");
+const sheetBox = document.getElementById("sheet");
 const MAC = /Mac/.test(navigator.platform);
 const ALT = MAC ? "Option" : "Alt";
 const FIXED = "A PowerToys module keeps this layer as it is.";
@@ -36,7 +43,10 @@ const store = createTreeStore();
 const state = {
   client: null,
   theme: "followIllustrator",
-  settings: { rowHeight: 24, bottomPadding: 120, showEndRule: true, indentWidth: 16, wheelMultiplier: 1, syncSelection: true },
+  settings: {
+    rowHeight: 24, bottomPadding: 120, showEndRule: true, indentWidth: 16, wheelMultiplier: 1, syncSelection: true,
+    dragCopyMovesDown: false, pathfinderKeepsTopName: false, groupKeepsTopName: false,
+  },
   rows: [],
   drawn: { first: -1, last: -1 },
   document: null,
@@ -52,9 +62,18 @@ const state = {
 const stats = (window.__iptLayers = {
   loadMs: null, expandMs: null, loads: 0, deltas: 0, lastDeltaAt: 0, resets: 0, edits: 0, lastEdited: null,
   selections: 0, lastSelection: null, selectAskedAt: 0, moves: 0, lastDrop: null, loadRetries: 0,
+  commands: 0, lastCommand: null, renames: 0, lastRename: null, menu: null, menuClicks: 0, keyboard: null,
 });
 
 const theme = followHostTheme(native, document, () => state.theme);
+// Power Rename's sheet, over the panel while it is open.
+const sheet = createRenameSheet({
+  box: sheetBox,
+  rows: () => state.rows,
+  selected: () => state.selection.selected,
+  submit: powerRename,
+  closed: () => scroller.focus({ preventScroll: true }),
+});
 
 function request(method, params = {}) {
   return state.client.request(method, params);
@@ -223,6 +242,7 @@ function draw(full = false) {
 function refresh() {
   state.rows = store.rows();
   layout();
+  if (sheet.isOpen()) sheet.update();
 }
 
 stats.reload = () => load();
@@ -316,6 +336,17 @@ function renameAt(name) {
   if (n && !(state.renaming && state.renaming.id === n.id)) startRename(n, name);
 }
 
+// Copy, Cut, Paste and Select All, which would never reach Illustrator
+// from here: the core runs them, after any selection asked for before.
+document.addEventListener("keydown", (event) => {
+  const command = state.client && state.document && !drag && !sheet.isOpen() ? keptCommand(event, MAC) : null;
+  if (!command) return;
+  event.preventDefault();
+  stats.commands++;
+  stats.lastCommand = command;
+  request(`${MODULE}.command`, { command }).catch((error) => note((error && error.message) || String(error)));
+});
+
 // Swatch Guard counts a click in an HTML panel as the Libraries panel's,
 // unless the panel says it was its own.
 document.addEventListener("pointerdown", () => {
@@ -347,7 +378,9 @@ async function load() {
       const page = await state.client.request(`${MODULE}.tree`, {}, { timeoutMs: 30000 });
       state.document = page.document;
       stats.loads++;
+      updateMenu();
       if (!page.document) {
+        sheet.close();
         show("No document is open.");
         return;
       }
@@ -685,6 +718,78 @@ function endDrag(commit) {
   });
 }
 
+// --- Power Rename and the panel's menu ---------------------------------------------------
+
+// Each new name shows at once, settled by the core's answer or after three
+// seconds, as one edit's is: one undo step.
+function powerRename(names) {
+  if (!state.client) return;
+  for (const { id, name } of names) if (name !== "") store.expect(id, { name });
+  setTimeout(() => {
+    let settled = false;
+    for (const { id } of names) if (store.settle(id)) settled = true;
+    if (settled) refresh();
+  }, 3000);
+  refresh();
+  stats.renames++;
+  stats.lastRename = { count: names.length, at: performance.now() };
+  request(`${MODULE}.renameMany`, { items: names }).catch((error) => {
+    for (const { id } of names) if (store.settle(id)) refresh();
+    if (error && error.code === "stale") load();
+    note((error && error.message) || String(error));
+  });
+}
+
+function openRename() {
+  if (!state.client || !state.document) {
+    note("Open a document to rename its layers.");
+    return;
+  }
+  if (state.renaming) endRename(true, false);
+  sheet.open();
+  takeKeyboard();
+}
+
+// A docked panel keeps no keyboard after a choice from its menu, so what
+// is typed in the sheet would still reach Illustrator's shortcuts: the
+// core clicks the page's top-left corner (the sheet's margin) for it.
+function takeKeyboard() {
+  if (!state.client || document.hasFocus()) return;
+  const ratio = window.devicePixelRatio || 1;
+  const px = (n) => Math.round(n * ratio);
+  request("core.focusPage", { left: px(window.screenX), top: px(window.screenY), width: px(window.innerWidth), height: px(window.innerHeight) })
+    .then((result) => { stats.keyboard = Boolean(result && result.focused); })
+    .catch(() => { stats.keyboard = false; });
+}
+
+// Set again only when it changes: each switch checked as the settings say.
+function updateMenu() {
+  const xml = menuXml(state.settings, { canRename: Boolean(state.client && state.document) });
+  if (xml === stats.menu) return;
+  if (setPanelMenu(native, xml)) stats.menu = xml;
+}
+
+function onMenu(event) {
+  const id = clickedId(event);
+  stats.menuClicks++;
+  if (id === POWER_RENAME) {
+    openRename();
+  } else if (id === SETTINGS) {
+    if (state.client) request("core.openWindow", { window: "settings", page: MODULE }).catch(() => {});
+  } else {
+    const patch = switchPatch(id, state.settings);
+    if (!patch || !state.client) return;
+    state.settings = { ...state.settings, ...patch };
+    updateMenu();
+    request("core.setSettings", { module: MODULE, patch }).catch((error) => {
+      note((error && error.message) || String(error));
+      readSettings();
+    });
+  }
+}
+// For scenarios: an item as the menu would choose it.
+stats.chooseMenu = (id) => onMenu({ data: { menuId: id } });
+
 // --- The module and its settings -----------------------------------------------------
 
 async function readSettings() {
@@ -692,6 +797,7 @@ async function readSettings() {
     const result = await request("core.getSettings", { module: MODULE });
     state.settings = { ...state.settings, ...result.values };
     layout();
+    updateMenu();
   } catch {
     // keeps what it has
   }
@@ -735,6 +841,10 @@ async function connect() {
     show("This panel runs inside Illustrator: open it from Window > PowerToys > Layers (PowerToys).");
     return;
   }
+  // Tab too, for the Power Rename sheet's fields.
+  keepKeys(native, [...keptKeys(MAC), ...tabKeys()]);
+  addEventListener(native, PANEL_MENU_CLICKED, onMenu);
+  updateMenu();
   state.client = createClient({
     transport: createCsxsTransport(native),
     bulkTransport: createScriptTransport(native),
@@ -750,9 +860,13 @@ async function connect() {
   state.client.on(`${MODULE}.edited`, (edited) => {
     if (!edited) return;
     stats.lastEdited = { ...edited, at: performance.now() };
-    clearTimeout(expiries.get(edited.id));
-    expiries.delete(edited.id);
-    if (store.settle(edited.id)) refresh();
+    let settled = false;
+    for (const id of Array.isArray(edited.ids) ? edited.ids : [edited.id]) {
+      clearTimeout(expiries.get(id));
+      expiries.delete(id);
+      if (store.settle(id)) settled = true;
+    }
+    if (settled) refresh();
     if (edited.ok === false) note(edited.message || "That change did not take.");
   });
   state.client.on(`${MODULE}.selection`, applySelection);

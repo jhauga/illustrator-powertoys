@@ -81,3 +81,52 @@ TEST_CASE("a decorative row says so in its JSON", "[layers-panel]") {
     CHECK(ToJson(d)["decorative"] == true);
     CHECK(d != n);
 }
+
+TEST_CASE("the panel runs only the commands its kept keys stand for", "[layers-panel]") {
+    for (const char* name : { "copy", "cut", "paste", "selectall" }) CHECK(IsPanelCommand(name));
+    for (const char* name : { "", "Copy", "clear", "pasteInPlace", "close", "quit" }) CHECK_FALSE(IsPanelCommand(name));
+}
+
+TEST_CASE("an unnamed object says so in its JSON, and the walk sees the change", "[layers-panel]") {
+    Node n;
+    n.id = 4;
+    n.kind = Kind::Path;
+    n.name = "<Path>";
+    CHECK_FALSE(ToJson(n).contains("unnamed"));
+    Node u = n;
+    u.unnamed = true;
+    CHECK(ToJson(u)["unnamed"] == true);
+    CHECK(u != n);
+}
+
+TEST_CASE("Power Rename's items: each {id, name}, a row once, not too many", "[layers-panel]") {
+    std::vector<RenameItem> out;
+    CHECK_FALSE(ReadRenames(Json::parse(R"([{"id": 3, "name": "Sky"}, {"id": 5, "name": ""}])"), out).has_value());
+    REQUIRE(out.size() == 2);
+    CHECK(out[0].id == 3);
+    CHECK(out[0].name == "Sky");
+    CHECK(out[1].id == 5);
+    CHECK(out[1].name.empty());
+
+    CHECK(ReadRenames(Json::object(), out).has_value());
+    CHECK(out.empty());
+    CHECK(ReadRenames(Json::array(), out).has_value());
+    CHECK(ReadRenames(Json::parse(R"([{"id": 3}])"), out).has_value());
+    CHECK(ReadRenames(Json::parse(R"([{"id": "3", "name": "Sky"}])"), out).has_value());
+    CHECK(ReadRenames(Json::parse(R"([{"id": 3, "name": 7}])"), out).has_value());
+    CHECK(ReadRenames(Json::parse(R"([3])"), out).has_value());
+    CHECK(*ReadRenames(Json::parse(R"([{"id": 3, "name": "A"}, {"id": 3, "name": "B"}])"), out) == "A row is named twice.");
+    CHECK(out.empty());
+
+    Json many = Json::array();
+    for (int i = 0; i <= static_cast<int>(kMaxRenames); ++i) many.push_back(Json{ { "id", i }, { "name", "x" } });
+    CHECK(ReadRenames(many, out).has_value());
+    many.erase(many.size() - 1);
+    CHECK_FALSE(ReadRenames(many, out).has_value());
+    CHECK(out.size() == kMaxRenames);
+}
+
+TEST_CASE("Power Rename is one undo step with a name of its own", "[layers-panel]") {
+    CHECK(PowerRenameLabel() == "PowerToys: Power Rename");
+    CHECK(PowerRenameLabel() != RenameLabel());
+}

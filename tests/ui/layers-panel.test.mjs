@@ -2,6 +2,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { draggedIds, dropAt, dropProblem, edgeSpeed } from '../../ui/custom-layers-panel/drag.js';
+import { keptCommand, keptKeys } from '../../ui/custom-layers-panel/edit-keys.js';
 import { clickSelection, expectedSelection, rangeIds, scrollForMarked } from '../../ui/custom-layers-panel/selection.js';
 import { createTreeStore } from '../../ui/custom-layers-panel/tree-store.js';
 import { contentHeight, scrollToShow, wheelPixels, windowFor } from '../../ui/custom-layers-panel/virtual-list.js';
@@ -236,5 +237,41 @@ describe('dragging rows', () => {
     assert.ok(edgeSpeed(2, 400) < edgeSpeed(30, 400) && edgeSpeed(30, 400) < 0);
     assert.ok(edgeSpeed(398, 400) > edgeSpeed(370, 400) && edgeSpeed(370, 400) > 0);
     assert.equal(edgeSpeed(-50, 400), -20);
+  });
+});
+
+describe('the keys the panel keeps', () => {
+  const key = (k, extra = {}) => ({ key: k, code: `Key${k.toUpperCase()}`, ctrlKey: true, target: { tagName: 'DIV' }, ...extra });
+  test('Ctrl+C, X, V and A run Copy, Cut, Paste and Select All', () => {
+    assert.deepEqual(['c', 'x', 'v', 'a'].map((k) => keptCommand(key(k))), ['copy', 'cut', 'paste', 'selectall']);
+    assert.equal(keptCommand(key('C')), 'copy'); // with Caps Lock on
+  });
+  test('any other key, or another modifier held, goes on to Illustrator', () => {
+    assert.equal(keptCommand(key('z')), null);
+    assert.equal(keptCommand(key('g')), null);
+    assert.equal(keptCommand(key('v', { shiftKey: true })), null); // Paste in Place reaches Illustrator itself
+    assert.equal(keptCommand(key('v', { altKey: true, shiftKey: true })), null);
+    assert.equal(keptCommand(key('c', { ctrlKey: false })), null);
+    assert.equal(keptCommand(key('c', { metaKey: true })), null);
+    assert.equal(keptCommand(null), null);
+  });
+  test('a text box keeps them for its own text', () => {
+    assert.equal(keptCommand(key('c', { target: { tagName: 'INPUT' } })), null);
+    assert.equal(keptCommand(key('v', { target: { tagName: 'textarea' } })), null);
+    assert.equal(keptCommand(key('a', { target: { tagName: 'DIV', isContentEditable: true } })), null);
+  });
+  test('Cmd on macOS, and Ctrl there is not it', () => {
+    assert.equal(keptCommand(key('c', { ctrlKey: false, metaKey: true }), true), 'copy');
+    assert.equal(keptCommand(key('c'), true), null);
+  });
+  test("another keyboard layout: the key in the letter's place", () => {
+    assert.equal(keptCommand({ key: 'с', code: 'KeyC', ctrlKey: true, target: null }), 'copy');
+    assert.equal(keptCommand({ key: 'ж', code: 'Semicolon', ctrlKey: true, target: null }), null);
+  });
+  test("CEP is asked for the four, with the system's key codes", () => {
+    assert.deepEqual(keptKeys(false), [
+      { keyCode: 65, ctrlKey: true }, { keyCode: 67, ctrlKey: true }, { keyCode: 86, ctrlKey: true }, { keyCode: 88, ctrlKey: true },
+    ]);
+    assert.deepEqual(keptKeys(true).map((k) => [k.keyCode, k.metaKey]), [[0, true], [8, true], [9, true], [7, true]]);
   });
 });

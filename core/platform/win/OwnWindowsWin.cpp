@@ -1,5 +1,7 @@
 // PowerToys' own HTML windows on Windows: top-level windows of CEP's class
-// in this process, told apart by their title (an extension's Menu text).
+// in this process, told apart by their title (an extension's Menu text);
+// and the page of a panel docked in Illustrator's window, found by where
+// it is on the screen.
 
 #include "platform/OwnWindows.h"
 
@@ -8,6 +10,7 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace ipt::platform {
 namespace {
@@ -58,17 +61,59 @@ BOOL CALLBACK FindPage(HWND h, LPARAM context) {
     return TRUE;
 }
 
-// A window CEP shows again gets no keyboard: the page is not told it has
-// the focus, and keys go nowhere. A click, as a person's would, gives it to
-// the page; it lands on the window's top-left corner, which the page keeps
-// clear of controls.
-void FocusPage(HWND window) {
-    HWND page = nullptr;
-    EnumChildWindows(window, FindPage, reinterpret_cast<LPARAM>(&page));
-    if (!page) return;
+// A click, as a person's would, gives the page the keyboard; it lands on
+// the page's top-left corner, which the page keeps clear of controls.
+void ClickCorner(HWND page) {
     const LPARAM corner = MAKELPARAM(1, 1);
     PostMessageW(page, WM_LBUTTONDOWN, MK_LBUTTON, corner);
     PostMessageW(page, WM_LBUTTONUP, 0, corner);
+}
+
+// A window CEP shows again gets no keyboard: the page is not told it has
+// the focus, and keys go nowhere.
+void FocusPage(HWND window) {
+    HWND page = nullptr;
+    EnumChildWindows(window, FindPage, reinterpret_cast<LPARAM>(&page));
+    if (page) ClickCorner(page);
+}
+
+// A page by its place on the screen. A page measures its size as its
+// window has it, but not always its place: CEF can still report where the
+// panel was first made, before Illustrator docked or moved it. So the
+// size decides, among the pages shown (a panel behind another tab of its
+// dock is not), and the nearest corner breaks a tie.
+struct PageAt {
+    RECT want{};
+    HWND found = nullptr;
+    long distance = 0;
+};
+
+BOOL CALLBACK VisitPage(HWND h, LPARAM context) {
+    auto* s = reinterpret_cast<PageAt*>(context);
+    wchar_t cls[64];
+    if (!IsWindowVisible(h) || GetClassNameW(h, cls, 64) <= 0 || wcscmp(cls, L"Chrome_RenderWidgetHostHWND") != 0) {
+        return TRUE;
+    }
+    RECT r{};
+    if (!GetWindowRect(h, &r)) return TRUE;
+    const long dw = std::labs((r.right - r.left) - (s->want.right - s->want.left));
+    const long dh = std::labs((r.bottom - r.top) - (s->want.bottom - s->want.top));
+    if (dw > 3 || dh > 3) return TRUE;
+    const long distance = std::labs(r.left - s->want.left) + std::labs(r.top - s->want.top);
+    if (!s->found || distance < s->distance) {
+        s->found = h;
+        s->distance = distance;
+    }
+    return TRUE;
+}
+
+// Every page inside this process's windows: docked panels are inside
+// Illustrator's own window, floating ones inside a palette window.
+BOOL CALLBACK VisitTop(HWND h, LPARAM context) {
+    DWORD pid = 0;
+    GetWindowThreadProcessId(h, &pid);
+    if (pid == GetCurrentProcessId() && IsWindowVisible(h)) EnumChildWindows(h, VisitPage, context);
+    return TRUE;
 }
 
 // The window is in front with the keyboard in its page, as CEP leaves a
@@ -104,6 +149,24 @@ bool ShowOwnWindow(const std::string& title, bool show, void* appWindow) {
     ShowWindow(h, SW_SHOW);
     SetForegroundWindow(h);
     FocusPage(h);
+    return true;
+}
+
+bool FocusPageAt(int left, int top, int width, int height) {
+    if (width <= 0 || height <= 0) return false;
+    PageAt s;
+    s.want = RECT{ left, top, left + width, top + height };
+    EnumWindows(VisitTop, reinterpret_cast<LPARAM>(&s));
+    if (!s.found) return false;
+    // The page has it already (Chrome keeps it in the page's parent
+    // window): a click would only move the focus inside the page.
+    GUITHREADINFO info{};
+    info.cbSize = sizeof(info);
+    if (GetGUIThreadInfo(0, &info) && info.hwndFocus &&
+        (info.hwndFocus == s.found || info.hwndFocus == GetParent(s.found))) {
+        return true;
+    }
+    ClickCorner(s.found);
     return true;
 }
 

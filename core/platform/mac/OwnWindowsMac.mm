@@ -38,6 +38,9 @@ bool ShowOwnWindow(const std::string& title, bool show, void* appWindow) {
     return true;
 }
 
+// Not known on a Mac yet: the page asks, and keeps its own focus.
+bool FocusPageAt(int, int, int, int) { return false; }
+
 bool OwnWindowOpen(const std::string& title) { return Find(title) != nil; }
 
 bool OwnWindowVisible(const std::string& title) {

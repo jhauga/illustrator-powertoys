@@ -14,7 +14,8 @@ smooth scrolling through large documents. Also as a
 [![The parts of a row: eye, lock, arrow, layer color, kind and name; marks for selected, partly selected and the current layer; the end rule](assets/diagrams/custom-layers-panel.svg)](assets/diagrams/custom-layers-panel.svg)
 
 You can select, show and hide, lock and unlock, rename and drag rows
-here, and what you do in the native panel or on the canvas shows here too.
+here, rename many at once with Power Rename, and copy and paste from the
+panel. What you do in the native panel or on the canvas shows here too.
 
 ## What It Does
 
@@ -33,13 +34,22 @@ leaves it as it was. Each of these is one step in **Edit > Undo**, named
 for what it did, such as **Undo PowerToys: Hide Others**.
 
 Click a row to select its object on the canvas; click a layer's row to
-select everything on that layer and make it the current layer. Select
+select everything on that layer and make it the current layer. With the
+panel in front, Ctrl+C, Ctrl+X, Ctrl+V and Ctrl+A (Cmd on macOS) copy, cut,
+paste and select all, as on the canvas. Select
 something on the canvas and its row is marked here, with a smaller mark on
 the layer or group that holds it.
 
 Drag a row to move it: a line shows where it will go, above or below
 another row, or a box when it will go into a layer or group. Drag a
 selected row and every selected row moves with it, in the same order.
+
+The button at the panel's top right opens its menu. **Power Rename…**
+renames many rows at once, with a preview. Three switches change what
+Illustrator does with copies and new objects: **Drag-n-Copy Layer Moves
+Down** puts an Alt-drag copy below its original, and **Pathfinder Keeps
+Top Layer Name** and **Group Keeps Top Layer Name** give a Pathfinder
+result or a new group the name of the top object it was made from.
 
 ## Turning It On
 
@@ -65,10 +75,15 @@ dock it where you like.
 | Show layers PowerToys adds | Off | On, Off | Such as Layers Bottom Cue's end marker |
 | Follow and change the selection | On | On, Off | Clicking a row selects its objects, and the canvas's selection shows here |
 | Scroll speed | 1 x | 0.5 to 5 x | The panel's own scroll speed |
+| Drag-n-Copy Layer Moves Down | Off | On, Off | An Alt-drag (Option-drag) copy goes below its original, not above it |
+| Pathfinder Keeps Top Layer Name | Off | On, Off | A Pathfinder result takes the name of the top object it was made from |
+| Group Keeps Top Layer Name | Off | On, Off | A new group takes the name of its top object |
 | Rows sent at a time (Advanced) | 500 | 50 to 2000 | How many children of an opened row come at once |
 
 Row height, room after the last row, the end mark, the indent and the
-scroll speed apply as you change them.
+scroll speed apply as you change them. The three switches are also in the
+panel's menu, checked when on; turning one on in either place turns it on
+in both.
 
 ## How It Works
 
@@ -117,6 +132,64 @@ those past a **Show more** row.
 A layer always keeps a name: clearing it and pressing Enter leaves the old
 one. Clicking elsewhere while renaming saves the name, as in the native
 panel.
+
+## Power Rename
+
+Choose **Power Rename…** from the panel's menu. A sheet covers the panel,
+and its preview lists each name that changes, and what it becomes, as you
+type. Press Enter or **Rename** to rename them all, as one step in **Edit
+> Undo** (**Undo PowerToys: Power Rename**); press Esc or **Cancel** to
+close it and rename nothing.
+
+| Field | What it does |
+| --- | --- |
+| Find | The text to look for in each name. Left empty, it is the whole name |
+| Replace with | What goes in its place; `${}` numbers the rows |
+| Regular expression | Find is a regular expression, and `$1` in Replace with is its first group |
+| Match all | Every match in a name, not only the first |
+| Case sensitive | Find tells capitals from small letters |
+| Case | As typed, lowercase, UPPERCASE, Title Case, or Capitalize Each Word |
+| Rename | The selected rows, or all the rows shown; layers, objects, or both |
+
+`${}` counts 1, 2, 3 down the rows Find is in, top first.
+`${start=10,increment=5,padding=3}` counts 010, 015, 020: each part can be
+left out, in any order.
+
+| To | Find | Replace with |
+| --- | --- | --- |
+| Number the selected rows Part 01, Part 02 and on | (empty) | `Part ${padding=2}` |
+| Change Draft to Final in every name | `Draft` | `Final` |
+| Put a # before each number | `(\d+)`, with Regular expression | `#$1` |
+
+- The rows are those the panel shows: rows inside a closed layer, past a
+  **Show more** row, or in a layer PowerToys adds are left as they are.
+- A layer always keeps a name: one Find and Replace would leave empty is
+  marked in the preview and keeps its name. An object left with an empty
+  name gets its default name again.
+- An object showing its default name, such as `<Path>`, is renamed by Find
+  and Replace with, not by Case alone.
+- The sheet keeps what you typed and chose until the panel closes.
+
+## The Menu's Switches
+
+**Drag-n-Copy Layer Moves Down.** Illustrator puts an Alt-drag
+(Option-drag on macOS) copy right above its original. With this on, each
+copy goes right below its own original instead, with the same name. Drag
+two objects and each copy goes below its own.
+
+**Pathfinder Keeps Top Layer Name.** A Pathfinder result is named
+`<Path>`, `<Compound Path>` or `<Group>`. With this on, it takes the name
+of the top object it was made from: Unite on Leaf, above, and Stem makes
+Leaf.
+
+**Group Keeps Top Layer Name.** A new group is named `<Group>`. With this
+on, **Object > Group** names it after its top object.
+
+When the top object has no name of its own, the first one below it with a
+name is used; when none has one, Illustrator's name stays. Each switch
+does its part in the same undo step as the drag, the Pathfinder button or
+the group, so one **Edit > Undo** takes back both. The switches work while
+the module is on, with the panel open or not.
 
 ## Selecting
 
@@ -167,8 +240,24 @@ or box while you drag and a note when you let go:
 | Menu item | Default shortcut | What it does |
 | --- | --- | --- |
 | Window > PowerToys > Layers (PowerToys) | None | Opens the panel |
+| Panel menu > Power Rename… | None | Renames many rows at once |
+| Panel menu > Drag-n-Copy Layer Moves Down | None | On or off: an Alt-drag copy goes below its original |
+| Panel menu > Pathfinder Keeps Top Layer Name | None | On or off: a Pathfinder result keeps the top name |
+| Panel menu > Group Keeps Top Layer Name | None | On or off: a new group keeps the top name |
+| Panel menu > Panel Settings… | None | Opens this panel's page in PowerToys Settings |
 
-Any menu item can take a shortcut in **Edit > Keyboard Shortcuts**.
+The panel menu is behind the button at the panel's top right. Any item of
+Illustrator's own menus can take a shortcut in **Edit > Keyboard
+Shortcuts**; the panel menu's items cannot.
+
+| Key | Where | What it does |
+| --- | --- | --- |
+| Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+A (Cmd on macOS) | The panel in front | Illustrator's Copy, Cut, Paste and Select All |
+| Enter, Esc | Power Rename | Rename, or close and rename nothing |
+| Tab | Power Rename | The next field |
+
+Other shortcuts, such as Ctrl+Shift+V for Paste in Place, go on to
+Illustrator. In a name being typed, the keys edit the text.
 
 ## Edge Cases and Limits
 
@@ -193,6 +282,15 @@ Any menu item can take a shortcut in **Edit > Keyboard Shortcuts**.
 - A very large change, such as a script adding hundreds of layers, makes the
   panel load the layers again rather than apply the change row by row. What
   you had open closes.
+- The Pathfinder panel tells PowerToys nothing, so **Pathfinder Keeps Top
+  Layer Name** knows a result by what it leaves: the objects selected are
+  gone, and one new path, compound path or group with no name is selected,
+  in a new undo step. A command that does the same, such as **Object >
+  Path > Join**, gets the name too. **Effect > Pathfinder** changes no
+  names.
+- **Drag-n-Copy Layer Moves Down** moves copies made by an Alt-drag on the
+  canvas. A copy made with **Edit > Copy** and **Paste in Front** stays
+  where Illustrator puts it.
 
 ## Troubleshooting
 
@@ -206,6 +304,9 @@ Any menu item can take a shortcut in **Edit > Keyboard Shortcuts**.
 | A row goes back after a click, with a note at the panel's foot | Illustrator refused the change | The note says why; try it in the native panel |
 | Only layers are listed | Show objects, not only layers is off | Turn it on |
 | The panel says PowerToys is not answering | The plug-in is not installed or did not start | See the install guide, then reopen the panel |
+| Power Rename's Rename button is off | Find is not a regular expression, or no name would change | The line under the fields says which |
+| A new group or a Pathfinder result keeps `<Group>` or `<Path>` | Its switch is off, or none of the objects had a name of its own | Turn the switch on in the panel's menu, or name the top object first |
+| Power Rename's sheet opens, but typing changes tools (macOS) | The panel did not get the keyboard | Click in Find, then type |
 
 Logs are in `%LOCALAPPDATA%\illustrator-powertoys\logs\` on Windows and
 `~/Library/Logs/illustrator-powertoys/` on macOS.
@@ -213,4 +314,6 @@ Logs are in `%LOCALAPPDATA%\illustrator-powertoys\logs\` on Windows and
 ## Windows and macOS Notes
 
 The panel is the same on both. On macOS it is written but has not been tried
-on a Mac yet.
+on a Mac yet. On Windows, Power Rename takes the keyboard from Illustrator
+when it opens from the panel's menu; on macOS it does not yet, so click in
+Find before typing.

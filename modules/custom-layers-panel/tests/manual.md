@@ -4,9 +4,9 @@ Run with Illustrator 30.x in front, the Custom Layers Panel on with its
 defaults, docked beside the native Layers panel, and a document
 `Untitled-1.ai` with a few layers, a group, a clipping group, a compound
 path and text. Record each result as pass, fail, or not run, with a note
-for every fail. Rows marked "auto" are also checked by
-`custom-layers-panel.mjs` through the panel's debug port. Each phase adds
-its rows.
+for every fail. Rows marked "auto" are also checked by the
+`custom-layers-panel*.mjs` scenarios through the panel's debug port. Each
+phase adds its rows.
 
 ## Phase A: Read-Only Tree
 
@@ -82,6 +82,9 @@ rows make the canvas's selection by script; row 44 is the Selection tool's.
 | 48 | Shift-click from the first to the last of 1,000 rows | All selected at once | | | auto |
 | 49 | Turn Follow and change the selection off | No marks; a click selects nothing | | | auto |
 | 50 | Select on the canvas inside a closed layer | The layer's row has the small mark; it does not open | | | |
+| 50a | Click the row of a layer with sublayers, then one object's row in it | Only the object and its layer are marked; the sublayers have no mark | | | auto |
+| 50b | Click a row, press Ctrl+C (Cmd+C), then Ctrl+V (Cmd+V) | A copy is pasted, as with the canvas in front | | | auto |
+| 50c | Click a row, then Ctrl+X, Ctrl+V, Ctrl+Shift+V and Ctrl+A in turn | Cut, Paste, Paste in Place and Select All, as with the canvas in front; in a rename box they work on the name | | | |
 
 ## Phase D: Drag to Reorder
 
@@ -109,3 +112,31 @@ lost. "auto" rows send the pointer events a mouse sends.
 | 66 | With Layers Bottom Cue's marker shown, drop a layer under it | The marker goes back last; one Undo takes back both | | | auto |
 | 67 | Drag, and look at the rows on their way and the cursor | The dragged rows are faint; the cursor is a closed hand | | | |
 | 68 | Click a row without moving the mouse | It selects; nothing moves | | | |
+
+## Phase E: The Panel's Menu and Power Rename
+
+The menu is the panel's own, behind the button at its top right. Check
+**Edit > Undo** after each rename: one Undo puts every name back.
+
+| # | Step | Expected | Windows | macOS | Auto |
+| --- | --- | --- | --- | --- | --- |
+| 69 | Open the panel's menu | Power Rename…, the three switches, unchecked, and Panel Settings… | | | auto |
+| 70 | Choose Group Keeps Top Layer Name, then open the menu again | It is checked, and on in the panel's settings; choosing it again turns both off | | | auto |
+| 71 | Choose Panel Settings… | PowerToys Settings opens at this panel's page | | | |
+| 72 | Close every document, open the menu | Power Rename… is dimmed | | | auto |
+| 73 | Select three paths, choose Power Rename…, leave Find empty, Replace `Leaf ${}`, press Enter | The preview lists Leaf 1 to Leaf 3 as you type; Enter names them, here and in the native panel | | | auto |
+| 74 | Edit > Undo after row 73 | Every name back at once; the Edit menu said Undo PowerToys: Power Rename | | | auto |
+| 75 | Find `(\d+)` with Regular expression on, Replace `#$1` | Each number in a name gets a # before it | | | |
+| 76 | Find `(` with Regular expression on | An error under the fields; Rename is off | | | auto |
+| 77 | All rows shown, Layers only, Case UPPERCASE | Every layer shown in capitals; objects as they were | | | auto |
+| 78 | Find matching all of a layer's name, Replace empty | The preview says a layer needs a name; Rename leaves that layer as it was | | | auto |
+| 79 | Tab through the sheet, then Esc | The focus moves field to field; Esc closes it, nothing renamed | | | |
+| 79a | Click the canvas, choose Power Rename… from the menu, type `Mid`, press Tab, type `Middle` | The text goes into Find and Replace with; Illustrator's tool, panels and colors stay as they were | | | |
+| 80 | Turn on Drag-n-Copy Layer Moves Down; Alt-drag (Option-drag) a named object on the canvas | The copy, with the same name, is right below its original, here and in the native panel | | | |
+| 81 | Edit > Undo after row 80 | One Undo takes the copy away | | | |
+| 82 | Alt-drag two objects of one layer with another between them | Each copy is right below its own original | | | |
+| 83 | Turn on Group Keeps Top Layer Name; select Leaf (the top one) and Stem, then Object > Group | The group is named Leaf; one Undo takes back the group and its name | | | auto |
+| 84 | As row 83, with the top object unnamed | The group takes the first name below it, or stays `<Group>` when none has one | | | auto |
+| 85 | Turn on Pathfinder Keeps Top Layer Name; select Leaf (the top one) and Stem, then Pathfinder Unite | The result is named Leaf; one Undo puts both back | | | |
+| 86 | As row 85, with Minus Front, Exclude and Divide | Named after the top object each time | | | |
+| 87 | Each switch off, as rows 80, 83 and 85 | As Illustrator does: the copy above, `<Group>`, `<Path>` or `<Compound Path>` | | | |

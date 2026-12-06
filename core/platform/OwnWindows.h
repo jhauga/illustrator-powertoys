@@ -15,6 +15,14 @@ namespace ipt::platform {
 // way keeps that corner clear of controls. False when none is open.
 bool ShowOwnWindow(const std::string& title, bool show, void* appWindow);
 
+// Gives the keyboard to the HTML page at this place on the screen, in
+// physical pixels as the page measures itself (screenX, screenY,
+// innerWidth and innerHeight times devicePixelRatio), by a click on its
+// top-left corner as ShowOwnWindow does. For a docked panel's page, which a
+// menu choice leaves without it: keys still go to Illustrator. False when
+// no page of this process of that size is shown.
+bool FocusPageAt(int left, int top, int width, int height);
+
 bool OwnWindowOpen(const std::string& title);
 bool OwnWindowVisible(const std::string& title);
 

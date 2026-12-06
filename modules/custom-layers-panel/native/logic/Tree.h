@@ -39,6 +39,7 @@ struct Node {
     bool printable = true; // false for a non-printing layer
     bool clip = false;     // a clipping path
     bool decorative = false; // a layer a module adds for itself: its module's to change
+    bool unnamed = false;    // an object showing its default name, having none of its own
     std::string layerColor; // "#RRGGBB", for layers and sublayers
     int childCount = 0;
 

@@ -6,6 +6,37 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 the scheme in [README.md › Versioning](README.md#versioning).
 
+## [1.0.0-alpha.0.1.0] - 2026-12-06
+
+### Added
+
+- Custom Layers Panel: a menu behind the button at the panel's top right,
+  with Power Rename, three switches and Panel Settings.
+- Custom Layers Panel: Power Rename renames many rows at once. Find, as
+  text or a regular expression, and Replace with; `${}` numbers the rows,
+  with a start, an increment and padding; five letter cases; the selected
+  rows or all rows shown, layers, objects or both. The preview shows each
+  new name as you type, a layer that would be left with no name keeps its
+  own, and every name changes in one undo step, PowerToys: Power Rename.
+- Custom Layers Panel: Drag-n-Copy Layer Moves Down, off at first. An
+  Alt-drag (Option-drag) copy on the canvas goes right below its original
+  instead of above it, in the same undo step as the drag.
+- Custom Layers Panel: Pathfinder Keeps Top Layer Name and Group Keeps Top
+  Layer Name, off at first. A Pathfinder result or a new group takes the
+  name of the top object it was made from, or of the first one below it
+  with a name, instead of `<Path>`, `<Compound Path>` or `<Group>`, in the
+  same undo step. Each switch is also a setting in PowerToys Settings.
+- Core: `core.focusPage` gives an HTML panel's page the keyboard on
+  Windows, for a docked panel, which keeps none after a choice from its
+  menu.
+
+### Fixed
+
+- Custom Layers Panel: after a layer's row selected everything on it, its
+  sublayers stayed marked as holding a selection.
+- Custom Layers Panel: Ctrl+C, Ctrl+X, Ctrl+V and Ctrl+A did nothing while
+  the panel had the focus.
+
 ## [1.0.0-alpha.0.0.1] - 2026-11-29
 
 ### Added
@@ -134,5 +165,6 @@ the scheme in [README.md › Versioning](README.md#versioning).
   the Windows setup program and for the Custom Layers Panel in Illustrator's
   docks.
 
+[1.0.0-alpha.0.1.0]: https://github.com/jhauga/illustrator-powertoys/releases/tag/v1.0.0-alpha.0.1.0
 [1.0.0-alpha.0.0.1]: https://github.com/jhauga/illustrator-powertoys/releases/tag/v1.0.0-alpha.0.0.1
 [1.0.0-alpha.0.0.0]: https://github.com/jhauga/illustrator-powertoys/releases/tag/v1.0.0-alpha.0.0.0

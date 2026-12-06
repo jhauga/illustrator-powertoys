@@ -17,7 +17,11 @@ Working in under a minute. For every setting, see the
    the canvas: its row is marked here.
 7. Drag a row to the middle of a layer's row: it moves into that layer.
    **Edit > Undo** puts it back.
-8. For taller rows or more room after the last one, open **Edit >
+8. Select two rows, open the panel's menu (the button at its top right),
+   and choose **Power Rename…**. Type `Part ${}` in **Replace with**: the
+   preview shows Part 1 and Part 2. Press Enter, and **Edit > Undo** puts
+   the names back.
+9. For taller rows or more room after the last one, open **Edit >
    Preferences > PowerToys Settings…** (on macOS, **Illustrator >
    Settings > PowerToys Settings…**), select **Custom Layers Panel**, and
    change **Row height** or **Room after the last row**.

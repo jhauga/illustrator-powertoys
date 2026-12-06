@@ -601,5 +601,29 @@ Next version: minor.
     leaves out an older signature in `ui/` (`META-INF`, `mimetype`), and
     `.gitignore` keeps it and ZXPSignCmd's `.rnd` out of the repository.
   - From: version.control = null
+- [x] Custom Layers Panel: selection marks and the edit keys
+  - *Done 12-06-26*: a layer's sublayers no longer stay marked as holding
+    a selection after its row selected everything on it, and Ctrl+C,
+    Ctrl+X, Ctrl+V and Ctrl+A with the panel in front run Illustrator's
+    Copy, Cut, Paste and Select All (`edit-keys.js`). Checked with real
+    keys in a sitting on 30.8.2 and by `custom-layers-panel-selection`.
+  - From: bug inbox
+- [x] Custom Layers Panel: the panel's menu, Power Rename and three switches
+  - *Done 12-06-26*: the menu behind the panel's top-right button has
+    Power Rename (`power-rename.js`, `rename-sheet.js`, one undo step for
+    every name), Drag-n-Copy Layer Moves Down, Pathfinder Keeps Top Layer
+    Name and Group Keeps Top Layer Name (`Switches.cpp`, `logic/Keep.cpp`),
+    each also a setting, and Panel Settings. `core.focusPage` gives the
+    docked panel's page the keyboard after a menu choice on Windows.
+    Checked with real input in a sitting on 30.8.2, by
+    `custom-layers-panel-menu` (39 checks) and the full integration suite;
+    checklist rows 69 to 87.
+  - From: bug inbox
+- [x] Minor `1.0.0-alpha.0.1.0`
+  - *Done 12-06-26*: `node tools/version.mjs bump b`; `CHANGELOG.md` opens
+    with its section and the empty `## [Unreleased]` heading is drained.
+    `githubtask /t release -n` tags and posts it, and the Windows zip goes
+    up with `gh release upload`.
+  - From: version.control = null
 
 </details>

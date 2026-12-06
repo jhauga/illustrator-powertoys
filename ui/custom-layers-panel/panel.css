@@ -325,3 +325,142 @@ body.is-dragging * {
 .note[hidden] {
   display: none;
 }
+
+/* Power Rename: a sheet over the whole panel while it is open. */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.sheet-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sheet-label {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.sheet-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sheet-group legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+}
+
+.sheet-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.sheet-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 22px;
+  cursor: pointer;
+}
+
+.sheet-check input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.sheet-hint,
+.sheet-summary,
+.sheet-error {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.sheet-error {
+  color: var(--error-text);
+}
+
+.sheet-error[hidden] {
+  display: none;
+}
+
+.sheet-preview {
+  flex: 1;
+  min-height: 72px;
+  max-height: 40vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  list-style: none;
+}
+
+.sheet-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-bottom: 1px solid var(--surface-sunken);
+  white-space: nowrap;
+}
+
+.sheet-from,
+.sheet-to {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheet-from {
+  color: var(--text-muted);
+}
+
+.sheet-arrow {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.sheet-row.is-problem .sheet-to {
+  color: var(--error-text);
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

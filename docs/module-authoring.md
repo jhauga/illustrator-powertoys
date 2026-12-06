@@ -220,6 +220,29 @@ belongs through clicks on the rest of the page. A page that hides itself
 when it loses the focus should wait a moment first, since CEP moves the
 focus about inside the window while it shows it.
 
+### A Docked Panel and the Keyboard
+
+A panel docked in Illustrator's window keeps no keyboard after a choice
+from its menu: its page can focus a field, but what is typed still goes to
+Illustrator's shortcuts. A page that needs typing then, as Power Rename's
+sheet does, asks the core with its own place on the screen in physical
+pixels:
+
+```js
+const d = window.devicePixelRatio || 1, px = (n) => Math.round(n * d);
+if (!document.hasFocus()) {
+  request("core.focusPage", { left: px(screenX), top: px(screenY), width: px(innerWidth), height: px(innerHeight) });
+}
+```
+
+On Windows the core finds the page among those shown by its size, then
+its position (which CEF can report from before the panel was docked), and
+clicks its top-left corner, as `ShowOwnWindow` does, answering
+`{ focused }`. A panel behind another tab of its dock is not shown, so the
+answer is then `false`. Keep that corner clear of controls, and cancel a
+`mousedown` there so the field keeps the focus. On macOS it answers
+`false` for now.
+
 ### A Settings Page of Its Own
 
 When the generated form is not enough, `ui.settingsPage` names an ES

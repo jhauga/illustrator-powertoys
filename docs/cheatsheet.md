@@ -31,6 +31,7 @@ Alt is Option, except in Scroll Boost's keys, which are Control.
 | Edit > Copy Color > Copy Fill As, Copy Stroke As | HEX, RGB, CMYK, HSL or CSS, this time |
 | Window > PowerToys > Command Palette | Opens the palette |
 | Window > PowerToys > Layers (PowerToys) | Opens the Custom Layers Panel |
+| The Custom Layers Panel's menu > Power Rename… | Renames many rows at once |
 | Window > PowerToys > Snapshots > Snapshot Now | A snapshot of the front document, now |
 | Window > PowerToys > Snapshots > Open Snapshot Folder | Shows the snapshot folder |
 | Window > PowerToys > Snapshots > Open This Document's Snapshots | Shows this document's snapshots |
@@ -48,6 +49,7 @@ Alt is Option, except in Scroll Boost's keys, which are Control.
 | Alt-click an eye or a lock | Custom Layers Panel | All the other rows beside it |
 | Double-click a name | Custom Layers Panel | Renames it: Enter saves, Esc leaves it |
 | Ctrl-click, Shift-click | Custom Layers Panel | Adds to the selection, or selects a range |
+| Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+A | Custom Layers Panel | Copy, Cut, Paste, Select All, as on the canvas |
 | Edit > Undo after a library apply | Swatch Guard | Takes back the apply and its cleanup together |
 
 Every menu item can take a key of your own in **Edit > Keyboard

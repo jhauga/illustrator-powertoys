@@ -2,6 +2,8 @@
 // window.__adobe_cep__. Everything else talks to the core over the bridge.
 
 export const THEME_CHANGED = "com.adobe.csxs.events.ThemeColorChanged";
+// A panel's own menu (the flyout menu) had an item chosen.
+export const PANEL_MENU_CLICKED = "com.adobe.csxs.events.flyoutMenuClicked";
 
 // The runtime's native object, or null outside Illustrator (a browser preview).
 export function nativeCep(win = globalThis.window) {
@@ -66,6 +68,19 @@ export function keepKeys(native, keys) {
 export function tabKeys(platform = globalThis.navigator ? globalThis.navigator.platform : "") {
   const keyCode = /^Mac/.test(platform || "") ? 48 : 9;
   return [{ keyCode }, { keyCode, shiftKey: true }];
+}
+
+// A panel's own menu, behind the button at its top right, from XML:
+// <Menu><MenuItem Id="" Label="" Enabled="true" Checked="false"/></Menu>,
+// a Label of "---" being a line between items. False when CEP refused it.
+export function setPanelMenu(native, xml) {
+  if (!native || typeof native.invokeSync !== "function") return false;
+  try {
+    native.invokeSync("setPanelFlyoutMenu", xml);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function closeWindow(native) {

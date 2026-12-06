@@ -50,7 +50,7 @@ bool Opens(Kind kind) {
 bool Node::operator==(const Node& o) const {
     return id == o.id && parent == o.parent && kind == o.kind && name == o.name && depth == o.depth && visible == o.visible &&
            locked == o.locked && templ == o.templ && printable == o.printable && clip == o.clip && layerColor == o.layerColor &&
-           decorative == o.decorative && childCount == o.childCount;
+           decorative == o.decorative && unnamed == o.unnamed && childCount == o.childCount;
 }
 
 Json ToJson(const Node& n) {
@@ -61,6 +61,7 @@ Json ToJson(const Node& n) {
     if (!n.printable) j["printable"] = false;
     if (n.clip) j["clip"] = true;
     if (n.decorative) j["decorative"] = true;
+    if (n.unnamed) j["unnamed"] = true;
     if (!n.layerColor.empty()) j["layerColor"] = n.layerColor;
     return j;
 }

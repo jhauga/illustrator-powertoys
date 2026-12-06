@@ -22,7 +22,7 @@ versioning, so versions sort as expected: within a stage by A, then B, then
 C, and `alpha` before `beta` before `rc` before the release.
 
 ```text
-1.0.0-alpha.0.1.0  <  1.0.0-alpha.1.0.0  <  1.0.0-beta.0.0.0  <  1.0.0-rc.0.0.0  <  1.0.0
+1.0.0-alpha.1.4.2  <  1.0.0-alpha.2.0.0  <  1.0.0-beta.0.0.0  <  1.0.0-rc.0.0.0  <  1.0.0
 ```
 
 ## What Each Bump Means

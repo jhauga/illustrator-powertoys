@@ -8,6 +8,7 @@
 
 #include "platform/Clipboard.h"
 #include "platform/InputHook.h"
+#include "platform/OwnWindows.h"
 #include "platform/Paths.h"
 
 #include <ipt/SdkInfo.h>
@@ -262,6 +263,15 @@ void Plugin::RegisterCoreMethods() {
         e.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
         return Json{ { "delivered", inputs_.InjectPointer(e) } };
     });
+
+    // The keyboard for one of PowerToys' HTML panels that lacks it: a docked
+    // panel keeps none after a choice from its menu, so keys still reach
+    // Illustrator. The page says where it is, in physical pixels.
+    add("core.focusPage", Json{ { "left", "integer" }, { "top", "integer" }, { "width", "integer" }, { "height", "integer" } },
+        [](const Json& params) {
+            const auto at = [&](const char* key) { return static_cast<int>(params.at(key).get<std::int64_t>()); };
+            return Json{ { "focused", platform::FocusPageAt(at("left"), at("top"), at("width"), at("height")) } };
+        });
 
     add("core.openWindow", Json{ { "window", "string" }, { "page?", "string" } }, [this](const Json& params) {
         std::string error;

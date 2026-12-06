@@ -155,6 +155,47 @@ try {
   t.check('sent as the document\'s', fromCanvas && fromCanvas.cause === 'document', fromCanvas);
   await script('app.activeDocument.selection = null; "cleared"');
   t.check('and a cleared one clears them', await until(async () => (await marks()).every((m) => m.endsWith(':current'))), await marks());
+
+  // A layer's row selects all of it, sublayers too; after that, a click on
+  // one object leaves the sublayers unmarked (Illustrator's own word for
+  // them stayed set, and marked them all).
+  await script(`var art = app.activeDocument.layers.getByName("Art");
+    var a = art.layers.add(); a.name = "SubA"; a.pathItems.rectangle(450, 300, 20, 20).name = "InA";
+    var b = art.layers.add(); b.name = "SubB"; b.pathItems.rectangle(420, 330, 20, 20).name = "InB"; "subs"`);
+  t.check('two sublayers show in Art', await until(async () => {
+    const now = await names();
+    return now.includes('SubA') && now.includes('SubB');
+  }), await names());
+  await click('Art');
+  t.check('a layer\'s row selects its sublayers\' art too', await until(() => has(['Art:selected', 'SubA:selected', 'SubB:selected',
+    'Pair:selected', 'Dot:selected', 'Logo:selected'])), await marks());
+  await click('Dot');
+  t.check('then a click on one object leaves the sublayers unmarked', await until(() => has(['Dot:selected', 'Art:partial'])),
+    await marks());
+  await script('app.activeDocument.selection = null; "cleared"');
+  t.check('and a cleared selection leaves nothing marked', await until(async () => (await marks()).every((m) => m.endsWith(':current'))),
+    await marks());
+
+  // Ctrl+C, Ctrl+V, Ctrl+X and Ctrl+A in the panel run Illustrator's
+  // commands: the page would keep them for itself.
+  const itemCount = async () => Number(await script('app.activeDocument.pageItems.length'));
+  const key = (k) => page(port, `document.getElementById('scroller').dispatchEvent(new KeyboardEvent('keydown',
+    { key: ${JSON.stringify(k)}, code: 'Key' + ${JSON.stringify(k.toUpperCase())}, ctrlKey: true, bubbles: true, cancelable: true }));
+    return window.__iptLayers.lastCommand;`);
+  await click('Logo');
+  t.check('Logo is selected for the keys', await until(async () => (await selected()) === 'Logo@Art'), await selected());
+  const items = await itemCount();
+  await key('c');
+  await sleep(600);
+  await key('v');
+  t.check('Ctrl+C then Ctrl+V in the panel pastes a copy', await until(async () => (await itemCount()) === items + 1, 6000),
+    { items, now: await itemCount(), state: (await ask('custom-layers-panel.state')).lastCommand });
+  await sleep(600);
+  await key('x');
+  t.check('Ctrl+X cuts it', await until(async () => (await itemCount()) === items, 6000), { items, now: await itemCount() });
+  await key('a');
+  t.check('Ctrl+A selects everything that can be', await until(async () => Number(await script('app.activeDocument.selection.length')) > 3,
+    6000), await selected());
   await script('app.activeDocument.close(SaveOptions.DONOTSAVECHANGES); "closed"');
 
   // The budget: 1,000 selected objects, both ways, in under 100 ms.

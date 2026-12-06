@@ -15,6 +15,9 @@ item.
 | Show layers PowerToys adds | Off | On, Off |
 | Follow and change the selection | On | On, Off |
 | Scroll speed | 1 x | 0.5 to 5 x |
+| Drag-n-Copy Layer Moves Down | Off | On, Off |
+| Pathfinder Keeps Top Layer Name | Off | On, Off |
+| Group Keeps Top Layer Name | Off | On, Off |
 | Rows sent at a time (Advanced) | 500 | 50 to 2000 |
 
 | In the panel | Means |
@@ -48,6 +51,11 @@ item.
 | Move into a layer or group | Drag to the middle of its row |
 | Move several | Select them, drag one |
 | Stop a drag | Esc |
+| Copy, cut, paste, select all | Ctrl+C, X, V, A (Cmd on macOS) with the panel in front |
+| Rename many at once | Panel menu > Power Rename… |
+| Number rows | Power Rename, Replace with `Part ${}` or `Part ${padding=2}` |
+| A copy below its original | Turn on Drag-n-Copy Layer Moves Down, then Alt-drag |
+| Keep the top name | Turn on Pathfinder or Group Keeps Top Layer Name |
 
 ## Menus
 
@@ -55,6 +63,11 @@ item.
 | --- | --- |
 | Window > PowerToys > Layers (PowerToys) | Opens the panel |
 | Window > Extensions > Layers (PowerToys) | Opens it too |
+| Panel menu > Power Rename… | Renames many rows at once, with a preview |
+| Panel menu > Drag-n-Copy Layer Moves Down | On or off: an Alt-drag copy goes below its original |
+| Panel menu > Pathfinder Keeps Top Layer Name | On or off: a Pathfinder result takes the top object's name |
+| Panel menu > Group Keeps Top Layer Name | On or off: a new group takes the top object's name |
+| Panel menu > Panel Settings… | This panel's page in PowerToys Settings |
 
 ## Shortcuts
 
@@ -64,6 +77,8 @@ item.
 | Alt-click (Option-click) | On an eye or a lock: all the other rows beside it |
 | Enter, Esc | While renaming: save, or leave the name as it was |
 | Ctrl-click (Cmd-click), Shift-click | On a row: add or take away, or a range |
+| Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+A (Cmd on macOS) | With the panel in front: Copy, Cut, Paste, Select All |
+| Enter, Esc, Tab | In Power Rename: rename, close, next field |
 
 ## Files and Folders
 
